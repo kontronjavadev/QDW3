@@ -137,6 +137,14 @@ input.ui-datepicker-year {
 	color-scheme: light;
 }
 
+/* Fokusmarkierung Vor-/Rückschalter Jahre */
+body .ui-datepicker .ui-datepicker-next:focus,
+body .ui-datepicker .ui-datepicker-prev:focus {
+	box-shadow: inset 0 0 0 .2rem var(--activeborder);
+}
+
+
+
 /* Navigations-Pfeile im Header */
 body .ui-datepicker-panel .ui-datepicker-header a,
 body .ui-datepicker-panel .ui-datepicker-header button,
@@ -231,6 +239,38 @@ body div.ui-datepicker .ui-datepicker-calendar td.ui-datepicker-current-day > a:
 	background: var(--hover) !important;
 	box-shadow: inset 0 0 0 2px var(--hoverborder) !important;
 }
+
+
+/* Monatsauswahl wenn nur Monat/Jahr ohne Tag ausgewählt werden kann */
+body .ui-datepicker .ui-monthpicker {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 0 0.15rem;
+}
+
+body .ui-datepicker .ui-monthpicker .ui-monthpicker-month {
+	color: var(--text);
+	width: 100%;
+	box-sizing: border-box;
+	margin: .1rem 0 0 0;
+}
+
+body .ui-datepicker .ui-monthpicker-month.ui-state-active {
+	background: var(--active);
+	color: var(--textonactive);
+}
+
+body .ui-datepicker .ui-monthpicker-month:hover{
+	background: var(--hover);
+	box-shadow: inset 0 0 0 2px var(--hoverborder);
+	border-color: unset;
+}
+
+body .ui-datepicker .ui-monthpicker-month:focus {
+	box-shadow: inset 0 0 0 .2rem var(--activeborder);
+}
+
+
 
 /* ButtonBar unten (Heute / Löschen Buttons) */
 body .ui-datepicker-panel .ui-datepicker-buttonbar,
