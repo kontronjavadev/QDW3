@@ -72,6 +72,9 @@ body .ui-tree .ui-tree-container .ui-treenode .ui-treenode-content.ui-tree-selec
 	color: var(--text);
 }
 
+body .ui-tree .ui-tree-container .ui-treenode .ui-treenode-content .ui-tree-toggler {
+	width: 1.5em;
+}
 
 
 /*

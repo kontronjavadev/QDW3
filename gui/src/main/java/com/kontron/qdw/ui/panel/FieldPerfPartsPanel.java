@@ -10,7 +10,10 @@ import java.time.LocalDate;
 import java.util.*;
 import java.util.function.*;
 
+import org.apache.commons.lang3.StringUtils;
 import org.primefaces.PrimeFaces;
+import org.primefaces.model.DefaultTreeNode;
+import org.primefaces.model.TreeNode;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -23,6 +26,7 @@ import jakarta.enterprise.context.SessionScoped;
 import jakarta.faces.application.FacesMessage;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
+import net.sourceforge.jbizmo.commons.webclient.primefaces.tree.TreeNavigatorItem;
 import net.sourceforge.jbizmo.commons.webclient.primefaces.util.MessageUtil;
 
 @Named("fieldPerfPartsPanel")
@@ -31,6 +35,9 @@ public class FieldPerfPartsPanel extends CopyClipboard implements Serializable {
 
     private static final long serialVersionUID = 1L;
     private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
+    private static final String ITEM_LABEL_SEPARATOR = ": ";
+
+    private static final String PARTRESULT_TYPE_NODE = "PARTRESULT_TYPE_NODE";
 
     private final UserSession userSession;
     private transient ResourceBundle bundle;
@@ -42,8 +49,9 @@ public class FieldPerfPartsPanel extends CopyClipboard implements Serializable {
     private BiFunction<Integer, Integer, Boolean> detailPossible;
     private IntConsumer tabIndexCons;
 
-    private List<FieldPerfReportPartResultDTO> parts = new ArrayList<>();
-    private FieldPerfReportPartResultDTO selectedPart;
+    private transient DefaultTreeNode<String> rootNode;
+    private transient TreeNode<TreeNavigatorItem> selectedNode;
+    private int itemCount;
 
 
 
@@ -79,8 +87,8 @@ public class FieldPerfPartsPanel extends CopyClipboard implements Serializable {
     }
 
     public void reset() {
-        parts = new ArrayList<>();
-        selectedPart = null;
+        rootNode = null;
+        selectedNode = null;
     }
 
 
@@ -91,7 +99,8 @@ public class FieldPerfPartsPanel extends CopyClipboard implements Serializable {
         }
         logger.info("showParts() zu (x, y): {}, {}", rowIndex, colIndex);
 
-        parts = executeParts(rowIndex, colIndex);
+        List<FieldPerfReportPartResultDTO> parts = executeParts(rowIndex, colIndex);
+        addPartsToTree(parts);
 
         // weist den Browser an, sofort auf den Parts-Tab (Index 3) zu wechseln
         PrimeFaces.current().executeScript("PF('tabview2Widget').select(3);");
@@ -146,20 +155,69 @@ public class FieldPerfPartsPanel extends CopyClipboard implements Serializable {
 
 
 
-    public List<FieldPerfReportPartResultDTO> getParts() {
-        return parts;
+    private void addPartsToTree(List<FieldPerfReportPartResultDTO> parts) {
+        itemCount = parts.size();
+
+        // Create root node
+        rootNode = new DefaultTreeNode<>("rootNode", null);
+        addNodesRecursive(rootNode, parts, false);
     }
 
-    public void setParts(List<FieldPerfReportPartResultDTO> parts) {
-        this.parts = parts;
+    private void addNodesRecursive(DefaultTreeNode<?> parentNode, List<FieldPerfReportPartResultDTO> partsToAdd, boolean isX2) {
+        for (final FieldPerfReportPartResultDTO part : partsToAdd) {
+            String matNr = matNrOfPartResult(part);
+            String itemText = itemTextOfPartResult(part, matNr, isX2);
+
+            DefaultTreeNode<TreeNavigatorItem> childNode = new DefaultTreeNode<>(PARTRESULT_TYPE_NODE,
+                    new TreeNavigatorItem(matNr, itemText, null), parentNode);
+
+            if (!part.getSubItems().isEmpty()) {
+                addNodesRecursive(childNode, part.getSubItems(), true);
+            }
+        }
     }
 
-    public FieldPerfReportPartResultDTO getSelectedPart() {
-        return selectedPart;
+    private String matNrOfPartResult(final FieldPerfReportPartResultDTO item) {
+        return StringUtils.isEmpty(item.getMaterialNumber())
+                ? "---"
+                : item.getMaterialNumber();
     }
 
-    public void setSelectedPart(FieldPerfReportPartResultDTO selectedPart) {
-        this.selectedPart = selectedPart;
+    private String itemTextOfPartResult(final FieldPerfReportPartResultDTO item, String matNr, boolean isX2) {
+        StringBuilder itemText = new StringBuilder();
+        itemText.append(matNr);
+        itemText.append(" (");
+        itemText.append(bundle.getString(FIELDPERFREPORTVIEW_PARTRESULT_COUNT));
+        if (isX2) {
+            itemText.append(" X2");
+        }
+        itemText.append(ITEM_LABEL_SEPARATOR);
+        itemText.append(item.getCnt());
+        itemText.append(")");
+        return itemText.toString();
+    }
+
+
+
+    public DefaultTreeNode<String> getRootNode() {
+        return rootNode;
+    }
+
+    public void setRootNode(DefaultTreeNode<String> rootNode) {
+        this.rootNode = rootNode;
+    }
+
+    public TreeNode<TreeNavigatorItem> getSelectedNode() {
+        return selectedNode;
+    }
+
+    public void setSelectedNode(TreeNode<TreeNavigatorItem> selectedNode) {
+        this.selectedNode = selectedNode;
+    }
+
+
+    public int getItemCount() {
+        return itemCount;
     }
 
 }

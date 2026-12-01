@@ -1202,4 +1202,5 @@ public interface TranslationKeys {
     String FIELDPERFREPORTVIEW_ROW_RATIO = "fieldperfreportview_row_ratio";
     String FIELDPERFREPORTVIEW_ROW_QREL_PERIOD = "fieldperfreportview_row_qrel_period";
     String FIELDPERFREPORTVIEW_ROW_QREL_RATIO = "fieldperfreportview_row_qrel_ratio";
+    String FIELDPERFREPORTVIEW_PARTRESULT_COUNT = "fieldperfreportview_partresult_count";
 }

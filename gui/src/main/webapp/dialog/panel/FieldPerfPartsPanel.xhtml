@@ -4,32 +4,23 @@
 	xmlns:f="jakarta.faces.core"
 	xmlns:p="http://primefaces.org/ui">
 
-	<p:dataTable id="panParts" var="partRow" rowIndexVar="rowIdx" 
-		selectionTextDisabled="false" allowUnsorting="true" resizeMode="expand" resizableColumns="true" 
-		selection="#{fieldPerfPartsPanel.selectedPart}" selectionMode="single" multiViewState="true" 
-		loadingMessage="#{i18n.action_fetch_data}" 
-		value="#{fieldPerfPartsPanel.parts}" scrollable="true" styleClass="viewScrollable fieldPerfReportSummaryScrollable" 
-		rowKey="#{partRow.materialNumber}" >
+	<p:tree style="width:100%;" id="tree" value="#{fieldPerfPartsPanel.rootNode}" selection="#{fieldPerfPartsPanel.selectedNode}" var="treeViewItem" dynamic="true" selectionMode="single">
+		<p:treeNode type="PARTRESULT_TYPE_NODE" icon="pi pi-microchip">
+			<h:outputText value="#{treeViewItem.name}"/>
+		</p:treeNode>
 
-		<p:column sortBy="#{partRow.materialNumber}" width="250" 
-			exportValue="#{partRow.materialNumber}" class="tdnowrap" >
-			<f:facet name="header">
-				<h:outputText value="materialNumber"/>
-			</f:facet>
-			<h:outputText value="#{partRow.materialNumber}" styleClass="pf-tooltip-target" />
-		</p:column>
 
-		<p:column sortBy="#{partRow.cnt}" width="80" >
-			<f:facet name="header">
-				<h:outputText value="Count"/>
-			</f:facet>
-			<h:outputText value="#{partRow.cnt}" />
-		</p:column>
+		<p:treeNode type="DUMMY_TYPE">
+			<h:outputText value="#{treeViewItem.name}"/>
+		</p:treeNode>
 
-	</p:dataTable>
+		<p:treeNode type="PARTRESULT_TYPE_SUBNODE" icon="pi pi-microchip">
+			<h:outputText value="#{treeViewItem.name}"/>
+		</p:treeNode>
+	</p:tree>
 	<p/>
 
-	<h:outputText id="panPartsSummary" styleClass="label-field-mandatory" value="#{i18n.result_total_number_records} #{fieldPerfPartsPanel.parts.size()}"/>
+	<h:outputText id="panPartsSummary" styleClass="label-field-mandatory" value="#{i18n.result_total_number_records} #{fieldPerfPartsPanel.itemCount}"/>
 
 
 
