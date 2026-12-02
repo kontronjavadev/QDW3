@@ -25,21 +25,24 @@ public class Plant extends AbstractFunctionalActiveEntity {
     @Generated
     public static final String NQ_FIND = "Plant.find";
 
-    /**
-     * Default constructor
-     */
+
+
     @Generated
     public Plant() {
     }
 
-    /**
-     * Constructor using primary key field
-     * @param code
-     */
     @Generated
     public Plant(String code) {
         super(code);
     }
+
+    public Plant(String code, String shortText, boolean active) {
+        super(code);
+        setShortText(shortText);
+        setActive(active);
+    }
+
+
 
     @Override
     public String toString() {
@@ -49,9 +52,6 @@ public class Plant extends AbstractFunctionalActiveEntity {
         return "Plant XXX" + getCode() + "XXX";
     }
 
-    /* (non-Javadoc)
-     * @see java.lang.Object#equals(java.lang.Object)
-     */
     @Generated
     @Override
     public boolean equals(Object obj) {
@@ -81,9 +81,6 @@ public class Plant extends AbstractFunctionalActiveEntity {
         return true;
     }
 
-    /* (non-Javadoc)
-     * @see java.lang.Object#hashCode()
-     */
     @Generated
     @Override
     public int hashCode() {

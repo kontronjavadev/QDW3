@@ -17,24 +17,14 @@ import com.kontron.qdw.boundary.service.mapping.material.MaterialXMLRoot;
 import com.kontron.qdw.boundary.service.process.AbstractImportServiceBean;
 import com.kontron.qdw.boundary.service.process.BulkProcess;
 import com.kontron.qdw.domain.base.Location;
-import com.kontron.qdw.domain.base.Plant;
-import com.kontron.qdw.domain.material.Material;
-import com.kontron.qdw.domain.material.MaterialClass;
-import com.kontron.qdw.domain.material.MaterialType;
-import com.kontron.qdw.repository.base.CountryRepository;
-import com.kontron.qdw.repository.base.LocationRepository;
-import com.kontron.qdw.repository.base.PlantRepository;
-import com.kontron.qdw.repository.base.SupplierRepository;
-import com.kontron.qdw.repository.material.MaterialClassRepository;
-import com.kontron.qdw.repository.material.MaterialRepository;
-import com.kontron.qdw.repository.material.MaterialTypeRepository;
+import com.kontron.qdw.domain.material.*;
+import com.kontron.qdw.repository.base.*;
+import com.kontron.qdw.repository.material.*;
 import com.kontron.util.file.FileUtil.ImportType;
 import com.kontron.util.log.TaskNodeLog;
 import com.kontron.util.text.StringUtil;
 
-import jakarta.ejb.EJB;
-import jakarta.ejb.LocalBean;
-import jakarta.ejb.Stateless;
+import jakarta.ejb.*;
 
 /**
  * Import der Material-XML-Dateien, die der Downloader bereitstellt.
@@ -110,16 +100,14 @@ public class MaterialImportServiceBean extends AbstractImportServiceBean<Materia
 
 
         Map<String, Location> locationMap = Location.asMap(locationManager.findAll());
-        Map<String, Plant> plantMap = Plant.asMap(plantManager.findAll());
         Map<String, MaterialType> materialTypeMap = MaterialType.asMap(materialTypeManager.findAll());
         Map<String, MaterialClass> materialClassMap = MaterialClass.asMap(materialClassManager.findAll());
 
-        importEntryBatch(curBatch, importFileName, errorList, locationMap, plantMap, materialTypeMap, materialClassMap);
+        importEntryBatch(curBatch, importFileName, errorList, locationMap, materialTypeMap, materialClassMap);
     }
 
     private void importEntryBatch(List<MaterialXMLElement> materials, String importFileName, List<String> errorList,
-            Map<String, Location> locationMap, Map<String, Plant> plantMap,
-            Map<String, MaterialType> materialTypeMap, Map<String, MaterialClass> materialClassMap) {
+            Map<String, Location> locationMap, Map<String, MaterialType> materialTypeMap, Map<String, MaterialClass> materialClassMap) {
 
         // keine Herstellermaterialien importieren
         List<MaterialXMLElement> importedMaterials = materials.stream()

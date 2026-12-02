@@ -1,12 +1,9 @@
 package com.kontron.qdw.boundary.service.sapimport;
 
 import java.lang.invoke.MethodHandles;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
-import java.util.Set;
+import java.util.*;
 import java.util.function.Function;
+import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
 import org.apache.commons.collections4.CollectionUtils;
@@ -15,20 +12,14 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.kontron.qdw.boundary.material.MaterialRevisionBoundaryService;
-import com.kontron.qdw.boundary.service.mapping.bom.BoMItemXMLElement;
-import com.kontron.qdw.boundary.service.mapping.bom.BoMXMLElement;
-import com.kontron.qdw.boundary.service.mapping.bom.BoMXMLRoot;
+import com.kontron.qdw.boundary.service.mapping.bom.*;
 import com.kontron.qdw.boundary.service.mapping.bom.dto.BoMItemComparingDto;
 import com.kontron.qdw.boundary.service.process.AbstractImportServiceBean;
 import com.kontron.qdw.boundary.service.process.BulkProcess;
 import com.kontron.qdw.domain.base.Plant;
-import com.kontron.qdw.domain.material.BoMItem;
-import com.kontron.qdw.domain.material.Material;
-import com.kontron.qdw.domain.material.MaterialRevision;
+import com.kontron.qdw.domain.material.*;
 import com.kontron.qdw.repository.base.PlantRepository;
-import com.kontron.qdw.repository.material.BoMItemRepository;
-import com.kontron.qdw.repository.material.MaterialRepository;
-import com.kontron.qdw.repository.material.MaterialRevisionRepository;
+import com.kontron.qdw.repository.material.*;
 import com.kontron.util.datetime.DateUtil;
 import com.kontron.util.file.FileUtil.ImportType;
 import com.kontron.util.log.FileImportAbortedWithErrorsLog;
@@ -37,9 +28,7 @@ import com.kontron.util.text.ExceptionUtil;
 import com.kontron.util.text.StringUtil;
 import com.kontron.util.version.RevisionUtil;
 
-import jakarta.ejb.EJB;
-import jakarta.ejb.LocalBean;
-import jakarta.ejb.Stateless;
+import jakarta.ejb.*;
 
 /**
  * Import der BoM-XML-Dateien, die der Downloader bereitstellt.
@@ -108,6 +97,8 @@ public class BoMImportServiceBean extends AbstractImportServiceBean<BoMXMLRoot, 
         List<BoMXMLElement> curBatch = importedBoMs.subList(bulkProcess.getBulkFromIdx(), bulkProcess.getBulkToIdx());
 
         Set<String> plantSet = plantManager.findAll().stream().map(Plant::getCode).collect(Collectors.toSet());
+        // Plants dieses Batches erzeugen, die es noch nicht gibt
+        createMissingPlants(plantSet, curBatch);
 
         Map<String, Material> existingMaterialMap = cacheMaterial(curBatch, BoMXMLElement::getMaterialNumber, true);
 
@@ -153,6 +144,7 @@ public class BoMImportServiceBean extends AbstractImportServiceBean<BoMXMLRoot, 
 
 
         if (!plantSet.contains(importedBom.getPlant())) {
+            // Das Werk sollte eigentlich erzeugt worden sein
             String errorMsg = String.format("Fehler BoM-Import Datei '%s': unbekannte plant '%s' zu SAP-Nummer '%s'.",
                     importFileName, importedBom.getPlant(), sapNumber);
             logger.info(errorMsg);
@@ -448,6 +440,18 @@ public class BoMImportServiceBean extends AbstractImportServiceBean<BoMXMLRoot, 
             return obj1.equals(obj2);
         }
         return false;
+    }
+
+    private void createMissingPlants(Set<String> plantSet, List<BoMXMLElement> curBatch) {
+        curBatch.stream()
+                .map(BoMXMLElement::getPlant)
+                .distinct()
+                .filter(Predicate.not(plantSet::contains))
+                .forEach(plant -> {
+                    Plant newPlant = plantManager.persist(new Plant(plant, plant, true), false, false);
+                    plantSet.add(newPlant.getCode());
+                    logger.info("New plant '{}' created.", plant);
+                });
     }
 
 }
