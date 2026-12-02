@@ -4,19 +4,19 @@
 	xmlns:f="jakarta.faces.core"
 	xmlns:p="http://primefaces.org/ui">
 
-	<p:tree style="width:100%;" id="tree" value="#{fieldPerfPartsPanel.rootNode}" selection="#{fieldPerfPartsPanel.selectedNode}" var="treeViewItem" dynamic="true" selectionMode="single">
+	<p:tree style="width:100%;" id="panPartsTree" value="#{fieldPerfPartsPanel.rootNode}" selection="#{fieldPerfPartsPanel.selectedNode}" 
+		var="treeViewItem" nodeVar="treeNode" dynamic="true" selectionMode="single">
 		<p:treeNode type="PARTRESULT_TYPE_NODE" icon="pi pi-microchip">
-			<h:outputText value="#{treeViewItem.name}"/>
+			<h:panelGroup >
+				<h:outputText value="#{treeViewItem.name}" />
+				<p:ajax event="dblclick" listener="#{fieldPerfPartsPanel.onNodeDblClick(treeNode)}" update="panPartsTree" />
+			</h:panelGroup>
 		</p:treeNode>
-
 
 		<p:treeNode type="DUMMY_TYPE">
 			<h:outputText value="#{treeViewItem.name}"/>
 		</p:treeNode>
 
-		<p:treeNode type="PARTRESULT_TYPE_SUBNODE" icon="pi pi-microchip">
-			<h:outputText value="#{treeViewItem.name}"/>
-		</p:treeNode>
 	</p:tree>
 	<p/>
 
@@ -24,13 +24,23 @@
 
 
 
-<!--Kontextmenü mit Möglichkeit, eine Zelle oder eine Zeile zu kopieren -->
+<!--Kontextmenü mit Möglichkeit, eine Zelle oder eine Zeile zu kopieren 
 	<h:inputHidden id="partscellText" value="#{fieldPerfPartsPanel.cellText}" />
 	<h:inputHidden id="partsrowCsv" value="#{fieldPerfPartsPanel.rowCsv}" />
+-->
 
-	<p:contextMenu for="panParts" beforeShow="updateContextData(event, 'form:tabview2', 'parts')" >
+	<p:contextMenu for="panPartsTree" beforeShow="updateContextData(event, 'form:tabview2:tree', 'parts')" >
+		<p:menuitem value="#{i18n.action_view}" ajax="true" icon="pi pi-file" id="gridFieldPerfPartsPanel_mniView" 
+			rendered="#{userSession.checkAuthorizationString('ADMINISTRATOR;READONLY;SUPERUSER')}" action="#{fieldPerfPartsPanel.openViewMaterialDialog}">
+			<f:setPropertyActionListener target="#{userSession.lastPage}" value="#{fieldPerfPartsPanel.currentPageURL}"/>
+		</p:menuitem>
+
+<!-- 
+		<p:separator/>
+
 		<p:menuitem value="#{i18n.ctxmenu_copy_cell}" actionListener="#{fieldPerfPartsPanel.copyCellToClipboard}" icon="pi pi-copy" update="@none"/>
 		<p:menuitem value="#{i18n.ctxmenu_copy_row}" actionListener="#{fieldPerfPartsPanel.copyRowToClipboard}" icon="pi pi-copy" update="@none"/>
+ -->
 	</p:contextMenu>
 
 </ui:composition>

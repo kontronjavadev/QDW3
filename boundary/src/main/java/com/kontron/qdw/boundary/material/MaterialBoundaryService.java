@@ -66,6 +66,16 @@ public class MaterialBoundaryService {
 
 
 
+    @PermitAll
+    @TransactionAttribute(TransactionAttributeType.REQUIRES_NEW)
+    public MaterialListSapDTO findMaterialBySapNumber(String sapNumber) {
+        Material material = repository.findBySapNumber(sapNumber);
+        if (material == null) {
+            return null;
+        }
+        return new MaterialListSapDTO(material.getId(), material.getSapNumber());
+    }
+
     /**
      * @param sapNumber
      * @return a list containing material objects

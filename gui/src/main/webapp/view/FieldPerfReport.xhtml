@@ -501,9 +501,8 @@ sondern in der Funktion "onCellContextMenu()", bevor der DOM-Baum vernichtet wir
 			action="#{fieldPerfReport.showCauses}" ajax="true" update=":form:tabview2:panCauses :form:tabview2:panCausesSummary growl" 
 			rendered="#{userSession.checkAuthorizationString('ADMINISTRATOR;SUPERUSER')}" />
 
-<!-- update-tag nicht vergessen! -->
 		<p:menuitem id="panData_mniParts" icon="pi pi-chart-bar" value="#{i18n.fieldperfreportview_action_parts}" 
-			action="#{fieldPerfReport.showParts}" ajax="true" update=":form:tabview2:panParts :form:tabview2:panPartsSummary growl" 
+			action="#{fieldPerfReport.showParts}" ajax="true" update=":form:tabview2:panPartsTree :form:tabview2:panPartsSummary growl" 
 			rendered="#{userSession.checkAuthorizationString('ADMINISTRATOR;SUPERUSER')}" />
 
 

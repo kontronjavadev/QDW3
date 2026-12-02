@@ -1,7 +1,7 @@
 package com.kontron.qdw.ui.panel;
 
 import static com.kontron.qdw.ui.TranslationKeys.*;
-import static com.kontron.qdw.ui.UserSession.DEFAULT_BUNDLE_NAME;
+import static com.kontron.qdw.ui.UserSession.*;
 
 import java.io.Serializable;
 import java.lang.invoke.MethodHandles;
@@ -17,9 +17,12 @@ import org.primefaces.model.TreeNode;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.kontron.qdw.boundary.material.MaterialBoundaryService;
 import com.kontron.qdw.boundary.mv.FieldPerfReportService;
+import com.kontron.qdw.dto.material.MaterialListSapDTO;
 import com.kontron.qdw.dto.mv.report.*;
 import com.kontron.qdw.ui.UserSession;
+import com.kontron.qdw.ui.dialog.ViewMaterialDialog;
 import com.kontron.qdw.ui.view.util.CopyClipboard;
 
 import jakarta.enterprise.context.SessionScoped;
@@ -36,12 +39,15 @@ public class FieldPerfPartsPanel extends CopyClipboard implements Serializable {
     private static final long serialVersionUID = 1L;
     private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
     private static final String ITEM_LABEL_SEPARATOR = ": ";
+    private static final String UNSET_MATERIAL = "—";
 
     private static final String PARTRESULT_TYPE_NODE = "PARTRESULT_TYPE_NODE";
 
     private final UserSession userSession;
     private transient ResourceBundle bundle;
+    private String currentPageURL;
     private final transient FieldPerfReportService reportService;
+    private final transient MaterialBoundaryService materialService;
 
     private Supplier<FieldPerfReportSearchObject> searchObjSupp;
     private Supplier<FieldPerfReportResultDTO[]> reportHeaderSupp;
@@ -58,12 +64,14 @@ public class FieldPerfPartsPanel extends CopyClipboard implements Serializable {
     public FieldPerfPartsPanel() {
         userSession = null;
         reportService = null;
+        materialService = null;
     }
 
     @Inject
-    public FieldPerfPartsPanel(UserSession userSession, FieldPerfReportService reportService) {
+    public FieldPerfPartsPanel(UserSession userSession, FieldPerfReportService reportService, MaterialBoundaryService materialService) {
         this.userSession = userSession;
         this.reportService = reportService;
+        this.materialService = materialService;
     }
 
 
@@ -179,7 +187,7 @@ public class FieldPerfPartsPanel extends CopyClipboard implements Serializable {
 
     private String matNrOfPartResult(final FieldPerfReportPartResultDTO item) {
         return StringUtils.isEmpty(item.getMaterialNumber())
-                ? "---"
+                ? UNSET_MATERIAL
                 : item.getMaterialNumber();
     }
 
@@ -195,6 +203,41 @@ public class FieldPerfPartsPanel extends CopyClipboard implements Serializable {
         itemText.append(item.getCnt());
         itemText.append(")");
         return itemText.toString();
+    }
+
+
+
+    public void onNodeDblClick(TreeNode<TreeNavigatorItem> node) {
+        selectedNode = node;
+        selectNodeRecursive(rootNode);
+        userSession.redirectTo(getCurrentPageURL(), openViewMaterialDialog());
+    }
+
+    private void selectNodeRecursive(DefaultTreeNode<?> parentNode) {
+        // Auswahl im tree neu setzen (Primefaces verwaltet das selbst und bezieht sich nicht auf den selectedNode, also müssen wir es im tree setzen)
+        for (TreeNode<?> child : parentNode.getChildren()) {
+            @SuppressWarnings("unchecked")
+            DefaultTreeNode<TreeNavigatorItem> childNode = (DefaultTreeNode<TreeNavigatorItem>) child;
+            boolean isNodeSelected = childNode.getData().getId().equals(selectedNode.getData().getId());
+            child.setSelected(isNodeSelected);
+            if (child.getChildCount() > 0) {
+                selectNodeRecursive(childNode);
+            }
+        }
+    }
+
+
+    public String openViewMaterialDialog() {
+        if (selectedNode != null && selectedNode.getData() != null && !selectedNode.getData().getId().equals(UNSET_MATERIAL)
+                && userSession.checkAuthorization(false, ROLE_ADMINISTRATOR, ROLE_READONLY, ROLE_SUPERUSER)) {
+            MaterialListSapDTO material = materialService.findMaterialBySapNumber(selectedNode.getData().getId());
+            if (material == null) {
+                return "";
+            }
+            return ViewMaterialDialog.PAGE_INIT_URL + material.getId();
+        }
+
+        return "";
     }
 
 
@@ -218,6 +261,14 @@ public class FieldPerfPartsPanel extends CopyClipboard implements Serializable {
 
     public int getItemCount() {
         return itemCount;
+    }
+
+    public String getCurrentPageURL() {
+        return currentPageURL;
+    }
+
+    public void setCurrentPageURL(String currentPageURL) {
+        this.currentPageURL = currentPageURL;
     }
 
 }

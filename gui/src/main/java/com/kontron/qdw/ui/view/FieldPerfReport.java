@@ -206,6 +206,7 @@ public class FieldPerfReport extends SuperView implements Serializable {
         causesPanel.initView(this::getReportSearchObj, this::getReportHeader, this::getReportData,
                 (r, c) -> isDetailPossible(r, c), this::setTabIndex);
 
+        partsPanel.setCurrentPageURL(FieldPerfReport.PAGE_URL);
         partsPanel.initView(this::getReportSearchObj, this::getReportHeader, this::getReportData,
                 (r, c) -> isDetailPossible(r, c), this::setTabIndex);
 
