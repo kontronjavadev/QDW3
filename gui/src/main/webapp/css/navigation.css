@@ -47,24 +47,26 @@ body .ui-tree .ui-tree-container .ui-treenode .ui-treenode-content .ui-treenode-
 }
 
 body .ui-tree .ui-tree-container .ui-treenode .ui-treenode-content .ui-tree-toggler {
+	width: 1.5em;
 	height: 1rem;
 	line-height: 1rem;
 	margin: 0 0 0 0;
 }
 
-body .ui-tree .ui-tree-container .ui-treenode .ui-treenode-content .ui-tree-toggler {
-	width: 1.5em;
-}
 
 
 
 
-
-/* Toggler-Icon beim Überfahren der gesamten Zeile einfärben */
+/* Toggler-Icon beim Überfahren der gesamten Zeile eines aufklappbaren Ordners einfärben */
 body .ui-tree .ui-tree-container .ui-treenode .ui-treenode-content:hover .ui-tree-toggler,
 body .ui-tree .ui-tree-container .ui-treenode .ui-treenode-content:hover .ui-tree-toggler:hover {
 	color: var(--hover);
 	font-weight: bold;
+}
+
+/* Hintergrundfarbe beim Überfahren der gesamten Zeile eines aufklappbaren Ordners einfärben */
+body .ui-tree .ui-tree-container .ui-treenode.ui-treenode-parent > .ui-treenode-content:not(.ui-tree-selectable):hover {
+	background: var(--hoverbackground);
 }
 
 /* Nodes in Tree highlighted */
@@ -128,7 +130,6 @@ body .ui-tree .ui-tree-container .ui-treenode .ui-treenode-content.ui-tree-selec
 body .ui-tree .ui-tree-container .ui-treenode .ui-treenode-content.ui-tree-selectable:hover .ui-tree-toggler {
 	font-weight: bold;
 }
-
 
 /*
 .disabledtext > :not(.ui-state-highlight) > .ui-treenode-label > span {

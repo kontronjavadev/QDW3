@@ -25,6 +25,7 @@
 	--activeborder: #6fa6d3;
 	--hover: #6fa6d3;
 	--hoverborder: #4a83b1;
+	--hoverbackground: #eff4fb;
 
 	--reportmarkgray: darkgray;
 	--reportmarkpurple: #8040a0;
@@ -67,6 +68,7 @@
 	--activeborder: #bf5e1d;
 	--hover: #bf5e1d;
 	--hoverborder: #e67022;
+	--hoverbackground: #735540;
 
 	--reportmarkgray: darkgray;
 	--reportmarkpurple: #d9a8f2;
@@ -119,7 +121,6 @@ body .ui-widget .ui-icon.pi, .ui-icon.pi {
 body .ui-dialog.ui-confirm-dialog .ui-dialog-content {
 	padding: 1rem 1.5rem
 }
-
 
 
 
