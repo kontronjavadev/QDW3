@@ -501,6 +501,8 @@ public class FieldPerfReportService {
                 startShipDate, endShipDate, startRepairDate, endRepairDate);
     }
 
+    @PermitAll
+    @TransactionAttribute(TransactionAttributeType.REQUIRES_NEW)
     public List<MaterializedServiceMessageSearchDTO> getFieldPerformanceReportDetailData(FieldPerfReportSearchObject input) {
         LocalDate startShipDate = calculateDate(input, DateEnumeration.SHIPMENT_START);
         LocalDate endShipDate = calculateDate(input, DateEnumeration.SHIPMENT_END);
