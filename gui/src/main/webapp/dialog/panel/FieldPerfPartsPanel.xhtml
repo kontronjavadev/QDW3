@@ -4,20 +4,23 @@
 	xmlns:f="jakarta.faces.core"
 	xmlns:p="http://primefaces.org/ui">
 
-	<p:tree style="width:100%;" id="panPartsTree" value="#{fieldPerfPartsPanel.rootNode}" selection="#{fieldPerfPartsPanel.selectedNode}" 
-		var="treeViewItem" nodeVar="treeNode" dynamic="true" selectionMode="single">
-		<p:treeNode type="PARTRESULT_TYPE_NODE" icon="pi pi-microchip">
-			<h:panelGroup >
-				<h:outputText value="#{treeViewItem.name}" />
-				<p:ajax event="dblclick" listener="#{fieldPerfPartsPanel.onNodeDblClick(treeNode)}" update="panPartsTree" />
-			</h:panelGroup>
-		</p:treeNode>
+	<p:scrollPanel styleClass="fieldperfparts-scrollpanel" mode="native" >
+		<p:tree style="width:100%;" id="panPartsTree" value="#{fieldPerfPartsPanel.rootNode}" selection="#{fieldPerfPartsPanel.selectedNode}" 
+			var="treeViewItem" nodeVar="treeNode" dynamic="true" selectionMode="single">
+			<p:treeNode type="PARTRESULT_TYPE_NODE" icon="pi pi-microchip">
+				<h:panelGroup >
+					<h:outputText value="#{treeViewItem.name}" />
+					<p:ajax event="dblclick" listener="#{fieldPerfPartsPanel.onNodeDblClick(treeNode)}" update="panPartsTree" />
+				</h:panelGroup>
+			</p:treeNode>
 
-		<p:treeNode type="DUMMY_TYPE">
-			<h:outputText value="#{treeViewItem.name}"/>
-		</p:treeNode>
+			<p:treeNode type="DUMMY_TYPE">
+				<h:outputText value="#{treeViewItem.name}"/>
+			</p:treeNode>
+	
+		</p:tree>
+	</p:scrollPanel>
 
-	</p:tree>
 	<p/>
 
 	<h:outputText id="panPartsSummary" styleClass="label-field-mandatory" value="#{i18n.result_total_number_records} #{fieldPerfPartsPanel.itemCount}"/>

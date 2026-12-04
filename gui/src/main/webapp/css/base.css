@@ -124,6 +124,7 @@ body .ui-dialog.ui-confirm-dialog .ui-dialog-content {
 
 
 
+
 body .ui-scrollpanel {
 	background: var(--paneldimmed);
 	color: var(--text);
@@ -136,6 +137,13 @@ body .navigator-scrollpanel {
 
 body .navigator-scrollpanel > .ui-panel-content.ui-widget-content {
 	padding: 0rem;
+}
+
+body .fieldperfparts-scrollpanel {
+	width: calc(100vw - 300px - 20px);
+	height: calc(100vh - 475px);
+	padding: 0;
+	border: unset;
 }
 
 
