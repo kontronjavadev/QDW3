@@ -17,7 +17,7 @@
 
 		<p:tree style="border:none;" highlight="true" 
 			value="#{navigatorView.root}" var="navigatorItem" onNodeClick="$(node).find('.ui-tree-toggler').click();" 
-			dynamic="false" class="navigation-tree" cache="false" animate="true" >
+			dynamic="false" cache="false" animate="true" >
 
 			<p:ajax event="expand" listener="#{navigatorView.nodeExpanded}" />
 			<p:ajax event="collapse" listener="#{navigatorView.nodeCollapsed}" />

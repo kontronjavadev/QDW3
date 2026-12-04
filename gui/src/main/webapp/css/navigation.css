@@ -13,11 +13,26 @@ body .ui-tree .ui-tree-container .ui-treenode {
 
 body .ui-tree .ui-tree-container .ui-treenode .ui-treenode-content {
 	color: var(--text);
+	display: flex;
+	align-items: center;
+}
+
+body .ui-tree .ui-tree-container .ui-treenode .ui-treenode-content .ui-tree-toggler,
+body .ui-tree .ui-tree-container .ui-treenode .ui-treenode-content .ui-treenode-leaf-icon,
+body .ui-tree .ui-tree-container .ui-treenode .ui-treenode-content .ui-treenode-icon {
+	flex-shrink: 0;
 }
 
 body .ui-tree .ui-tree-container .ui-treenode .ui-treenode-content .ui-treenode-label {
 	color: var(--text);
 	padding: .1rem .1rem;
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+body .ui-tree .ui-tree-container .ui-treenode .ui-treenode-content .ui-treenode-label > span:only-child {
+	display: block;
+	width: 100%;
 }
 
 body .ui-tree .ui-tree-container .ui-treenode .ui-treenode-content a,
@@ -37,7 +52,20 @@ body .ui-tree .ui-tree-container .ui-treenode .ui-treenode-content .ui-tree-togg
 	margin: 0 0 0 0;
 }
 
+body .ui-tree .ui-tree-container .ui-treenode .ui-treenode-content .ui-tree-toggler {
+	width: 1.5em;
+}
 
+
+
+
+
+/* Toggler-Icon beim Überfahren der gesamten Zeile einfärben */
+body .ui-tree .ui-tree-container .ui-treenode .ui-treenode-content:hover .ui-tree-toggler,
+body .ui-tree .ui-tree-container .ui-treenode .ui-treenode-content:hover .ui-tree-toggler:hover {
+	color: var(--hover);
+	font-weight: bold;
+}
 
 /* Nodes in Tree highlighted */
 body .ui-tree .ui-tree-container .ui-treenode .ui-treenode-content.ui-state-highlight {
@@ -45,6 +73,31 @@ body .ui-tree .ui-tree-container .ui-treenode .ui-treenode-content.ui-state-high
 	background: none;
 	box-shadow: inset 0 0 0 0.2rem var(--active);
 }
+
+/* Nicht-selektierbarer Baum: Klick- und Hoverfläche von Links auf die ganze Zeile ausdehnen,
+   der Rahmen von a:hover bleibt dabei eng am Text */
+body .ui-tree .ui-tree-container .ui-treenode .ui-treenode-content:not(.ui-tree-selectable) {
+	position: relative;
+}
+
+body .ui-tree .ui-tree-container .ui-treenode .ui-treenode-content:not(.ui-tree-selectable) .ui-treenode-label,
+body .ui-tree .ui-tree-container .ui-treenode .ui-treenode-content:not(.ui-tree-selectable) .ui-treenode-label > a:only-child {
+	position: static;
+}
+
+body .ui-tree .ui-tree-container .ui-treenode .ui-treenode-content:not(.ui-tree-selectable) .ui-treenode-label > a:only-child::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+}
+
+/* Falls ein aufklappbarer Knoten jemals selbst einen Link enthält, bleibt der Toggler klickbar */
+body .ui-tree .ui-tree-container .ui-treenode .ui-treenode-content:not(.ui-tree-selectable) .ui-tree-toggler {
+	position: relative;
+	z-index: 1;
+}
+
+
 
 /* Nodes in Tree hover */
 body .ui-tree .ui-tree-container .ui-treenode .ui-treenode-content.ui-tree-selectable.ui-state-highlight:hover,
@@ -72,8 +125,8 @@ body .ui-tree .ui-tree-container .ui-treenode .ui-treenode-content.ui-tree-selec
 	color: var(--text);
 }
 
-body .ui-tree .ui-tree-container .ui-treenode .ui-treenode-content .ui-tree-toggler {
-	width: 1.5em;
+body .ui-tree .ui-tree-container .ui-treenode .ui-treenode-content.ui-tree-selectable:hover .ui-tree-toggler {
+	font-weight: bold;
 }
 
 
@@ -85,6 +138,8 @@ body .ui-tree .ui-tree-container .ui-treenode .ui-treenode-content .ui-tree-togg
 
 
 
+
+
 /* CommandLink in highlighted Node in Tree */
 .ui-treenode-content.ui-state-highlight .ui-commandlink {
 	color: var(--textonactive) !important;
@@ -92,7 +147,7 @@ body .ui-tree .ui-tree-container .ui-treenode .ui-treenode-content .ui-tree-togg
 
 
 
-.ui-tree-toggler ~ .ui-treenode-label {
+.ui-treenode-content:has(> .ui-tree-toggler) {
 	cursor:pointer;
 }
 
