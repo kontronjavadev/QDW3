@@ -3,7 +3,8 @@
 	xmlns:h="jakarta.faces.html"
 	xmlns:f="jakarta.faces.core"
 	xmlns:p="http://primefaces.org/ui"
-    xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:c="http://java.sun.com/jsp/jstl/core"
+	xmlns:fn="jakarta.tags.functions"
 	template="/templates/ui.xhtml">
 
 <f:metadata>
@@ -62,6 +63,10 @@
 
 		<p:menuitem value="#{i18n.command_clear}" ajax="true" icon="pi pi-eraser" id="panData_mniClear" action="#{fieldPerfReport.clearSearchObject}" update="tabview1" />
 		<p:menuitem value="#{i18n.action_execute}" ajax="true" icon="pi pi-caret-right" id="panData_mniExec" action="#{fieldPerfReport.executeReport}" update="@form" />
+		<p:menuitem value="#{i18n.fieldperfreportview_action_jumptarget}" icon="pi pi-compass" id="panData_mniJump"
+			onclick="selectAndScrollToMatrixCell(); return false;"
+			disabled="#{empty fieldPerfReport.reportData}" />
+<!-- pi-bullseye oder pi-compass -->
 	</p:menubar>
 
 
@@ -725,6 +730,63 @@ function toggleMenuDetails(isPossible) {
 		$items.addClass('ui-state-disabled');
 	}
 }
+
+
+
+function selectAndScrollToMatrixCell() {
+	const rIdx = #{fn:length(fieldPerfReport.reportData) lt 4 ? -1 : fn:length(fieldPerfReport.reportData) - 4};
+	const cIdx = #{empty fieldPerfReport.reportData ? -1 : fn:length(fieldPerfReport.reportData[0]) - 1};
+
+	if (rIdx < 0 || cIdx < 0) {
+		return;
+	}
+
+	// Falls gerade ein Detail-/Causes-/Parts-Tab aktiv ist, zuerst zur Matrix wechseln
+	const tabView = PF('tabview2Widget');
+	if (tabView && tabView.getActiveIndex() !== 0) {
+		tabView.select(0);
+		setTimeout(selectAndScrollToMatrixCell, 250);
+		return;
+	}
+
+	const table = document.getElementById('form:tabview2:panData');
+	if (!table) {
+		return;
+	}
+
+	const link = table.querySelector('a.cell-click-link[data-r="' + rIdx + '"][data-c="' + cIdx + '"]');
+	if (!link) {
+		return;
+	}
+
+	highlightCrosshair(rIdx, cIdx);
+
+	// Bei frozenColumns liegt der scrollbar-fähige Matrixbereich in .ui-datatable-frozenlayout-right,
+	// ohne frozenColumns direkt im einzigen .ui-datatable-scrollable-body
+	const scrollBody = table.querySelector('.ui-datatable-frozenlayout-right .ui-datatable-scrollable-body')
+			|| table.querySelector('.ui-datatable-scrollable-body');
+	const cell = link.closest('td');
+	if (!scrollBody || !cell) {
+		return;
+	}
+
+	// Zelle innerhalb des Scroll-Containers zentrieren (ohne das Browserfenster zu verschieben)
+	const bodyRect = scrollBody.getBoundingClientRect();
+	const cellRect = cell.getBoundingClientRect();
+
+	const targetTop = scrollBody.scrollTop + (cellRect.top - bodyRect.top)
+			- (scrollBody.clientHeight / 2) + (cellRect.height / 2);
+	const targetLeft = scrollBody.contains(cell)
+			? scrollBody.scrollLeft + (cellRect.left - bodyRect.left) - (scrollBody.clientWidth / 2) + (cellRect.width / 2)
+			: scrollBody.scrollLeft;
+
+	scrollBody.scrollTo({
+		top: Math.max(0, targetTop),
+		left: Math.max(0, targetLeft),
+		behavior: 'smooth'
+	});
+}
+
 //]]>
 </script>
 

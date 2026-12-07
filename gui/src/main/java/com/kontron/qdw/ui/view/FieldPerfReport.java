@@ -251,9 +251,6 @@ public class FieldPerfReport extends SuperView implements Serializable {
 
             reportData = formatResult(reportSearchObj, returnData, shipPerMonth, qRelevantReturn, lastYearReturn);
             reportHeader = reportData.remove(0);
-            detailsPanel.reset();
-            causesPanel.reset();
-            partsPanel.reset();
 
             // weist den Browser an, sofort auf den Haupt-Tab (Index 0) zu wechseln
             PrimeFaces.current().executeScript("PF('tabview2Widget').select(0);");
@@ -262,6 +259,13 @@ public class FieldPerfReport extends SuperView implements Serializable {
         catch (final Exception e) {
             logger.error("Error while executing report!", e);
             MessageUtil.sendFacesMessage(bundle, FacesMessage.SEVERITY_ERROR, OPERATION_EXEC_REPORT_FAIL, e);
+            reportData = Collections.emptyList();
+            reportHeader = new FieldPerfReportResultDTO[0];
+        }
+        finally {
+            detailsPanel.reset();
+            causesPanel.reset();
+            partsPanel.reset();
         }
     }
 
