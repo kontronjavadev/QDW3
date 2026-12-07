@@ -3,7 +3,7 @@ package com.kontron.qdw.ui.view;
 import static com.kontron.qdw.ui.TranslationKeys.*;
 import static com.kontron.qdw.ui.UserSession.*;
 
-import java.io.Serializable;
+import java.io.*;
 import java.lang.invoke.MethodHandles;
 import java.text.DecimalFormat;
 import java.text.SimpleDateFormat;
@@ -17,10 +17,12 @@ import java.util.stream.IntStream;
 
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.text.StringEscapeUtils;
+import org.apache.poi.xssf.usermodel.XSSFSheet;
+import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.primefaces.PrimeFaces;
 import org.primefaces.event.SelectEvent;
 import org.primefaces.event.TransferEvent;
-import org.primefaces.model.DualListModel;
+import org.primefaces.model.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -30,6 +32,7 @@ import com.kontron.qdw.boundary.mv.FieldPerfReportService;
 import com.kontron.qdw.boundary.mv.MaterializedServiceMessageBoundaryService;
 import com.kontron.qdw.boundary.service.RMATypeBoundaryService;
 import com.kontron.qdw.boundary.service.RepairErrorCodeBoundaryService;
+import com.kontron.qdw.boundary.util.ExcelHelper;
 import com.kontron.qdw.dto.base.CustomerDTO;
 import com.kontron.qdw.dto.base.SupplierDTO;
 import com.kontron.qdw.dto.material.*;
@@ -63,6 +66,10 @@ public class FieldPerfReport extends SuperView implements Serializable {
 
     private static final List<Integer> QULT_REL_PERIODS = IntStream.rangeClosed(1, 36).boxed().toList();
     private static final Integer PRESET_QULT_REL_PERIOD = 12;
+
+    private static final String XLSX_MIME_TYPE = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+    private static final String REPORT_TEMPLATE_RESOURCE = "/templates/FieldPerfReportTemplate.xlsx";
+    private static final String SHEET_RAW_DATA = "RAW Data";
 
     public static final String PAGE_URL = "/view/FieldPerfReport.jsf?faces-redirect=true";
     public static final String VIEW_ID = "com.kontron.qdw.ui.view.FieldPerfReport";
@@ -266,6 +273,53 @@ public class FieldPerfReport extends SuperView implements Serializable {
             detailsPanel.reset();
             causesPanel.reset();
             partsPanel.reset();
+        }
+    }
+
+
+
+    public StreamedContent getDownloadReportTemplate() {
+        if (reportData == null || reportData.isEmpty() || reportHeader == null || reportHeader.length == 0) {
+            return null;
+        }
+
+        try (InputStream templateStream = getClass().getResourceAsStream(REPORT_TEMPLATE_RESOURCE)) {
+            if (templateStream == null) {
+                throw new IllegalStateException("Excel template not found on classpath: " + REPORT_TEMPLATE_RESOURCE);
+            }
+
+            try (XSSFWorkbook workbook = new XSSFWorkbook(templateStream);
+                    ByteArrayOutputStream out = new ByteArrayOutputStream()) {
+
+                XSSFSheet rawDataSheet = workbook.getSheet(SHEET_RAW_DATA);
+                if (rawDataSheet == null) {
+                    throw new IllegalStateException("Sheet '" + SHEET_RAW_DATA + "' not found in template");
+                }
+
+                ExcelHelper.writeRawDataSheet(rawDataSheet, reportHeader, reportData);
+
+                workbook.setForceFormulaRecalculation(true);
+                workbook.write(out);
+
+                byte[] content = out.toByteArray();
+                String fileName = "FieldPerfReport_"
+                        + reportSearchObj.getStartDate().getMonthValue() + "-" + reportSearchObj.getStartDate().getYear() + ".xlsx";
+
+                return DefaultStreamedContent.builder()
+                        .name(fileName)
+                        .contentType(XLSX_MIME_TYPE)
+                        .stream(() -> new ByteArrayInputStream(content))
+                        .build();
+            }
+        }
+        catch (final Exception e) {
+            String msg = "Error while generating Excel report from template!";
+            logger.error(msg, e);
+            final FacesContext ctx = FacesContext.getCurrentInstance();
+            ctx.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR, msg, e.getMessage()));
+
+            // ggf. FacesMessage über MessageUtil senden
+            return null;
         }
     }
 

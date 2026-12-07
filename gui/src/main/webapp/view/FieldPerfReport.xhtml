@@ -65,7 +65,11 @@
 		<p:menuitem value="#{i18n.fieldperfreportview_action_jumptarget}" icon="pi pi-compass" id="panData_mniJump"
 			onclick="selectAndScrollToMatrixCell(); return false;"
 			disabled="#{empty fieldPerfReport.reportData}" />
-<!-- pi-bullseye oder pi-compass -->
+
+		<p:menuitem value="#{i18n.fieldperfreportview_action_downloadfullreport}" icon="pi pi-download" id="panData_mniReportTemplate"
+			ajax="false" disabled="#{empty fieldPerfReport.reportData}" update="growl" >
+			<p:fileDownload value="#{fieldPerfReport.downloadReportTemplate}" />
+		</p:menuitem>
 	</p:menubar>
 
 
