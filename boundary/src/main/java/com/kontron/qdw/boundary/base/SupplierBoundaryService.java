@@ -59,6 +59,7 @@ public class SupplierBoundaryService {
         String whereClause = "";
         if (useFilter) {
             whereClause = "where a.name like :name "
+                    + " or a.code like :code "
                     + " or a.city like :city "
                     + " or b.name like :countryname ";
         }
@@ -89,6 +90,7 @@ public class SupplierBoundaryService {
                 .setMaxResults(SMALL_LIST_SIZE);
         if (useFilter) {
             query.setParameter("name", filter + WILDCARD);
+            query.setParameter("code", filter + WILDCARD);
             query.setParameter("city", filter + WILDCARD);
             query.setParameter("countryname", filter + WILDCARD);
         }

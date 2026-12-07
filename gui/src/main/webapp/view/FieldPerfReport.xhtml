@@ -3,7 +3,6 @@
 	xmlns:h="jakarta.faces.html"
 	xmlns:f="jakarta.faces.core"
 	xmlns:p="http://primefaces.org/ui"
-	xmlns:c="http://java.sun.com/jsp/jstl/core"
 	xmlns:fn="jakarta.tags.functions"
 	template="/templates/ui.xhtml">
 
@@ -126,11 +125,15 @@
 					converter="#{customerDTOConverter}" >
 
 					<!-- Spaltendefinition für das Dropdown -->
-					<p:column headerText="Name">
+					<p:column headerText="#{i18n.fieldperfreportview_custsupmenu_code}">
+						<h:outputText value="#{fieldPerfReport.highlightMatchCust(cust.code)}" escape="false" />
+					</p:column>
+
+					<p:column headerText="#{i18n.fieldperfreportview_custsupmenu_name}">
 						<h:outputText value="#{fieldPerfReport.highlightMatchCust(cust.name)}" escape="false" />
 					</p:column>
 
-					<p:column headerText="Adresse">
+					<p:column headerText="#{i18n.fieldperfreportview_custsupmenu_address}">
 						<h:outputText value="#{cust.street}, " />
 						<h:outputText value="#{cust.zipCode} " />
 						<h:outputText value="#{fieldPerfReport.highlightMatchCust(cust.city)} " escape="false" />
@@ -150,11 +153,15 @@
 					converter="#{supplierDTOConverter}" >
 
 					<!-- Spaltendefinition für das Dropdown -->
-					<p:column headerText="Name">
+					<p:column headerText="#{i18n.fieldperfreportview_custsupmenu_code}">
+						<h:outputText value="#{fieldPerfReport.highlightMatchSupp(supp.code)}" escape="false" />
+					</p:column>
+
+					<p:column headerText="#{i18n.fieldperfreportview_custsupmenu_name}">
 						<h:outputText value="#{fieldPerfReport.highlightMatchSupp(supp.name)}" escape="false" />
 					</p:column>
 
-					<p:column headerText="Adresse">
+					<p:column headerText="#{i18n.fieldperfreportview_custsupmenu_address}">
 						<h:outputText value="#{supp.street}, " />
 						<h:outputText value="#{supp.zipCode} " />
 						<h:outputText value="#{fieldPerfReport.highlightMatchSupp(supp.city)} " escape="false" />
