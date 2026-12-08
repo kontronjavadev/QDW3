@@ -105,6 +105,15 @@ public class FieldPerfDetailsPanel extends CopyClipboard implements Serializable
         tabIndexCons.accept(1);
     }
 
+    public void calcDetailsForReport(int rowIndex, int colIndex) {
+        if (!detailPossible.apply(rowIndex, colIndex)) {
+            return;
+        }
+        logger.info("calcDetailsForReport() zu (x, y): {}, {}", rowIndex, colIndex);
+
+        details = executeDetail(rowIndex, colIndex);
+    }
+
     public void appendDetails(int rowIndex, int colIndex) {
         if (!detailPossible.apply(rowIndex, colIndex)) {
             return;

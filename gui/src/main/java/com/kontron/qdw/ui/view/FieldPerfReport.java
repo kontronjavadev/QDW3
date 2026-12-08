@@ -70,6 +70,7 @@ public class FieldPerfReport extends SuperView implements Serializable {
     private static final String XLSX_MIME_TYPE = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
     private static final String REPORT_TEMPLATE_RESOURCE = "/templates/FieldPerfReportTemplate.xlsx";
     private static final String SHEET_RAW_DATA = "RAW Data";
+    private static final String SHEET_RMA_DATA = "RMA Data";
 
     public static final String PAGE_URL = "/view/FieldPerfReport.jsf?faces-redirect=true";
     public static final String VIEW_ID = "com.kontron.qdw.ui.view.FieldPerfReport";
@@ -283,6 +284,17 @@ public class FieldPerfReport extends SuperView implements Serializable {
             return null;
         }
 
+        if (detailsPanel.getDetails().isEmpty()) {
+            detailsPanel.calcDetailsForReport(reportData.size() - 4, reportData.getFirst().length - 1);
+            if (detailsPanel.getDetails().isEmpty()) {
+                String msg = "Error while calculating details for Excel report template!";
+                logger.error(msg);
+                final FacesContext ctx = FacesContext.getCurrentInstance();
+                ctx.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR, msg, msg));
+                return null;
+            }
+        }
+
         try (InputStream templateStream = getClass().getResourceAsStream(REPORT_TEMPLATE_RESOURCE)) {
             if (templateStream == null) {
                 throw new IllegalStateException("Excel template not found on classpath: " + REPORT_TEMPLATE_RESOURCE);
@@ -291,12 +303,21 @@ public class FieldPerfReport extends SuperView implements Serializable {
             try (XSSFWorkbook workbook = new XSSFWorkbook(templateStream);
                     ByteArrayOutputStream out = new ByteArrayOutputStream()) {
 
+                ExcelHelper excelHelper = new ExcelHelper(workbook);
+
                 XSSFSheet rawDataSheet = workbook.getSheet(SHEET_RAW_DATA);
                 if (rawDataSheet == null) {
                     throw new IllegalStateException("Sheet '" + SHEET_RAW_DATA + "' not found in template");
                 }
 
-                ExcelHelper.writeRawDataSheet(rawDataSheet, reportHeader, reportData);
+                excelHelper.writeRawDataSheet(rawDataSheet, reportHeader, reportData);
+
+                XSSFSheet rmaDataSheet = workbook.getSheet(SHEET_RMA_DATA);
+                if (rmaDataSheet == null) {
+                    throw new IllegalStateException("Sheet '" + SHEET_RMA_DATA + "' not found in template");
+                }
+
+                excelHelper.writeRmaDataSheet(rmaDataSheet, detailsPanel.getDetails());
 
                 workbook.setForceFormulaRecalculation(true);
                 workbook.write(out);
@@ -317,8 +338,6 @@ public class FieldPerfReport extends SuperView implements Serializable {
             logger.error(msg, e);
             final FacesContext ctx = FacesContext.getCurrentInstance();
             ctx.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR, msg, e.getMessage()));
-
-            // ggf. FacesMessage über MessageUtil senden
             return null;
         }
     }
