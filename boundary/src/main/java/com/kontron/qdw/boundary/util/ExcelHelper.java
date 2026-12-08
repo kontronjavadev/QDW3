@@ -6,6 +6,7 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 
 import org.apache.commons.collections4.CollectionUtils;
+import org.apache.commons.lang3.BooleanUtils;
 import org.apache.poi.xssf.usermodel.*;
 
 import com.kontron.qdw.dto.base.*;
@@ -13,6 +14,7 @@ import com.kontron.qdw.dto.material.MaterialNumberSetDTO;
 import com.kontron.qdw.dto.mv.MaterializedServiceMessageSearchDTO;
 import com.kontron.qdw.dto.mv.report.FieldPerfReportResultDTO;
 import com.kontron.qdw.dto.mv.report.FieldPerfReportSearchObject;
+import com.kontron.qdw.dto.service.RepairErrorCodeListDTO;
 
 public class ExcelHelper {
 
@@ -70,45 +72,19 @@ public class ExcelHelper {
         writeDtoList(sheet, 7, 1, reportSearchObj.getSupplier(), SupplierDTO::getName);
         writeDtoList(sheet, 8, 1, reportSearchObj.getCustomers(), CustomerDTO::getName);
         writeDtoList(sheet, 9, 1, reportSearchObj.getSelectedPlants(), PlantSearchDTO::getCode);
-
         writeTextList(sheet, 10, 1, reportSearchObj.getOrigins(), reportSearchObj.getSelectedOrigins(), 4, o -> o.isEmpty() ? "<Empty value>" : o);
+        writeBoolean(getOrCreateCell(getOrCreateRow(sheet, 11), 1), BooleanUtils.isTrue(reportSearchObj.getEpidemic()));
+        writeDto(sheet, 12, 1, reportSearchObj.getSelectedDistType(), Enum::name);
+        writeDto(sheet, 13, 1, reportSearchObj.getRevNo(), Function.identity());
 
-
-
+        writeDtoList(sheet, 14, 1, reportSearchObj.getpMatNrs(), Function.identity());
+        writeDto(sheet, 15, 1, reportSearchObj.getDefCmpt(), Function.identity());
+        writeDtoList(sheet, 16, 1, reportSearchObj.getSelectedErr(), RepairErrorCodeListDTO::getName);
+        writeTextList(sheet, 17, 1, reportSearchObj.getErrGrps(), reportSearchObj.getSelectedErrGrps(), 4, o -> o.isEmpty() ? "<Empty value>" : o);
+        writeInteger(getOrCreateCell(getOrCreateRow(sheet, 18), 1), reportSearchObj.getSelectedQualityPeriod());
+        writeDto(sheet, 19, 1, reportSearchObj.getMatHier(), Function.identity());
+        writeDto(sheet, 20, 1, reportSearchObj.getErrorId(), Function.identity());
         writeDto(sheet, 21, 1, reportSearchObj.getSelectedRmaCntType(), Enum::name);
-    }
-
-    private <T> void writeDto(XSSFSheet sheet, int row, int col, T dto, Function<T, String> dtoMapper) {
-        if (dto == null) {
-            return;
-        }
-        writeText(getOrCreateCell(getOrCreateRow(sheet, row), col), dtoMapper.apply(dto));
-    }
-
-    private <T> void writeDtoList(XSSFSheet sheet, int row, int col, List<T> dtoList, Function<T, String> dtoMapper) {
-        if (dtoList.isEmpty()) {
-            return;
-        }
-        writeText(getOrCreateCell(getOrCreateRow(sheet, row), col), dtoList.stream()
-                .map(dtoMapper)
-                .collect(Collectors.joining(";;")));
-    }
-
-    private <T> void writeTextList(XSSFSheet sheet, int row, int col,
-            List<T> fullDtoList, List<T> selDtoList, int threshold, Function<T, String> dtoMapper) {
-        if (selDtoList.isEmpty()) {
-            return;
-        }
-
-        if (fullDtoList.size() - selDtoList.size() > threshold) {
-            writeDtoList(sheet, row, col, selDtoList, dtoMapper);
-            return;
-        }
-
-        Collection<T> notList = CollectionUtils.subtract(fullDtoList, selDtoList);
-        writeText(getOrCreateCell(getOrCreateRow(sheet, row), col), "NOT(" + notList.stream()
-                .map(dtoMapper)
-                .collect(Collectors.joining(";;")) + ")");
     }
 
 
@@ -175,6 +151,7 @@ public class ExcelHelper {
     }
 
 
+
     private void writeRmaDataRow(XSSFSheet sheet, int rowIdx, MaterializedServiceMessageSearchDTO dataRow) {
         XSSFRow row = getOrCreateRow(sheet, rowIdx);
 
@@ -232,6 +209,41 @@ public class ExcelHelper {
         writeText(getOrCreateCell(row, colIdx++), dataRow.getRepairDescription());
         writeDate(getOrCreateCell(row, colIdx++), dataRow.getAssemblyDate());
         writeText(getOrCreateCell(row, colIdx++), dataRow.getAssemblyPO());
+    }
+
+
+
+    private <T> void writeDto(XSSFSheet sheet, int row, int col, T dto, Function<T, String> dtoMapper) {
+        if (dto == null) {
+            return;
+        }
+        writeText(getOrCreateCell(getOrCreateRow(sheet, row), col), dtoMapper.apply(dto));
+    }
+
+    private <T> void writeDtoList(XSSFSheet sheet, int row, int col, List<T> dtoList, Function<T, String> dtoMapper) {
+        if (dtoList.isEmpty()) {
+            return;
+        }
+        writeText(getOrCreateCell(getOrCreateRow(sheet, row), col), dtoList.stream()
+                .map(dtoMapper)
+                .collect(Collectors.joining(";;")));
+    }
+
+    private <T> void writeTextList(XSSFSheet sheet, int row, int col,
+            List<T> fullDtoList, List<T> selDtoList, int threshold, Function<T, String> dtoMapper) {
+        if (selDtoList.isEmpty()) {
+            return;
+        }
+
+        if (fullDtoList.size() - selDtoList.size() > threshold) {
+            writeDtoList(sheet, row, col, selDtoList, dtoMapper);
+            return;
+        }
+
+        Collection<T> notList = CollectionUtils.subtract(fullDtoList, selDtoList);
+        writeText(getOrCreateCell(getOrCreateRow(sheet, row), col), "NOT(" + notList.stream()
+                .map(dtoMapper)
+                .collect(Collectors.joining(";;")) + ")");
     }
 
 
