@@ -69,6 +69,7 @@ public class FieldPerfReport extends SuperView implements Serializable {
 
     private static final String XLSX_MIME_TYPE = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
     private static final String REPORT_TEMPLATE_RESOURCE = "/templates/FieldPerfReportTemplate.xlsx";
+    private static final String SHEET_CRIT_DATA = "Criteria";
     private static final String SHEET_RAW_DATA = "RAW Data";
     private static final String SHEET_RMA_DATA = "RMA Data";
 
@@ -286,13 +287,6 @@ public class FieldPerfReport extends SuperView implements Serializable {
 
         if (detailsPanel.getDetails().isEmpty()) {
             detailsPanel.calcDetailsForReport(reportData.size() - 4, reportData.getFirst().length - 1);
-            if (detailsPanel.getDetails().isEmpty()) {
-                String msg = "Error while calculating details for Excel report template!";
-                logger.error(msg);
-                final FacesContext ctx = FacesContext.getCurrentInstance();
-                ctx.addMessage(null, new FacesMessage(FacesMessage.SEVERITY_ERROR, msg, msg));
-                return null;
-            }
         }
 
         try (InputStream templateStream = getClass().getResourceAsStream(REPORT_TEMPLATE_RESOURCE)) {
@@ -305,18 +299,22 @@ public class FieldPerfReport extends SuperView implements Serializable {
 
                 ExcelHelper excelHelper = new ExcelHelper(workbook);
 
+                XSSFSheet critDataSheet = workbook.getSheet(SHEET_CRIT_DATA);
+                if (critDataSheet == null) {
+                    throw new IllegalStateException("Sheet '" + SHEET_CRIT_DATA + "' not found in template");
+                }
+                excelHelper.writeCriteriaDataSheet(critDataSheet, reportSearchObj);
+
                 XSSFSheet rawDataSheet = workbook.getSheet(SHEET_RAW_DATA);
                 if (rawDataSheet == null) {
                     throw new IllegalStateException("Sheet '" + SHEET_RAW_DATA + "' not found in template");
                 }
-
                 excelHelper.writeRawDataSheet(rawDataSheet, reportHeader, reportData);
 
                 XSSFSheet rmaDataSheet = workbook.getSheet(SHEET_RMA_DATA);
                 if (rmaDataSheet == null) {
                     throw new IllegalStateException("Sheet '" + SHEET_RMA_DATA + "' not found in template");
                 }
-
                 excelHelper.writeRmaDataSheet(rmaDataSheet, detailsPanel.getDetails());
 
                 workbook.setForceFormulaRecalculation(true);

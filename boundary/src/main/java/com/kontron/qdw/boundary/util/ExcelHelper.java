@@ -2,18 +2,24 @@ package com.kontron.qdw.boundary.util;
 
 import java.time.LocalDate;
 import java.util.*;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
+import org.apache.commons.collections4.CollectionUtils;
 import org.apache.poi.xssf.usermodel.*;
 
+import com.kontron.qdw.dto.base.*;
+import com.kontron.qdw.dto.material.MaterialNumberSetDTO;
 import com.kontron.qdw.dto.mv.MaterializedServiceMessageSearchDTO;
 import com.kontron.qdw.dto.mv.report.FieldPerfReportResultDTO;
+import com.kontron.qdw.dto.mv.report.FieldPerfReportSearchObject;
 
 public class ExcelHelper {
 
     private final StyleCache styles;
 
     public enum CellFormat {
-        TEXT(null), INTEGER("#,##0"), INTEGER_PLAIN("0"), PERCENT("0.00%"), DATE("dd.mm.yyyy"), BOOLEAN(null);
+        TEXT(null), INTEGER("#,##0"), INTEGER_PLAIN("0"), PERCENT("0.00%"), DATE("dd.mm.yyyy"), MONTH_YEAR("mmm-yy"), BOOLEAN(null);
 
         private final String excelPattern;
 
@@ -53,6 +59,56 @@ public class ExcelHelper {
         for (MaterializedServiceMessageSearchDTO dataRow : details) {
             writeRmaDataRow(sheet, rowIdx++, dataRow);
         }
+    }
+
+    public void writeCriteriaDataSheet(XSSFSheet sheet, FieldPerfReportSearchObject reportSearchObj) {
+        writeMonthYear(getOrCreateCell(getOrCreateRow(sheet, 1), 1), LocalDate.now());
+
+        writeDtoList(sheet, 4, 1, reportSearchObj.getMatNrs(), Function.identity());
+        writeDto(sheet, 5, 1, reportSearchObj.getSelectedMatNrSet(), MaterialNumberSetDTO::getLabel);
+        writeDtoList(sheet, 6, 1, reportSearchObj.getSelectedRmaTypes(), Function.identity());
+        writeDtoList(sheet, 7, 1, reportSearchObj.getSupplier(), SupplierDTO::getName);
+        writeDtoList(sheet, 8, 1, reportSearchObj.getCustomers(), CustomerDTO::getName);
+        writeDtoList(sheet, 9, 1, reportSearchObj.getSelectedPlants(), PlantSearchDTO::getCode);
+
+        writeTextList(sheet, 10, 1, reportSearchObj.getOrigins(), reportSearchObj.getSelectedOrigins(), 4, o -> o.isEmpty() ? "<Empty value>" : o);
+
+
+
+        writeDto(sheet, 21, 1, reportSearchObj.getSelectedRmaCntType(), Enum::name);
+    }
+
+    private <T> void writeDto(XSSFSheet sheet, int row, int col, T dto, Function<T, String> dtoMapper) {
+        if (dto == null) {
+            return;
+        }
+        writeText(getOrCreateCell(getOrCreateRow(sheet, row), col), dtoMapper.apply(dto));
+    }
+
+    private <T> void writeDtoList(XSSFSheet sheet, int row, int col, List<T> dtoList, Function<T, String> dtoMapper) {
+        if (dtoList.isEmpty()) {
+            return;
+        }
+        writeText(getOrCreateCell(getOrCreateRow(sheet, row), col), dtoList.stream()
+                .map(dtoMapper)
+                .collect(Collectors.joining(";;")));
+    }
+
+    private <T> void writeTextList(XSSFSheet sheet, int row, int col,
+            List<T> fullDtoList, List<T> selDtoList, int threshold, Function<T, String> dtoMapper) {
+        if (selDtoList.isEmpty()) {
+            return;
+        }
+
+        if (fullDtoList.size() - selDtoList.size() > threshold) {
+            writeDtoList(sheet, row, col, selDtoList, dtoMapper);
+            return;
+        }
+
+        Collection<T> notList = CollectionUtils.subtract(fullDtoList, selDtoList);
+        writeText(getOrCreateCell(getOrCreateRow(sheet, row), col), "NOT(" + notList.stream()
+                .map(dtoMapper)
+                .collect(Collectors.joining(";;")) + ")");
     }
 
 
@@ -240,6 +296,15 @@ public class ExcelHelper {
         }
         cell.setCellValue(value);
         styles.applyFormat(cell, CellFormat.DATE);
+    }
+
+    public void writeMonthYear(XSSFCell cell, LocalDate value) {
+        if (value == null) {
+            cell.setBlank();
+            return;
+        }
+        cell.setCellValue(value);
+        styles.applyFormat(cell, CellFormat.MONTH_YEAR);
     }
 
     public void writeBoolean(XSSFCell cell, Boolean value) {
