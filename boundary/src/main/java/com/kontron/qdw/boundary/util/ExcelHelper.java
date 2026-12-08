@@ -13,7 +13,7 @@ public class ExcelHelper {
     private final StyleCache styles;
 
     public enum CellFormat {
-        TEXT(null), INTEGER("#,##0"), INTEGER_PLAIN("0"), PERCENT("0.00%"), DATE("yyyy-mm-dd"), BOOLEAN(null);
+        TEXT(null), INTEGER("#,##0"), INTEGER_PLAIN("0"), PERCENT("0.00%"), DATE("dd.mm.yyyy"), BOOLEAN(null);
 
         private final String excelPattern;
 
@@ -128,7 +128,55 @@ public class ExcelHelper {
         writeText(getOrCreateCell(row, colIdx++), dataRow.getServiceOrder());
         writeText(getOrCreateCell(row, colIdx++), dataRow.getServiceOrderType() == null ? "" : dataRow.getServiceOrderType().name());
         writeText(getOrCreateCell(row, colIdx++), dataRow.getCountryName());
-
+        writeText(getOrCreateCell(row, colIdx++), dataRow.getCustomerName());
+        writeText(getOrCreateCell(row, colIdx++), dataRow.getExternalSupplierName());
+        writeText(getOrCreateCell(row, colIdx++), dataRow.getSupplierName());
+        writeText(getOrCreateCell(row, colIdx++), dataRow.getSerialNumber());
+        writeText(getOrCreateCell(row, colIdx++), dataRow.getParentSerialNumber());
+        writeText(getOrCreateCell(row, colIdx++), dataRow.getMaterialNumber());
+        writeText(getOrCreateCell(row, colIdx++), dataRow.getSapNumber());
+        writeText(getOrCreateCell(row, colIdx++), dataRow.getMaterialType());
+        writeText(getOrCreateCell(row, colIdx++), dataRow.getMaterialShortText());
+        writeText(getOrCreateCell(row, colIdx++), dataRow.getMaterialHierarchy());
+        writeText(getOrCreateCell(row, colIdx++), dataRow.getRevisionNumber());
+        writeText(getOrCreateCell(row, colIdx++), dataRow.getParentMaterialNumber());
+        writeText(getOrCreateCell(row, colIdx++), dataRow.getParentSapNumber());
+        writeText(getOrCreateCell(row, colIdx++), dataRow.getParentMaterialType());
+        writeText(getOrCreateCell(row, colIdx++), dataRow.getParentMaterialShortText());
+        writeText(getOrCreateCell(row, colIdx++), dataRow.getParentMaterialHierarchy());
+        writeText(getOrCreateCell(row, colIdx++), dataRow.getParentRevisionNumber());
+        writeText(getOrCreateCell(row, colIdx++), dataRow.getRmaType());
+        writeText(getOrCreateCell(row, colIdx++), dataRow.getOwnerLocation());
+        writeText(getOrCreateCell(row, colIdx++), dataRow.getFaultAnalysisCode());
+        writeText(getOrCreateCell(row, colIdx++), dataRow.getSymptomShortText());
+        writeText(getOrCreateCell(row, colIdx++), dataRow.getServiceName());
+        writeText(getOrCreateCell(row, colIdx++), dataRow.getErrorCodeGroup());
+        writeText(getOrCreateCell(row, colIdx++), dataRow.getErrorCodeName());
+        // writeText(getOrCreateCell(row, colIdx++), dataRow.getErrorShortText());
+        writeText(getOrCreateCell(row, colIdx++), dataRow.getTaskName());
+        writeText(getOrCreateCell(row, colIdx++), dataRow.getRepairTaskShortText());
+        writeText(getOrCreateCell(row, colIdx++), dataRow.getStateName());
+        writeDate(getOrCreateCell(row, colIdx++), dataRow.getInternalArrivalDate());
+        writeDate(getOrCreateCell(row, colIdx++), dataRow.getInternalShipmentDate());
+        writeDate(getOrCreateCell(row, colIdx++), dataRow.getBasicStartDate());
+        writeDate(getOrCreateCell(row, colIdx++), dataRow.getBasicEndDate());
+        writeText(getOrCreateCell(row, colIdx++), dataRow.getDesignator());
+        writeText(getOrCreateCell(row, colIdx++), dataRow.getDefectComponent());
+        writeText(getOrCreateCell(row, colIdx++), dataRow.getAnalysisText());
+        writeText(getOrCreateCell(row, colIdx++), dataRow.getInternalReport());
+        writeText(getOrCreateCell(row, colIdx++), dataRow.getExternalReport());
+        writeText(getOrCreateCell(row, colIdx++), dataRow.getCustomerReport());
+        writeBoolean(getOrCreateCell(row, colIdx++), dataRow.isEpidemicFailure());
+        writeText(getOrCreateCell(row, colIdx++), dataRow.getErrorId());
+        writeText(getOrCreateCell(row, colIdx++), dataRow.getOrigin());
+        writeBoolean(getOrCreateCell(row, colIdx++), dataRow.isCustomerFailure());
+        writeText(getOrCreateCell(row, colIdx++), dataRow.getCustomerGroup());
+        writeDate(getOrCreateCell(row, colIdx++), dataRow.getSupplierArrivalDate());
+        writeDate(getOrCreateCell(row, colIdx++), dataRow.getCustomerShipmentDate());
+        writeText(getOrCreateCell(row, colIdx++), dataRow.getDeliveryNoteNumber());
+        writeText(getOrCreateCell(row, colIdx++), dataRow.getRepairDescription());
+        writeDate(getOrCreateCell(row, colIdx++), dataRow.getAssemblyDate());
+        writeText(getOrCreateCell(row, colIdx++), dataRow.getAssemblyPO());
     }
 
 

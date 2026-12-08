@@ -133,14 +133,6 @@
 			<h:outputText value="#{detailRow.revisionNumber}" styleClass="pf-tooltip-target" />
 		</p:column>
 
-		<p:column sortBy="#{detailRow.ownerLocation}" width="100" 
-			exportHeaderValue="#{i18n.lbl_attr_ownerlocation_tooltip}" class="thnowrap" >
-			<f:facet name="header">
-				<h:outputText value="#{i18n.col_materializedservicemessageview_ownerlocation}" title="#{i18n.lbl_attr_ownerlocation_tooltip}" styleClass="pf-tooltip-target" />
-			</f:facet>
-			<h:outputText value="#{detailRow.ownerLocation}" />
-		</p:column>
-
 		<p:column sortBy="#{detailRow.parentMaterialNumber}" width="150" 
 			exportValue="#{detailRow.parentMaterialNumber}" exportHeaderValue="#{i18n.lbl_attr_parentmaterialnumber_tooltip}" class="thnowrap tdnowrap" >
 			<f:facet name="header">
@@ -196,6 +188,14 @@
 			<h:outputText value="#{detailRow.rmaType}" />
 		</p:column>
 
+		<p:column sortBy="#{detailRow.ownerLocation}" width="100" 
+			exportHeaderValue="#{i18n.lbl_attr_ownerlocation_tooltip}" class="thnowrap" >
+			<f:facet name="header">
+				<h:outputText value="#{i18n.col_materializedservicemessageview_ownerlocation}" title="#{i18n.lbl_attr_ownerlocation_tooltip}" styleClass="pf-tooltip-target" />
+			</f:facet>
+			<h:outputText value="#{detailRow.ownerLocation}" />
+		</p:column>
+
 		<p:column sortBy="#{detailRow.faultAnalysisCode}" width="120" 
 			exportValue="#{detailRow.faultAnalysisCode}" class="tdnowrap" >
 			<f:facet name="header">
@@ -236,6 +236,7 @@
 			<h:outputText value="#{detailRow.errorCodeName}" styleClass="pf-tooltip-target" />
 		</p:column>
 
+<!-- 
 		<p:column sortBy="#{detailRow.errorShortText}" width="250" 
 			exportValue="#{detailRow.errorShortText}" class="tdnowrap" >
 			<f:facet name="header">
@@ -243,6 +244,7 @@
 			</f:facet>
 			<h:outputText value="#{detailRow.errorShortText}" styleClass="pf-tooltip-target" />
 		</p:column>
+ -->
 
 		<p:column sortBy="#{detailRow.taskName}" width="120" >
 			<f:facet name="header">
@@ -451,11 +453,11 @@
 		</p:column>
 
 		<p:column sortBy="#{detailRow.assemblyPO}" width="100" 
-			exportHeaderValue="#{i18n.lbl_attr_assemblypo_tooltip}" class="thnowrap" >
+			exportValue="#{detailRow.assemblyPO}" exportHeaderValue="#{i18n.lbl_attr_assemblypo_tooltip}" class="thnowrap tdnowrap" >
 			<f:facet name="header">
 				<h:outputText value="#{i18n.col_materializedservicemessageview_assemblypo}" title="#{i18n.lbl_attr_assemblypo_tooltip}" styleClass="pf-tooltip-target" />
 			</f:facet>
-			<h:outputText value="#{detailRow.assemblyPO}" />
+			<h:outputText value="#{detailRow.assemblyPO}" styleClass="pf-tooltip-target" />
 		</p:column>
 
 	</p:dataTable>
