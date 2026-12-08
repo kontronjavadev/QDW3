@@ -152,7 +152,6 @@ public class ExcelHelper {
         writeText(getOrCreateCell(row, colIdx++), dataRow.getServiceName());
         writeText(getOrCreateCell(row, colIdx++), dataRow.getErrorCodeGroup());
         writeText(getOrCreateCell(row, colIdx++), dataRow.getErrorCodeName());
-        // writeText(getOrCreateCell(row, colIdx++), dataRow.getErrorShortText());
         writeText(getOrCreateCell(row, colIdx++), dataRow.getTaskName());
         writeText(getOrCreateCell(row, colIdx++), dataRow.getRepairTaskShortText());
         writeText(getOrCreateCell(row, colIdx++), dataRow.getStateName());
