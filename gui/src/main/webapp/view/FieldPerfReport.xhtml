@@ -80,6 +80,7 @@
 	<p:remoteCommand name="processPastedMaterials"
 		action="#{fieldPerfReport.handlePastedMaterials}"
 		process="@this"
+		partialSubmit="true"
 		update="tabview1:fi_matnr, tabview1:fi_pmatnr, growl" />
 
 	<p:tabView id="tabview1" dynamic="true" effect="fade" effectDuration="fast" style="flex: 0 0 auto;">
@@ -506,26 +507,26 @@ sondern in der Funktion "onCellContextMenu()", bevor der DOM-Baum vernichtet wir
 
 	<p:contextMenu id="panData_ctxMenu" widgetVar="panData_ctxMenuWidget" for="dummyMenuTarget" >
 		<p:menuitem id="panData_mniShowDetails" icon="pi pi-eye" value="#{i18n.fieldperfreportview_action_showdetails}" 
-			action="#{fieldPerfReport.showDetails}" ajax="true" update=":form:tabview2:panDetails :form:tabview2:panDetailsSummary growl" 
+			action="#{fieldPerfReport.showDetails}" ajax="true" process="@this" partialSubmit="true" update=":form:tabview2:panDetails :form:tabview2:panDetailsSummary growl" 
 			rendered="#{userSession.checkAuthorizationString('ADMINISTRATOR;SUPERUSER')}" />
 
 		<p:menuitem id="panData_mniAppendDetails" icon="pi pi-eye" value="#{i18n.fieldperfreportview_action_appenddetails}" 
-			action="#{fieldPerfReport.appendDetails}" ajax="true" update=":form:tabview2:panDetails :form:tabview2:panDetailsSummary growl" 
+			action="#{fieldPerfReport.appendDetails}" ajax="true" process="@this" partialSubmit="true" update=":form:tabview2:panDetails :form:tabview2:panDetailsSummary growl" 
 			rendered="#{userSession.checkAuthorizationString('ADMINISTRATOR;SUPERUSER')}" />
 
 		<p:menuitem id="panData_mniCauses" icon="pi pi-chart-bar" value="#{i18n.fieldperfreportview_action_causes}" 
-			action="#{fieldPerfReport.showCauses}" ajax="true" update=":form:tabview2:panCauses :form:tabview2:panCausesSummary growl" 
+			action="#{fieldPerfReport.showCauses}" ajax="true" process="@this" partialSubmit="true" update=":form:tabview2:panCauses :form:tabview2:panCausesSummary growl" 
 			rendered="#{userSession.checkAuthorizationString('ADMINISTRATOR;SUPERUSER')}" />
 
 		<p:menuitem id="panData_mniParts" icon="pi pi-chart-bar" value="#{i18n.fieldperfreportview_action_parts}" 
-			action="#{fieldPerfReport.showParts}" ajax="true" update=":form:tabview2:panPartsTree :form:tabview2:panPartsSummary growl" 
+			action="#{fieldPerfReport.showParts}" ajax="true" process="@this" partialSubmit="true" update=":form:tabview2:panPartsTree :form:tabview2:panPartsSummary growl" 
 			rendered="#{userSession.checkAuthorizationString('ADMINISTRATOR;SUPERUSER')}" />
 
 
 		<p:separator/>
 
-		<p:menuitem value="#{i18n.ctxmenu_copy_cell}" actionListener="#{fieldPerfReport.copyCellToClipboard}" icon="pi pi-copy" update="@none"/>
-		<p:menuitem value="#{i18n.ctxmenu_copy_row}" actionListener="#{fieldPerfReport.copyRowToClipboard}" icon="pi pi-copy" update="@none"/>
+		<p:menuitem value="#{i18n.ctxmenu_copy_cell}" actionListener="#{fieldPerfReport.copyCellToClipboard}" icon="pi pi-copy" process="@this datacellText" partialSubmit="true" update="@none"/>
+		<p:menuitem value="#{i18n.ctxmenu_copy_row}" actionListener="#{fieldPerfReport.copyRowToClipboard}" icon="pi pi-copy" process="@this datarowCsv" partialSubmit="true" update="@none"/>
 	</p:contextMenu>
 
 
@@ -563,7 +564,9 @@ sondern in der Funktion "onCellContextMenu()", bevor der DOM-Baum vernichtet wir
 			<h:outputLabel value="#{i18n.search_input_lbl_save_query}" styleClass="label-field-mandatory"/>
 			<p:inputText id="txtQueryName" value="#{fieldPerfReport.savedQueryName}" />
 
-			<p:commandButton id="saveQuery" value="#{i18n.command_save}" action="#{fieldPerfReport.saveNewQuery}" ajax="false" onclick="PF('dlgSaveQuery').hide()" />
+			<p:commandButton id="saveQuery" value="#{i18n.command_save}" 
+				action="#{fieldPerfReport.saveNewQuery}" 
+				ajax="true" process="dlgSaveQuery" partialSubmit="true" update="growl" oncomplete="PF('dlgSaveQuery').hide()" />
 			<p:defaultCommand target="saveQuery" scope="dlgSaveQuery" />
 		</h:panelGrid>
 	</p:dialog>
@@ -601,11 +604,13 @@ sondern in der Funktion "onCellContextMenu()", bevor der DOM-Baum vernichtet wir
 	<p:remoteCommand name="rcCellDoubleClick" 
 		action="#{fieldPerfReport.onCellDoubleClickRemote}" 
 		process="@this" 
+		partialSubmit="true" 
 		update=":form:tabview2:panDetails :form:tabview2:panDetailsSummary :form:growl" />
 
 	<p:remoteCommand name="rcSelectCellAndDraw" 
 		action="#{fieldPerfReport.onCellRightClick}" 
 		process="@this" 
+		partialSubmit="true" 
 		update="@none" 
 		oncomplete="onRightClickComplete(xhr, status, args);" />
 

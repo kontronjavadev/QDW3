@@ -8,6 +8,7 @@ import java.lang.invoke.MethodHandles;
 import java.text.DecimalFormat;
 import java.text.SimpleDateFormat;
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.util.Map.Entry;
 import java.util.function.Function;
@@ -321,8 +322,7 @@ public class FieldPerfReport extends SuperView implements Serializable {
                 workbook.write(out);
 
                 byte[] content = out.toByteArray();
-                String fileName = "FieldPerfReport_"
-                        + reportSearchObj.getStartDate().getMonthValue() + "-" + reportSearchObj.getStartDate().getYear() + ".xlsx";
+                String fileName = "FieldPerfReport_" + LocalDate.now().format(DateTimeFormatter.ofPattern("MM-yy")) + ".xlsx";
 
                 return DefaultStreamedContent.builder()
                         .name(fileName)
