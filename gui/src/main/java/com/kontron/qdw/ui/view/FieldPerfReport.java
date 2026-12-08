@@ -16,6 +16,7 @@ import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
+import org.apache.commons.io.FileSystem;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.text.StringEscapeUtils;
 import org.apache.poi.xssf.usermodel.XSSFSheet;
@@ -27,6 +28,7 @@ import org.primefaces.model.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import com.kontron.constants.file.FileType;
 import com.kontron.qdw.boundary.base.*;
 import com.kontron.qdw.boundary.material.*;
 import com.kontron.qdw.boundary.mv.FieldPerfReportService;
@@ -108,6 +110,7 @@ public class FieldPerfReport extends SuperView implements Serializable {
 
     private String savedQueryName;
     private String selectedSavedQuery;
+    private String loadedSavedQuery;
 
     private String currentCustFilter = "";
     private String currentSuppFilter = "";
@@ -322,7 +325,13 @@ public class FieldPerfReport extends SuperView implements Serializable {
                 workbook.write(out);
 
                 byte[] content = out.toByteArray();
-                String fileName = "FieldPerfReport_" + LocalDate.now().format(DateTimeFormatter.ofPattern("MM-yy")) + ".xlsx";
+                String fileName = "FieldPerfReport_" + LocalDate.now().format(DateTimeFormatter.ofPattern("MM-yy"));
+                if (StringUtils.isNotBlank(loadedSavedQuery)) {
+                    String filenameQueryExtension = FileSystem.WINDOWS.toLegalFileName(loadedSavedQuery.trim(), '_');
+                    fileName = fileName + "_" + filenameQueryExtension;
+                    fileName = StringUtils.left(fileName, 80); // auf 80 Zeichen kürzen
+                }
+                fileName += FileType.XLSX.getFilenameExtension();
 
                 return DefaultStreamedContent.builder()
                         .name(fileName)
@@ -916,7 +925,7 @@ public class FieldPerfReport extends SuperView implements Serializable {
         selectedSavedQuery = null;
     }
 
-    public void runSavedQuery() {
+    public void loadSavedQuery() {
         if (selectedSavedQuery == null) {
             return;
         }
@@ -925,6 +934,7 @@ public class FieldPerfReport extends SuperView implements Serializable {
 
         reportSearchObj = queryManager.getSavedQueryTyped(userSession.getPrincipal().getId(), VIEW_ID, selectedSavedQuery);
 
+        loadedSavedQuery = selectedSavedQuery;
         selectedSavedQuery = null;
     }
 

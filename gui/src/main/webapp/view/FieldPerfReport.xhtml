@@ -545,7 +545,7 @@ sondern in der Funktion "onCellContextMenu()", bevor der DOM-Baum vernichtet wir
 					</p:selectOneListbox>
 					<h:panelGrid id="actionButtons" columns="3">
 						<p:commandButton icon="pi pi-caret-right" value="#{i18n.search_input_load_saved_query}" disabled="#{empty fieldPerfReport.selectedSavedQuery}"
-							action="#{fieldPerfReport.runSavedQuery}" ajax="true" resetValues="true" update=":form:tabview1" onclick="PF('dlgQueryMgmt').hide()" />
+							action="#{fieldPerfReport.loadSavedQuery}" ajax="true" resetValues="true" update=":form:tabview1" onclick="PF('dlgQueryMgmt').hide()" />
 						<p:commandButton icon="pi pi-pencil" value="#{i18n.search_input_rename_saved_query}" disabled="#{empty fieldPerfReport.selectedSavedQuery}"
 							action="#{fieldPerfReport.openRenameDialog}" ajax="true" resetValues="true" update="savedQueryList actionButtons" />
 						<p:commandButton icon="pi pi-eraser" value="#{i18n.search_input_delete_saved_query}" disabled="#{empty fieldPerfReport.selectedSavedQuery}"
