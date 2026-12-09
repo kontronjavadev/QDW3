@@ -14082,7 +14082,7 @@
       <domainAttribute href="package-mv.xmi#//@domainObjects.4/@attributes.12"/>
     </attributes>
   </net.sourceforge.jbizmo.model.dto:DTOBean>
-  <net.sourceforge.jbizmo.model.client:Form name="MaterialNumberSetView" formType="SEARCHABLE_VIEW" formGroup="/396" title="Material number sets view" formPanels="/641" dTO="/643" roles="/0/@roles.0 /0/@roles.1 /0/@roles.2" boundaryMethod="/635/@boundaryMethods.2">
+  <net.sourceforge.jbizmo.model.client:Form name="MaterialNumberSetView" formType="SEARCHABLE_VIEW" formGroup="/396" title="Material number sets" formPanels="/641" dTO="/643" roles="/0/@roles.0 /0/@roles.1 /0/@roles.2" boundaryMethod="/635/@boundaryMethods.2">
     <actions name="actionDelete" description="Delete selected material number set" boundaryMethod="/635/@boundaryMethods.4" roles="/0/@roles.0 /0/@roles.2" type="DELETE"/>
     <actions name="actionCopy" description="Create copy of selected material number set" boundaryMethod="/635/@boundaryMethods.5" roles="/0/@roles.0 /0/@roles.2" type="COPY"/>
     <actions name="actionCreate" description="Create new material number set" targetForm="/644" roles="/0/@roles.0 /0/@roles.2"/>
