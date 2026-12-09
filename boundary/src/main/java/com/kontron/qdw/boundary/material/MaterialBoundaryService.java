@@ -1,5 +1,6 @@
 package com.kontron.qdw.boundary.material;
 
+import org.apache.commons.collections4.CollectionUtils;
 import com.kontron.qdw.domain.material.*;
 import net.sourceforge.jbizmo.commons.search.exception.*;
 import static net.sourceforge.jbizmo.commons.jpa.AbstractRepository.DEFAULT_LIST_SIZE;
@@ -7,18 +8,15 @@ import static net.sourceforge.jbizmo.commons.jpa.AbstractRepository.WILDCARD;
 import com.kontron.qdw.dto.base.*;
 import com.kontron.qdw.domain.base.*;
 import java.util.*;
-
-import org.apache.commons.collections4.CollectionUtils;
-import org.apache.commons.lang3.StringUtils;
-
 import jakarta.validation.ConstraintViolationException;
 import com.kontron.qdw.repository.material.*;
+import org.apache.commons.lang3.StringUtils;
 import com.kontron.qdw.dto.material.*;
 import jakarta.inject.*;
-import jakarta.persistence.TypedQuery;
 import jakarta.ejb.*;
 import jakarta.annotation.security.*;
 import net.sourceforge.jbizmo.commons.annotation.Customized;
+import jakarta.persistence.TypedQuery;
 import net.sourceforge.jbizmo.commons.search.dto.*;
 import net.sourceforge.jbizmo.commons.repository.*;
 import net.sourceforge.jbizmo.commons.annotation.Generated;
@@ -45,6 +43,37 @@ public class MaterialBoundaryService {
     @Generated
     public MaterialBoundaryService(MaterialRepository repository) {
         this.repository = repository;
+    }
+
+    /**
+     * @param sapNumber
+     * @return a list containing material objects
+     */
+    @Customized
+    @PermitAll
+    @TransactionAttribute(TransactionAttributeType.REQUIRES_NEW)
+    public List<MaterialListSapDTO> findMaterialsBySapNumber(String sapNumber) {
+        String filter = sapNumber;
+        // Collect the select tokens of all fields that should be fetched
+        final var selectTokens = new ArrayList<String>();
+        selectTokens.add(MaterialListSapDTO.SELECT_ID);
+        selectTokens.add(MaterialListSapDTO.SELECT_SAPNUMBER);
+
+        // Initialize the search object
+        final var searchObj = new SearchDTO();
+        searchObj.setExactFilterMatch(true);
+        searchObj.setCaseSensitive(true);
+        searchObj.setMaxResult(SMALL_LIST_SIZE);
+        searchObj.setFromClause("from Material a");
+
+        if (filter != null && !filter.isEmpty() && !filter.equals(WILDCARD)) {
+            final var filterField = searchObj.addSearchField(MaterialListSapDTO.SELECT_SAPNUMBER, SearchFieldDataTypeEnum.STRING);
+            filterField.setFilterCriteria(filter + WILDCARD);
+            filterField.setSortIndex(1);
+            filterField.setSortOrder(SortDirectionEnum.ASC);
+        }
+
+        return repository.search(searchObj, MaterialListSapDTO.class, selectTokens);
     }
 
 
@@ -80,8 +109,6 @@ public class MaterialBoundaryService {
         return matNrMitWildcard;
     }
 
-
-
     @PermitAll
     @TransactionAttribute(TransactionAttributeType.REQUIRES_NEW)
     public MaterialListSapDTO findMaterialBySapNumber(String sapNumber) {
@@ -90,37 +117,6 @@ public class MaterialBoundaryService {
             return null;
         }
         return new MaterialListSapDTO(material.getId(), material.getSapNumber());
-    }
-
-    /**
-     * @param sapNumber
-     * @return a list containing material objects
-     */
-    @Customized
-    @PermitAll
-    @TransactionAttribute(TransactionAttributeType.REQUIRES_NEW)
-    public List<MaterialListSapDTO> findMaterialsBySapNumber(String sapNumber) {
-        String filter = sapNumber;
-        // Collect the select tokens of all fields that should be fetched
-        final var selectTokens = new ArrayList<String>();
-        selectTokens.add(MaterialListSapDTO.SELECT_ID);
-        selectTokens.add(MaterialListSapDTO.SELECT_SAPNUMBER);
-
-        // Initialize the search object
-        final var searchObj = new SearchDTO();
-        searchObj.setExactFilterMatch(true);
-        searchObj.setCaseSensitive(true);
-        searchObj.setMaxResult(SMALL_LIST_SIZE);
-        searchObj.setFromClause("from Material a");
-
-        if (filter != null && !filter.isEmpty() && !filter.equals(WILDCARD)) {
-            final var filterField = searchObj.addSearchField(MaterialListSapDTO.SELECT_SAPNUMBER, SearchFieldDataTypeEnum.STRING);
-            filterField.setFilterCriteria(filter + WILDCARD);
-            filterField.setSortIndex(1);
-            filterField.setSortOrder(SortDirectionEnum.ASC);
-        }
-
-        return repository.search(searchObj, MaterialListSapDTO.class, selectTokens);
     }
 
     /**

@@ -1,22 +1,20 @@
 package com.kontron.qdw.repository.material;
 
-import java.util.*;
 import org.apache.commons.collections4.CollectionUtils;
-import org.apache.commons.lang3.StringUtils;
-
 import com.kontron.qdw.domain.material.*;
+import com.kontron.qdw.domain.base.*;
+import java.util.*;
+import org.apache.commons.lang3.StringUtils;
 import com.kontron.util.text.StringUtil;
-
 import java.util.stream.Collectors;
 import jakarta.persistence.*;
 import net.sourceforge.jbizmo.commons.jpa.*;
 import jakarta.inject.*;
 import jakarta.ejb.*;
 import jakarta.validation.*;
-import net.sourceforge.jbizmo.commons.repository.*;
 import net.sourceforge.jbizmo.commons.annotation.Customized;
+import net.sourceforge.jbizmo.commons.repository.*;
 import net.sourceforge.jbizmo.commons.annotation.Generated;
-import com.kontron.qdw.domain.base.*;
 
 @Stateless
 public class MaterialRepository extends AbstractRepository<Material, Long> {
@@ -46,6 +44,7 @@ public class MaterialRepository extends AbstractRepository<Material, Long> {
     public MaterialRepository(MaterialRevisionRepository materialRevisionManager) {
         this.materialRevisionManager = materialRevisionManager;
     }
+
 
 
     /**
@@ -311,6 +310,10 @@ public class MaterialRepository extends AbstractRepository<Material, Long> {
 
             newMaterialRevision = materialRevisionManager.copy(materialRevision, newMaterialRevision, loggedOnUserId);
             targetObject.getRevisions().add(newMaterialRevision);
+        }
+
+        for (final ProductLine productLine : sourceObject.getProductLines()) {
+            targetObject.getProductLines().add(productLine);
         }
 
         if (flushAndRefresh) {

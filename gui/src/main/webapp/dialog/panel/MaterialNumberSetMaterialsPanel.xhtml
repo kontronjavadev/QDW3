@@ -1,0 +1,113 @@
+<ui:composition xmlns="https://jakarta.ee/xml/ns/jakartaee"
+	xmlns:ui="jakarta.faces.facelets"
+	xmlns:h="jakarta.faces.html"
+	xmlns:f="jakarta.faces.core"
+	xmlns:p="http://primefaces.org/ui">
+
+	<p:menubar>
+		<p:submenu icon="pi pi-file" label="#{i18n.mnu_file}" id="gridMaterialNumberSetMaterialsPanel_mniFile">
+		</p:submenu>
+		<p:submenu icon="pi pi-refresh" label="#{i18n.mnu_view}">
+			<p:menuitem value="#{i18n.action_refresh}" ajax="false" icon="pi pi-refresh" actionListener="#{materialNumberSetMaterialsPanel.fetchMaterials}"/>
+		</p:submenu>
+		<p:submenu icon="pi pi-print" label="#{i18n.mnu_export}">
+			<p:menuitem value="#{i18n.action_export_xls}" ajax="false" icon="pi pi-file-excel">
+				<p:dataExporter type="xls" target="gridMaterialNumberSetMaterialsPanel" fileName="MaterialList"/>
+			</p:menuitem>
+			<p:menuitem value="#{i18n.action_export_pdf}" ajax="false" icon="pi pi-file-pdf">
+				<p:dataExporter type="pdf" target="gridMaterialNumberSetMaterialsPanel" fileName="MaterialList"/>
+			</p:menuitem>
+		</p:submenu>
+	</p:menubar>
+
+	<br/>
+
+	<p:dataTable id="gridMaterialNumberSetMaterialsPanel" var="materialNumberSetMaterialsPanelItem" rows="50"
+		selectionMode="single"
+		selection="#{materialNumberSetMaterialsPanel.selItemOfMaterials}"
+		loadingMessage="#{i18n.action_fetch_data}"
+		value="#{materialNumberSetMaterialsPanel.materialsList}" scrollable="false"
+		paginatorPosition="top" paginatorAlwaysVisible="false" paginator="true" resizableColumns="true"
+		rowKey="#{materialNumberSetMaterialsPanelItem.id}"
+		paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+		rowsPerPageTemplate="10,50,100,500,1000">
+		<p:ajax event="rowDblselect" listener="#{materialNumberSetMaterialsPanel.onMaterialsGridDoubleClick}"/>
+
+		<p:column sortBy="#{materialNumberSetMaterialsPanelItem.materialNumber}" width="150" 
+			exportValue="#{materialNumberSetMaterialsPanelItem.materialNumber}" class="tdnowrap" >
+			<f:facet name="header">
+				<h:outputText value="#{i18n.col_materialnumbersetmaterialspanel_materialnumber}"/>
+			</f:facet>
+			<h:outputText value="#{materialNumberSetMaterialsPanelItem.materialNumber}" styleClass="pf-tooltip-target" />
+		</p:column>
+
+		<p:column sortBy="#{materialNumberSetMaterialsPanelItem.sapNumber}" width="150" 
+			exportValue="#{materialNumberSetMaterialsPanelItem.sapNumber}" class="tdnowrap" >
+			<f:facet name="header">
+				<h:outputText value="#{i18n.col_materialnumbersetmaterialspanel_sapnumber}"/>
+			</f:facet>
+			<h:outputText value="#{materialNumberSetMaterialsPanelItem.sapNumber}" styleClass="pf-tooltip-target" />
+		</p:column>
+
+		<p:column sortBy="#{materialNumberSetMaterialsPanelItem.materialTypeCode}" width="80" >
+			<f:facet name="header">
+				<h:outputText value="#{i18n.col_materialnumbersetmaterialspanel_materialtypecode}"/>
+			</f:facet>
+			<h:outputText value="#{materialNumberSetMaterialsPanelItem.materialTypeCode}" />
+		</p:column>
+
+		<p:column sortBy="#{materialNumberSetMaterialsPanelItem.materialClassCode}" width="120" >
+			<f:facet name="header">
+				<h:outputText value="#{i18n.col_materialnumbersetmaterialspanel_materialclasscode}"/>
+			</f:facet>
+			<h:outputText value="#{materialNumberSetMaterialsPanelItem.materialClassCode}" />
+		</p:column>
+
+		<p:column sortBy="#{materialNumberSetMaterialsPanelItem.materialHierarchy}" width="150" >
+			<f:facet name="header">
+				<h:outputText value="#{i18n.lbl_attr_material_materialhierarchy}"/>
+			</f:facet>
+			<h:outputText value="#{materialNumberSetMaterialsPanelItem.materialHierarchy}" />
+		</p:column>
+
+		<p:column sortBy="#{materialNumberSetMaterialsPanelItem.shortText}" width="250" 
+			exportValue="#{materialNumberSetMaterialsPanelItem.shortText}" class="tdnowrap" >
+			<f:facet name="header">
+				<h:outputText value="#{i18n.lbl_attr_material_shorttext}"/>
+			</f:facet>
+			<h:outputText value="#{materialNumberSetMaterialsPanelItem.shortText}" styleClass="pf-tooltip-target" />
+		</p:column>
+
+		<p:column sortBy="#{materialNumberSetMaterialsPanelItem.ownerLocationCode}" width="100" 
+			exportHeaderValue="#{materialNumberSetMaterialsPanelItem.shortText}" class="thnowrap" >
+			<f:facet name="header">
+				<h:outputText value="#{i18n.col_materialnumbersetmaterialspanel_ownerlocationcode}" title="#{i18n.lbl_attr_ownerlocation_tooltip}" styleClass="pf-tooltip-target" />
+			</f:facet>
+			<h:outputText value="#{materialNumberSetMaterialsPanelItem.ownerLocationCode}" />
+		</p:column>
+	</p:dataTable>
+	<p/>
+
+	<h:outputText styleClass="label-field-mandatory" value="#{i18n.result_total_number_records} #{materialNumberSetMaterialsPanel.materialsList.size()}"/>
+
+
+
+<!--Kontextmenü mit Möglichkeit, eine Zelle oder eine Zeile zu kopieren -->
+
+	<h:inputHidden id="matsetcellText" value="#{materialNumberSetMaterialsPanel.cellText}" />
+	<h:inputHidden id="matsetrowCsv" value="#{materialNumberSetMaterialsPanel.rowCsv}" />
+
+
+	<p:contextMenu for="gridMaterialNumberSetMaterialsPanel" beforeShow="updateContextData(event, 'form:tabview2', 'matset')" >
+		<p:menuitem value="#{i18n.action_view}" ajax="true" icon="pi pi-file" id="gridMaterialNumberSetMaterialsPanel_mniView" rendered="#{userSession.checkAuthorizationString('ADMINISTRATOR;READONLY;SUPERUSER')}" action="#{materialNumberSetMaterialsPanel.openViewMaterialDialog}">
+			<f:setPropertyActionListener target="#{userSession.lastPage}" value="#{materialNumberSetMaterialsPanel.currentPageURL}"/>
+		</p:menuitem>
+		<p:menuitem value="#{i18n.action_refresh}" ajax="false" type="push" icon="pi pi-refresh" id="gridMaterialNumberSetMaterialsPanel_mniRefresh" actionListener="#{materialNumberSetMaterialsPanel.fetchMaterials}"/>
+
+		<p:separator/>
+
+		<p:menuitem value="#{i18n.ctxmenu_copy_cell}" actionListener="#{materialNumberSetMaterialsPanel.copyCellToClipboard}" icon="pi pi-copy" update="@none"/>
+		<p:menuitem value="#{i18n.ctxmenu_copy_row}" actionListener="#{materialNumberSetMaterialsPanel.copyRowToClipboard}" icon="pi pi-copy" update="@none"/>
+	</p:contextMenu>
+
+</ui:composition>

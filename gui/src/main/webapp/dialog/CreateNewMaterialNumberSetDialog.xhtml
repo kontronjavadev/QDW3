@@ -1,0 +1,84 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="jakarta.faces.facelets"
+	xmlns:h="jakarta.faces.html"
+	xmlns:f="jakarta.faces.core"
+	xmlns:p="http://primefaces.org/ui"
+	template="/templates/ui.xhtml">
+
+<f:metadata>
+	<f:viewAction action="#{createNewMaterialNumberSetDialog.initView()}"/>
+</f:metadata>
+
+<ui:define name="title">#{createNewMaterialNumberSetDialog.formTitle}</ui:define>
+
+<ui:define name="content">
+	<p:dialog header="#{i18n.feedback_dialog_header}" modal="true" widgetVar="msgBox" visible="#{(not empty facesContext.messageList)}">
+		<p:messages id="messages" showDetail="true" showSummary="true"/>
+	</p:dialog>
+
+	<h:panelGrid columns="3">
+		<div class="pi pi-file-edit" style="font-size: 2em"/>
+		<h:outputText id="lblFormTitle" value="&#160;#{createNewMaterialNumberSetDialog.formTitle}" styleClass="label-form-title"/>
+		<p:ajaxStatus style="width:16px;height:16px;">
+			<f:facet name="start">
+				<h:graphicImage value="/images/ajaxloading.gif"/>
+			</f:facet>
+
+			<f:facet name="complete">
+				<h:outputText value=""/>
+			</f:facet>
+		</p:ajaxStatus>
+	</h:panelGrid>
+
+	<p:panel>
+	<h:panelGrid columns="1">
+		<h:outputText styleClass="header-label" value="#{i18n.panel_basic_title}"/>
+	</h:panelGrid>
+
+	<h:panelGrid columns="3">
+
+		<h:outputLabel value="#{i18n.lbl_attr_materialnumberset_label} *:" for="txtLabel" styleClass="label-field-mandatory"/>
+		<p:inputText id="txtLabel" value="#{createNewMaterialNumberSetDialog.materialNumberSet.label}">
+			<f:validateRequired/>
+			<f:validateLength minimum="1" maximum="50"/>
+		</p:inputText>
+		<p:tooltip for="txtLabel" value=""/>
+
+	</h:panelGrid>
+	</p:panel>
+
+	<p/>
+
+	<p:panel>
+	<h:panelGrid columns="1">
+		<h:outputText styleClass="header-label" value="#{i18n.panel_createnewmaterialnumbersetdialog_panmaterials_title}"/>
+	</h:panelGrid>
+
+	<h:panelGrid columns="3">
+
+		<h:panelGroup id="listMaterialsGroup">
+		<h:outputLabel/>
+		<h:panelGrid columns="3">
+			<h:outputLabel styleClass="label-field-mandatory" value="#{i18n.label_list_enter_filter}" for="listMaterialsFilter"/>
+			<p:inputText id="listMaterialsFilter" value="#{createNewMaterialNumberSetDialog.materialsFilterCriterion}">
+			</p:inputText>
+			<p:commandButton value="#{i18n.command_filter}" process="listMaterialsGroup" action="#{createNewMaterialNumberSetDialog.filterMaterials}" update="listMaterials" id="listMaterialsButton"/>
+		</h:panelGrid>
+
+		<h:outputLabel value="" for="listMaterials"/>
+		<p:pickList id="listMaterials" value="#{createNewMaterialNumberSetDialog.materialsList}" converter="#{materialListDTOConverter}" addLabel="#{i18n.pick_list_add}" addAllLabel="#{i18n.pick_list_add_all}" removeLabel="#{i18n.pick_list_remove}" removeAllLabel="#{i18n.pick_list_remove_all}" var="listMaterialsItem" itemValue="#{listMaterialsItem}" itemLabel="#{listMaterialsItem.materialNumber}"/>
+		<p:tooltip for="listMaterials" value=""/>
+		</h:panelGroup>
+
+	</h:panelGrid>
+	</p:panel>
+
+	<p/>
+
+	<h:panelGrid columns="2">
+		<p:commandButton id="cmdSave" icon="pi pi-save" action="#{createNewMaterialNumberSetDialog.save}" value="#{i18n.command_save}" ajax="false"/>
+		<p:commandButton id="cmdBack" icon="pi pi-caret-left" value="#{i18n.command_back}" action="#{userSession.getLastPage}" immediate="true" ajax="false"/>
+	</h:panelGrid>
+
+</ui:define>
+</ui:composition>

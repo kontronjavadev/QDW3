@@ -267,10 +267,10 @@ public class NavigatorView implements Serializable {
         }
 
 
-        if (userSession.checkAuthorization(false, ROLE_ADMINISTRATOR, ROLE_READONLY)) {
+        if (userSession.checkAuthorization(false, ROLE_ADMINISTRATOR, ROLE_READONLY, ROLE_SUPERUSER)) {
             // Form group: Service
             final var itemGroup0005 = new DefaultTreeNode<>(FOLDER_TYPE, new TreeNavigatorItem(bundle.getString(FG_TOP_SERVICE)), root);
-            itemGroup0005.setExpanded(false);
+            itemGroup0005.setExpanded(true);
 
             if (userSession.checkAuthorization(false, ROLE_ADMINISTRATOR)) {
                 // Form group: Master data
@@ -338,6 +338,11 @@ public class NavigatorView implements Serializable {
             if (userSession.checkAuthorization(false, ROLE_ADMINISTRATOR, ROLE_READONLY))
                 new DefaultTreeNode<>(VIEW_TYPE, new TreeNavigatorItem(bundle.getString(FORM_X2MESSAGEVIEW_TITLE),
                         req.getContextPath() + "/view/X2MessageView.jsf"), itemGroup0005);
+
+            // Material number set
+            if (userSession.checkAuthorization(false, ROLE_ADMINISTRATOR, ROLE_READONLY, ROLE_SUPERUSER))
+                new DefaultTreeNode<>(VIEW_TYPE, new TreeNavigatorItem(bundle.getString(FORM_MATERIALNUMBERSETVIEW_TITLE),
+                        req.getContextPath() + "/view/MaterialNumberSetView.jsf"), itemGroup0005);
         }
 
         if (userSession.checkAuthorization(false, ROLE_ADMINISTRATOR, ROLE_SUPERUSER)) {
@@ -353,7 +358,7 @@ public class NavigatorView implements Serializable {
         if (userSession.checkAuthorization(false, ROLE_ADMINISTRATOR, ROLE_READONLY, ROLE_SUPERUSER)) {
             // Form group: Special reports
             final var itemGroup0008 = new DefaultTreeNode<>(FOLDER_TYPE, new TreeNavigatorItem(bundle.getString(FG_TOP_SPECIAL_REPORTS)), root);
-            itemGroup0008.setExpanded(true);
+            itemGroup0008.setExpanded(false);
 
             if (userSession.checkAuthorization(false, ROLE_ADMINISTRATOR, ROLE_READONLY, ROLE_SUPERUSER))
                 new DefaultTreeNode<>(CHART_TYPE,new TreeNavigatorItem(bundle.getString(FORM_FIELDPERFREPORT_TITLE), 
