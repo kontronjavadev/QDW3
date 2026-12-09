@@ -9,6 +9,7 @@ import com.kontron.qdw.domain.base.*;
 import java.util.*;
 
 import org.apache.commons.collections4.CollectionUtils;
+import org.apache.commons.lang3.StringUtils;
 
 import jakarta.validation.ConstraintViolationException;
 import com.kontron.qdw.repository.material.*;
@@ -55,13 +56,28 @@ public class MaterialBoundaryService {
             return Collections.emptyList();
         }
 
+        List<String> matNrMitWildcard = new ArrayList<>();
+        List<String> matNrOhneWildcard = new ArrayList<>();
+
+        materialNumbers.stream()
+                .filter(StringUtils::isNoneEmpty)
+                .forEach(matNr -> {
+                    if (matNr.contains("%")) {
+                        matNrMitWildcard.add(matNr);
+                    }
+                    else {
+                        matNrOhneWildcard.add(matNr);
+                    }
+                });
+
         final String jpql = "select m.materialNumber from Material m where m.materialNumber in :materialNumber";
         @SuppressWarnings("resource")
         final TypedQuery<String> query = repository.getEntityManager()
                 .createQuery(jpql, String.class)
-                .setParameter("materialNumber", materialNumbers);
+                .setParameter("materialNumber", matNrOhneWildcard);
 
-        return query.getResultList();
+        matNrMitWildcard.addAll(query.getResultList());
+        return matNrMitWildcard;
     }
 
 

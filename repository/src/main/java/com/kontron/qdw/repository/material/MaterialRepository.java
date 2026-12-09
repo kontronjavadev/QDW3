@@ -2,7 +2,11 @@ package com.kontron.qdw.repository.material;
 
 import java.util.*;
 import org.apache.commons.collections4.CollectionUtils;
+import org.apache.commons.lang3.StringUtils;
+
 import com.kontron.qdw.domain.material.*;
+import com.kontron.util.text.StringUtil;
+
 import java.util.stream.Collectors;
 import jakarta.persistence.*;
 import net.sourceforge.jbizmo.commons.jpa.*;
@@ -161,6 +165,53 @@ public class MaterialRepository extends AbstractRepository<Material, Long> {
                 .createQuery(stmt, Material.class)
                 .setParameter("paramMatNrn", materialNummern)
                 .getResultList();
+    }
+
+    /**
+     * Finde Materialien nach Material-Nummern oder per Wildcard.
+     * 
+     * @return Liste der gefundenen Einträgen
+     */
+    public List<Material> findByMaterialNumbersWildcard(Collection<String> materialNummern, boolean fetchRevisions) {
+        List<String> matNrOhneWildcard = new ArrayList<>();
+        List<String> matNrMitWildcard = new ArrayList<>();
+
+        materialNummern.stream()
+                .filter(StringUtils::isNotEmpty)
+                .forEach(matNr -> {
+                    if (matNr.contains("%")) {
+                        matNrMitWildcard.add(matNr);
+                    }
+                    else {
+                        matNrOhneWildcard.add(matNr);
+                    }
+                });
+
+        boolean reg = !matNrOhneWildcard.isEmpty();
+        boolean wc = !matNrMitWildcard.isEmpty();
+        boolean beide = reg && wc;
+
+        String stmt = "select a "
+                + "from Material a "
+                + (fetchRevisions ? "left join fetch a.revisions " : "")
+                + "where ";
+        if (reg) {
+            stmt += "a.materialNumber in :paramMatNrn ";
+        }
+        if (beide) {
+            stmt += "or ";
+        }
+        if (wc) {
+            stmt += StringUtil.collectionToSqlLikeString("a.materialNumber", matNrMitWildcard, false, false) + " ";
+        }
+
+        stmt += "order by a.materialNumber, a.creationDate desc";
+
+        TypedQuery<Material> query = em.createQuery(stmt, Material.class);
+        if (reg) {
+            query.setParameter("paramMatNrn", matNrOhneWildcard);
+        }
+        return query.getResultList();
     }
 
 

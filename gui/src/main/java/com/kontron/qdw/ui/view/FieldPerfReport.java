@@ -690,6 +690,11 @@ public class FieldPerfReport extends SuperView implements Serializable {
 
     public List<String> onCompleteMaterialNumber(String filter) {
         final var results = new ArrayList<String>();
+        if (filter.contains("%")) {
+            // Angabe mit Wildcard kann auch als solche übernommen werden
+            results.add(filter);
+        }
+
         try {
             final Collection<MaterialListDTO> items = materialService.findMaterials(filter + "%");
             for (final MaterialListDTO item : items) {

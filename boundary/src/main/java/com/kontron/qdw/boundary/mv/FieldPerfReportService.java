@@ -664,7 +664,7 @@ public class FieldPerfReportService {
             }
             else {
                 // es wurde direkt eine Menge an Materialnummern angegeben
-                materials = materialRepo.findByMaterialNumbersPlain(input.getMatNrs(), false);
+                materials = materialRepo.findByMaterialNumbersWildcard(input.getMatNrs(), false);
             }
             Set<Long> materialIds = materials.stream()
                     .map(Material::getId)
