@@ -5,14 +5,12 @@
 	xmlns:p="http://primefaces.org/ui">
 
 	<p:menubar>
-		<p:submenu icon="pi pi-file" label="#{i18n.mnu_file}" id="gridMaterialNumberSetMaterialsPanel_mniFile">
-		</p:submenu>
 		<p:submenu icon="pi pi-refresh" label="#{i18n.mnu_view}">
 			<p:menuitem value="#{i18n.action_refresh}" ajax="false" icon="pi pi-refresh" actionListener="#{materialNumberSetMaterialsPanel.fetchMaterials}"/>
 		</p:submenu>
 		<p:submenu icon="pi pi-print" label="#{i18n.mnu_export}">
 			<p:menuitem value="#{i18n.action_export_xls}" ajax="false" icon="pi pi-file-excel">
-				<p:dataExporter type="xls" target="gridMaterialNumberSetMaterialsPanel" fileName="MaterialList"/>
+				<p:dataExporter type="xlsxstream" target="gridMaterialNumberSetMaterialsPanel" fileName="MaterialList"/>
 			</p:menuitem>
 			<p:menuitem value="#{i18n.action_export_pdf}" ajax="false" icon="pi pi-file-pdf">
 				<p:dataExporter type="pdf" target="gridMaterialNumberSetMaterialsPanel" fileName="MaterialList"/>
@@ -20,17 +18,18 @@
 		</p:submenu>
 	</p:menubar>
 
-	<br/>
 
-	<p:dataTable id="gridMaterialNumberSetMaterialsPanel" var="materialNumberSetMaterialsPanelItem" rows="50"
+	<p:dataTable id="gridMaterialNumberSetMaterialsPanel" var="materialNumberSetMaterialsPanelItem" rows="50" 
+		selectionTextDisabled="false" allowUnsorting="true" resizeMode="expand" multiViewState="true" 
 		selectionMode="single"
 		selection="#{materialNumberSetMaterialsPanel.selItemOfMaterials}"
 		loadingMessage="#{i18n.action_fetch_data}"
-		value="#{materialNumberSetMaterialsPanel.materialsList}" scrollable="false"
+		value="#{materialNumberSetMaterialsPanel.materialsList}" 
+		scrollable="false" styleClass="panelScrollable" 
 		paginatorPosition="top" paginatorAlwaysVisible="false" paginator="true" resizableColumns="true"
 		rowKey="#{materialNumberSetMaterialsPanelItem.id}"
 		paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
-		rowsPerPageTemplate="10,50,100,500,1000">
+		rowsPerPageTemplate="50,150,400,1000,{ShowAll|'All'}">
 		<p:ajax event="rowDblselect" listener="#{materialNumberSetMaterialsPanel.onMaterialsGridDoubleClick}"/>
 
 		<p:column sortBy="#{materialNumberSetMaterialsPanelItem.materialNumber}" width="150" 

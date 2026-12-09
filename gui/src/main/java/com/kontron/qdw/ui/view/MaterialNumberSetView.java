@@ -1,30 +1,40 @@
 package com.kontron.qdw.ui.view;
 
-import org.slf4j.*;
-import com.kontron.qdw.boundary.material.*;
-import java.lang.invoke.*;
-import org.primefaces.model.DualListModel;
-import net.sourceforge.jbizmo.commons.webclient.primefaces.search.*;
-import com.kontron.qdw.ui.dialog.*;
 import static com.kontron.qdw.ui.TranslationKeys.*;
-import net.sourceforge.jbizmo.commons.webclient.primefaces.util.*;
-import jakarta.faces.application.FacesMessage;
-import java.util.*;
-import jakarta.faces.view.*;
-import java.text.*;
 import static com.kontron.qdw.ui.UserSession.*;
-import com.kontron.qdw.ui.*;
-import com.kontron.qdw.service.*;
-import com.kontron.qdw.dto.material.*;
-import jakarta.faces.model.*;
-import jakarta.inject.*;
-import net.sourceforge.jbizmo.commons.search.dto.*;
+
+import java.io.Serializable;
+import java.lang.invoke.MethodHandles;
+import java.text.DecimalFormatSymbols;
+import java.util.*;
+
+import org.primefaces.model.DualListModel;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import com.kontron.qdw.boundary.material.MaterialNumberSetBoundaryService;
+import com.kontron.qdw.dto.material.MaterialNumberSetSearchDTO;
+import com.kontron.qdw.service.SavedQueryService;
+import com.kontron.qdw.ui.UserSession;
+import com.kontron.qdw.ui.dialog.*;
+import com.kontron.qdw.ui.view.util.SuperView;
+
+import jakarta.faces.application.FacesMessage;
+import jakarta.faces.model.SelectItem;
+import jakarta.faces.view.ViewScoped;
+import jakarta.inject.Inject;
+import jakarta.inject.Named;
+import net.sourceforge.jbizmo.commons.annotation.Customized;
 import net.sourceforge.jbizmo.commons.annotation.Generated;
-import java.io.*;
+import net.sourceforge.jbizmo.commons.search.dto.SearchDTO;
+import net.sourceforge.jbizmo.commons.search.dto.SearchFieldDataTypeEnum;
+import net.sourceforge.jbizmo.commons.webclient.primefaces.search.JSFSearchFieldDTO;
+import net.sourceforge.jbizmo.commons.webclient.primefaces.search.SearchInputFieldValidationException;
+import net.sourceforge.jbizmo.commons.webclient.primefaces.util.MessageUtil;
 
 @Named("materialNumberSetView")
 @ViewScoped
-public class MaterialNumberSetView extends AbstractSearchableView implements Serializable {
+public class MaterialNumberSetView extends SuperView implements Serializable {
     @Generated
     private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
     @Generated
@@ -78,6 +88,132 @@ public class MaterialNumberSetView extends AbstractSearchableView implements Ser
         this.queryManager = queryManager;
     }
 
+
+
+    /**
+     * Initialize view
+     */
+    @Customized
+    public void initView() {
+        logger.debug("Initialize view");
+
+        bundle = ResourceBundle.getBundle(DEFAULT_BUNDLE_NAME, userSession.getLocale());
+
+        // Check if user is allowed to open this page!
+        if (!userSession.checkAuthorization(true, ROLE_ADMINISTRATOR, ROLE_READONLY, ROLE_SUPERUSER)) {
+            return;
+        }
+
+
+        formTitle = bundle.getString(FORM_MATERIALNUMBERSETVIEW_TITLE);
+
+        if (searchObj == null) {
+            // Check if previous search exists!
+            final SearchDTO lastSearch = queryManager.getLastQuery(userSession.getPrincipal().getId(), VIEW_ID);
+            if (lastSearch != null) {
+                searchObj = lastSearch;
+                prepareAfterLoad();
+            }
+            else {
+                initSearchObject();
+            }
+        }
+
+        initProperties();
+        fetchMaterialNumberSets();
+
+        logger.debug("View initialization finished");
+    }
+
+    /**
+     * Initialize search object
+     */
+    @Customized
+    public void initSearchObject() {
+        searchObj = new SearchDTO();
+        int colOrderId = -1;
+
+        // Initialize search object
+        searchObj.setMaxResult(1000);
+        searchObj.setExactFilterMatch(true);
+        searchObj.setCaseSensitive(true);
+        searchObj.setCount(true);
+
+        refreshFormatSettings();
+
+        new JSFSearchFieldDTO(searchObj, ++colOrderId, MaterialNumberSetSearchDTO.SELECT_LABEL,
+                bundle.getString(LBL_ATTR_MATERIALNUMBERSET_LABEL), SearchFieldDataTypeEnum.STRING, 150);
+        new JSFSearchFieldDTO(searchObj, ++colOrderId, MaterialNumberSetSearchDTO.SELECT_CREATIONDATE,
+                bundle.getString(LBL_ATTR_ABSTRACTENTITYWITHID_CREATIONDATE), SearchFieldDataTypeEnum.LOCAL_DATE_TIME, 120);
+        new JSFSearchFieldDTO(searchObj, ++colOrderId, MaterialNumberSetSearchDTO.SELECT_LASTUPDATE,
+                bundle.getString(LBL_ATTR_ABSTRACTENTITYWITHID_LASTUPDATE), SearchFieldDataTypeEnum.LOCAL_DATE_TIME, 120);
+
+        visibleFields = new DualListModel<>();
+        visibleFields.setSource(new ArrayList<>());
+        visibleFields.setTarget(searchObj.getSearchFields());
+    }
+
+    /**
+     * Perform data fetch operation
+     */
+    @Customized
+    public void fetchMaterialNumberSets() {
+        logger.debug("Perform data fetch operation");
+
+        try {
+            preSearch();
+        }
+        catch (final SearchInputFieldValidationException e) {
+            MessageUtil.sendFacesMessage(bundle, FacesMessage.SEVERITY_INFO, SEARCH_INPUT_VALIDATION, "", e.getSearchFieldName());
+            return;
+        }
+
+        refreshFormatSettings();
+
+        try {
+            materialNumberSetsList = materialNumberSetService.searchAllMaterialNumberSets(searchObj);
+
+            if (searchObj.isCount()) {
+                if (materialNumberSetsList.size() == searchObj.getMaxResult()) {
+                    countResult = materialNumberSetService.countAllMaterialNumberSets(searchObj);
+                }
+                else {
+                    countResult = materialNumberSetsList.size();
+                }
+            }
+
+            queryManager.saveQuery(userSession.getPrincipal().getId(), VIEW_ID, null, searchObj);
+        }
+        catch (final Exception e) {
+            logger.error("Error while fetching data!", e);
+
+            MessageUtil.sendFacesMessage(bundle, FacesMessage.SEVERITY_ERROR, OPERATION_FETCH_FAIL, e);
+        }
+        finally {
+            postSearch();
+        }
+    }
+
+    @Override
+    protected String getViewName() {
+        return VIEW_ID;
+    }
+
+    @Override
+    public void resetSearchObject() {
+        initSearchObject();
+        fetchMaterialNumberSets();
+    }
+
+    /**
+     * Handle single click event: set selection to reselect after switching to another view and back to this view.
+     */
+    public void onClick() {
+        onClickId(materialNumberSetsList, MaterialNumberSetSearchDTO::getId, this::setSelectedObject);
+    }
+
+
+
     /**
      * @return the list of elements
      */
@@ -109,8 +245,9 @@ public class MaterialNumberSetView extends AbstractSearchableView implements Ser
     public void onDoubleClick() {
         logger.debug("Handle double-click event");
 
-        if (userSession.redirectTo(getCurrentPageURL(), openEditMaterialNumberSetDialog()))
+        if (userSession.redirectTo(getCurrentPageURL(), openEditMaterialNumberSetDialog())) {
             return;
+        }
 
         userSession.redirectTo(getCurrentPageURL(), openViewMaterialNumberSetDialog());
     }
@@ -155,8 +292,9 @@ public class MaterialNumberSetView extends AbstractSearchableView implements Ser
             return "";
         }
 
-        if (userSession.checkAuthorization(false, ROLE_ADMINISTRATOR, ROLE_READONLY, ROLE_SUPERUSER))
+        if (userSession.checkAuthorization(false, ROLE_ADMINISTRATOR, ROLE_READONLY, ROLE_SUPERUSER)) {
             url = EditMaterialNumberSetDialog.PAGE_INIT_URL + newId;
+        }
 
         userSession.setLastPage(getCurrentPageURL());
         return url;
@@ -170,8 +308,9 @@ public class MaterialNumberSetView extends AbstractSearchableView implements Ser
     public String openCreateNewMaterialNumberSetDialog() {
         var url = "";
 
-        if (userSession.checkAuthorization(false, ROLE_ADMINISTRATOR, ROLE_SUPERUSER))
+        if (userSession.checkAuthorization(false, ROLE_ADMINISTRATOR, ROLE_SUPERUSER)) {
             url = CreateNewMaterialNumberSetDialog.PAGE_INIT_URL;
+        }
 
         return url;
     }
@@ -184,8 +323,9 @@ public class MaterialNumberSetView extends AbstractSearchableView implements Ser
     public String openEditMaterialNumberSetDialog() {
         var url = "";
 
-        if (userSession.checkAuthorization(false, ROLE_ADMINISTRATOR, ROLE_READONLY, ROLE_SUPERUSER))
+        if (userSession.checkAuthorization(false, ROLE_ADMINISTRATOR, ROLE_READONLY, ROLE_SUPERUSER)) {
             url = EditMaterialNumberSetDialog.PAGE_INIT_URL + selectedObject.getId();
+        }
 
         return url;
     }
@@ -198,8 +338,9 @@ public class MaterialNumberSetView extends AbstractSearchableView implements Ser
     public String openViewMaterialNumberSetDialog() {
         var url = "";
 
-        if (userSession.checkAuthorization(false, ROLE_ADMINISTRATOR, ROLE_READONLY, ROLE_SUPERUSER))
+        if (userSession.checkAuthorization(false, ROLE_ADMINISTRATOR, ROLE_READONLY, ROLE_SUPERUSER)) {
             url = ViewMaterialNumberSetDialog.PAGE_INIT_URL + selectedObject.getId();
+        }
 
         return url;
     }
@@ -247,6 +388,7 @@ public class MaterialNumberSetView extends AbstractSearchableView implements Ser
     /**
      * @return the name of the selected saved query
      */
+    @Override
     @Generated
     public String getSelectedSavedQuery() {
         return selectedSavedQuery;
@@ -278,101 +420,6 @@ public class MaterialNumberSetView extends AbstractSearchableView implements Ser
         searchObj.setNumberFormat(userSession.getNumberFormat());
         searchObj.setDecimalSeparator(DecimalFormatSymbols.getInstance(userSession.getLocale()).getDecimalSeparator());
         searchObj.setGroupingSeparator(DecimalFormatSymbols.getInstance(userSession.getLocale()).getGroupingSeparator());
-    }
-
-    /**
-     * Initialize search object
-     */
-    @Generated
-    public void initSearchObject() {
-        searchObj = new SearchDTO();
-        int colOrderId = -1;
-
-        // Initialize search object
-        searchObj.setMaxResult(1000);
-        searchObj.setExactFilterMatch(true);
-        searchObj.setCaseSensitive(false);
-        searchObj.setCount(false);
-
-        refreshFormatSettings();
-
-        new JSFSearchFieldDTO(searchObj, ++colOrderId, MaterialNumberSetSearchDTO.SELECT_LABEL, bundle.getString(LBL_ATTR_MATERIALNUMBERSET_LABEL),
-                SearchFieldDataTypeEnum.STRING, 150);
-        new JSFSearchFieldDTO(searchObj, ++colOrderId, MaterialNumberSetSearchDTO.SELECT_CREATIONDATE,
-                bundle.getString(LBL_ATTR_ABSTRACTENTITYWITHID_CREATIONDATE), SearchFieldDataTypeEnum.LOCAL_DATE_TIME, 120);
-        new JSFSearchFieldDTO(searchObj, ++colOrderId, MaterialNumberSetSearchDTO.SELECT_LASTUPDATE,
-                bundle.getString(LBL_ATTR_ABSTRACTENTITYWITHID_LASTUPDATE), SearchFieldDataTypeEnum.LOCAL_DATE_TIME, 120);
-
-        visibleFields = new DualListModel<>();
-        visibleFields.setSource(new ArrayList<>());
-        visibleFields.setTarget(searchObj.getSearchFields());
-    }
-
-    /**
-     * Initialize view
-     */
-    @Generated
-    public void initView() {
-        logger.debug("Initialize view");
-
-        bundle = ResourceBundle.getBundle(DEFAULT_BUNDLE_NAME, userSession.getLocale());
-
-        // Check if user is allowed to open this page!
-        if (!userSession.checkAuthorization(true, ROLE_ADMINISTRATOR, ROLE_READONLY, ROLE_SUPERUSER))
-            return;
-
-
-        formTitle = bundle.getString(FORM_MATERIALNUMBERSETVIEW_TITLE);
-
-        // Check if previous search exists!
-        final SearchDTO lastSearch = queryManager.getLastQuery(userSession.getPrincipal().getId(), VIEW_ID);
-
-        if (lastSearch != null) {
-            searchObj = lastSearch;
-
-            prepareAfterLoad();
-        }
-        else
-            initSearchObject();
-
-        fetchMaterialNumberSets();
-
-        logger.debug("View initialization finished");
-    }
-
-    /**
-     * Perform data fetch operation
-     */
-    @Generated
-    public void fetchMaterialNumberSets() {
-        logger.debug("Perform data fetch operation");
-
-        try {
-            preSearch();
-        }
-        catch (final SearchInputFieldValidationException e) {
-            MessageUtil.sendFacesMessage(bundle, FacesMessage.SEVERITY_INFO, SEARCH_INPUT_VALIDATION, "", e.getSearchFieldName());
-            return;
-        }
-
-        refreshFormatSettings();
-
-        try {
-            materialNumberSetsList = materialNumberSetService.searchAllMaterialNumberSets(searchObj);
-
-            if (searchObj.isCount())
-                countResult = materialNumberSetService.countAllMaterialNumberSets(searchObj);
-
-            queryManager.saveQuery(userSession.getPrincipal().getId(), VIEW_ID, null, searchObj);
-        }
-        catch (final Exception e) {
-            logger.error("Error while fetching data!", e);
-
-            MessageUtil.sendFacesMessage(bundle, FacesMessage.SEVERITY_ERROR, OPERATION_FETCH_FAIL, e);
-        }
-        finally {
-            postSearch();
-        }
     }
 
     /**
@@ -439,8 +486,9 @@ public class MaterialNumberSetView extends AbstractSearchableView implements Ser
         final var items = new SelectItem[savedQueries.size()];
         int i = 0;
 
-        for (final String item : savedQueries)
+        for (final String item : savedQueries) {
             items[i++] = new SelectItem(item, item);
+        }
 
         return items;
     }
@@ -450,8 +498,9 @@ public class MaterialNumberSetView extends AbstractSearchableView implements Ser
      */
     @Generated
     public void deleteSavedQuery() {
-        if (selectedSavedQuery == null)
+        if (selectedSavedQuery == null) {
             return;
+        }
 
         logger.debug("Delete saved query");
 
@@ -466,8 +515,9 @@ public class MaterialNumberSetView extends AbstractSearchableView implements Ser
      */
     @Generated
     public void runSavedQuery() {
-        if (selectedSavedQuery == null)
+        if (selectedSavedQuery == null) {
             return;
+        }
 
         logger.debug("Run saved query");
 
