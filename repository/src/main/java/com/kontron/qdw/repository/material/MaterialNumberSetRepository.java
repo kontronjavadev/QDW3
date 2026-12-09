@@ -1,5 +1,7 @@
 package com.kontron.qdw.repository.material;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.*;
 import com.kontron.qdw.domain.material.*;
 import jakarta.persistence.*;
@@ -7,6 +9,7 @@ import net.sourceforge.jbizmo.commons.jpa.*;
 import jakarta.ejb.*;
 import jakarta.validation.*;
 import net.sourceforge.jbizmo.commons.repository.*;
+import net.sourceforge.jbizmo.commons.annotation.Customized;
 import net.sourceforge.jbizmo.commons.annotation.Generated;
 
 @Stateless
@@ -72,7 +75,7 @@ public class MaterialNumberSetRepository extends AbstractRepository<MaterialNumb
      * @throws ConstraintViolationException if the validation of the persistent attributes has failed
      * @return the new material number set
      */
-    @Generated
+    @Customized
     public MaterialNumberSet copy(MaterialNumberSet sourceObject, MaterialNumberSet targetObject, long loggedOnUserId) {
         boolean flushAndRefresh = false;
 
@@ -82,7 +85,7 @@ public class MaterialNumberSetRepository extends AbstractRepository<MaterialNumb
             targetObject = new MaterialNumberSet();
         }
 
-        targetObject.setLabel(sourceObject.getLabel());
+        targetObject.setLabel(sourceObject.getLabel() + " - " + LocalDate.now().format(DateTimeFormatter.BASIC_ISO_DATE));
 
         targetObject = persist(targetObject, true, false, false);
 
