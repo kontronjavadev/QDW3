@@ -14020,8 +14020,8 @@
     <boundaryMethods name="findById" comment="" returnType="/630" methodType="FIND_BY_ID" serviceMethod="/632/@repositoryMethods.0">
       <methodParameters name="id" type="/0/@allSupportedTypes.2" hint=""/>
     </boundaryMethods>
-    <boundaryMethods name="searchAllMaterialNumberSets" comment="Search for material number set objects" returnType="/643" returnTypeModifier="List" queryStatement="from MaterialNumberSet a" customStatement="" methodType="SEARCH" serviceMethod="/632/@repositoryMethods.15"/>
-    <boundaryMethods name="countAllMaterialNumberSets" comment="Count material number set objects" returnType="/0/@allSupportedTypes.2" queryStatement="from MaterialNumberSet a" customStatement="" methodType="COUNT" serviceMethod="/632/@repositoryMethods.16"/>
+    <boundaryMethods name="searchAllMaterialNumberSets" comment="Search for material number set objects" returnType="/643" returnTypeModifier="List" queryStatement="from MaterialNumberSet a" customStatement="order by a.label" methodType="SEARCH" serviceMethod="/632/@repositoryMethods.15"/>
+    <boundaryMethods name="countAllMaterialNumberSets" comment="Count material number set objects" returnType="/0/@allSupportedTypes.2" queryStatement="from MaterialNumberSet a" customStatement="order by a.label" methodType="COUNT" serviceMethod="/632/@repositoryMethods.16"/>
     <boundaryMethods name="deleteMaterialNumberSet" comment="Delete existing material number set" returnType="/0/@allSupportedTypes.0" serviceMethod="/632/@repositoryMethods.7">
       <methodParameters name="id" type="/0/@allSupportedTypes.2"/>
     </boundaryMethods>

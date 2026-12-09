@@ -92,7 +92,7 @@ public class MaterialNumberSetBoundaryService {
         selectTokens.add(MaterialNumberSetSearchDTO.SELECT_CREATIONDATE);
         selectTokens.add(MaterialNumberSetSearchDTO.SELECT_LASTUPDATE);
 
-        searchObj.setFromClause("from MaterialNumberSet a");
+        searchObj.setFromClause("from MaterialNumberSet a order by a.label");
 
         return repository.search(searchObj, MaterialNumberSetSearchDTO.class, selectTokens);
     }
@@ -107,7 +107,7 @@ public class MaterialNumberSetBoundaryService {
     @PermitAll
     @TransactionAttribute(TransactionAttributeType.REQUIRES_NEW)
     public long countAllMaterialNumberSets(SearchDTO searchObj) {
-        searchObj.setFromClause("from MaterialNumberSet a");
+        searchObj.setFromClause("from MaterialNumberSet a order by a.label");
 
         return repository.count(searchObj);
     }
