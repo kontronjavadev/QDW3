@@ -2,12 +2,9 @@ package com.kontron.qdw.dto.mv.report;
 
 import java.io.Serializable;
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
-import com.kontron.qdw.dto.base.CustomerDTO;
-import com.kontron.qdw.dto.base.PlantSearchDTO;
-import com.kontron.qdw.dto.base.SupplierDTO;
+import com.kontron.qdw.dto.base.*;
 import com.kontron.qdw.dto.material.MaterialNumberSetDTO;
 import com.kontron.qdw.dto.material.SerialNumberSetDTO;
 import com.kontron.qdw.dto.mv.DistributionType;
@@ -80,6 +77,9 @@ public class FieldPerfReportSearchObject implements Serializable {
     // Erweiterung für Details
     private LocalDate shipDate = null;
     private LocalDate returnDate = null;
+
+    // Erweiterug caching
+    private Set<Long> cachedMaterialIds = new HashSet<>();
 
 
 
@@ -433,6 +433,20 @@ public class FieldPerfReportSearchObject implements Serializable {
 
     public void setReturnDate(LocalDate returnDate) {
         this.returnDate = returnDate;
+    }
+
+
+
+    public void clearSearchCache() {
+        cachedMaterialIds = new HashSet<>();
+    }
+
+    public Set<Long> getCachedMaterialIds() {
+        return cachedMaterialIds;
+    }
+
+    public void setCachedMaterialIds(Set<Long> cachedMaterialIds) {
+        this.cachedMaterialIds = cachedMaterialIds;
     }
 
 }

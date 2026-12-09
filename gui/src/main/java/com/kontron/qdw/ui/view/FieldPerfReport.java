@@ -257,6 +257,7 @@ public class FieldPerfReport extends SuperView implements Serializable {
         try {
             queryManager.saveQueryTyped(userSession.getPrincipal().getId(), VIEW_ID, null, reportSearchObj);
 
+            reportSearchObj.clearSearchCache();
             HashMap<String, Long> shipPerMonth = reportService.getShipmentsPerMonth(reportSearchObj);
             HashMap<String, Long> lastYearReturn = reportService.getLastYearReturn(reportSearchObj);
             HashMap<String, Long> qRelevantReturn = reportService.getFirstYearReturn(reportSearchObj);

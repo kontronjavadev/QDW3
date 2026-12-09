@@ -657,18 +657,22 @@ public class FieldPerfReportService {
 
         // eines der beiden ist gesetzt
         if (!input.getMatNrs().isEmpty() || input.getSelectedMatNrSet() != null) {
-            List<Material> materials;
-            if (input.getSelectedMatNrSet() != null) {
-                // es wurde ein Set an Materialnummern verwendet
-                materials = materialNumberSetRepo.getMaterials(input.getSelectedMatNrSet().getId());
+            // Material-Ids bereits gecached?
+            if (input.getCachedMaterialIds() == null) {
+                List<Material> materials;
+                if (input.getSelectedMatNrSet() != null) {
+                    // es wurde ein Set an Materialnummern verwendet
+                    materials = materialNumberSetRepo.getMaterials(input.getSelectedMatNrSet().getId());
+                }
+                else {
+                    // es wurde direkt eine Menge an Materialnummern angegeben
+                    materials = materialRepo.findByMaterialNumbersWildcard(input.getMatNrs(), false);
+                }
+                input.setCachedMaterialIds(materials.stream()
+                        .map(Material::getId)
+                        .collect(Collectors.toSet()));
             }
-            else {
-                // es wurde direkt eine Menge an Materialnummern angegeben
-                materials = materialRepo.findByMaterialNumbersWildcard(input.getMatNrs(), false);
-            }
-            Set<Long> materialIds = materials.stream()
-                    .map(Material::getId)
-                    .collect(Collectors.toSet());
+            Set<Long> materialIds = input.getCachedMaterialIds();
 
             // make SQL-String
             queryStatement.append("and ").append(materialAttribute).append(" ");
