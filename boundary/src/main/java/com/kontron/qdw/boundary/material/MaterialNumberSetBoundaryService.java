@@ -2,7 +2,7 @@ package com.kontron.qdw.boundary.material;
 
 import com.kontron.qdw.domain.material.*;
 import net.sourceforge.jbizmo.commons.search.exception.*;
-import static net.sourceforge.jbizmo.commons.jpa.AbstractRepository.DEFAULT_LIST_SIZE;
+import static net.sourceforge.jbizmo.commons.jpa.AbstractRepository.MAX_LIST_SIZE;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -250,7 +250,7 @@ public class MaterialNumberSetBoundaryService {
         final var searchObj = new SearchDTO();
         searchObj.setExactFilterMatch(true);
         searchObj.setCaseSensitive(true);
-        searchObj.setMaxResult(DEFAULT_LIST_SIZE);
+        searchObj.setMaxResult(MAX_LIST_SIZE);
         searchObj.setFromClause("from MaterialNumberSet x join x.materials a join a.ownerLocation b join a.materialClass c join a.materialType d");
 
         final var parentFilterField = searchObj.addSearchField("x.id", SearchFieldDataTypeEnum.LONG);
