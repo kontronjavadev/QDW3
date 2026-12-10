@@ -31,47 +31,45 @@
 	</h:panelGrid>
 
 	<p:panel>
-	<h:panelGrid columns="1">
-		<h:outputText styleClass="header-label" value="#{i18n.panel_basic_title}"/>
-	</h:panelGrid>
-
-	<h:panelGrid columns="3">
-
-		<h:outputLabel value="#{i18n.lbl_attr_materialnumberset_label} *:" for="txtLabel" styleClass="label-field-mandatory"/>
-		<p:inputText id="txtLabel" value="#{createNewMaterialNumberSetDialog.materialNumberSet.label}">
-			<f:validateRequired/>
-			<f:validateLength minimum="1" maximum="50"/>
-		</p:inputText>
-		<p:tooltip for="txtLabel" value=""/>
-
-	</h:panelGrid>
-	</p:panel>
-
-	<p/>
-
-	<p:panel>
-	<h:panelGrid columns="1">
-		<h:outputText styleClass="header-label" value="#{i18n.panel_createnewmaterialnumbersetdialog_panmaterials_title}"/>
-	</h:panelGrid>
-
-	<h:panelGrid columns="3">
-
-		<h:panelGroup id="listMaterialsGroup">
-		<h:outputLabel/>
-		<h:panelGrid columns="3">
-			<h:outputLabel styleClass="label-field-mandatory" value="#{i18n.label_list_enter_filter}" for="listMaterialsFilter"/>
-			<p:inputText id="listMaterialsFilter" value="#{createNewMaterialNumberSetDialog.materialsFilterCriterion}">
-			</p:inputText>
-			<p:commandButton value="#{i18n.command_filter}" process="listMaterialsGroup" action="#{createNewMaterialNumberSetDialog.filterMaterials}" update="listMaterials" id="listMaterialsButton"/>
+		<h:panelGrid columns="1">
+			<h:outputText styleClass="header-label" value="#{i18n.panel_basic_title}"/>
 		</h:panelGrid>
 
-		<h:outputLabel value="" for="listMaterials"/>
-		<p:pickList id="listMaterials" value="#{createNewMaterialNumberSetDialog.materialsList}" converter="#{materialListDTOConverter}" addLabel="#{i18n.pick_list_add}" addAllLabel="#{i18n.pick_list_add_all}" removeLabel="#{i18n.pick_list_remove}" removeAllLabel="#{i18n.pick_list_remove_all}" var="listMaterialsItem" itemValue="#{listMaterialsItem}" itemLabel="#{listMaterialsItem.materialNumber}"/>
-		<p:tooltip for="listMaterials" value=""/>
-		</h:panelGroup>
-
-	</h:panelGrid>
+		<h:panelGrid columns="3">
+			<h:outputLabel value="#{i18n.lbl_attr_materialnumberset_label} *:" for="txtLabel" styleClass="label-field-mandatory"/>
+			<p:inputText id="txtLabel" value="#{createNewMaterialNumberSetDialog.materialNumberSet.label}">
+				<f:validateRequired/>
+				<f:validateLength minimum="1" maximum="50"/>
+			</p:inputText>
+			<p:tooltip for="txtLabel" value=""/>
+		</h:panelGrid>
 	</p:panel>
+
+
+	<p:panel>
+		<h:panelGrid columns="1">
+			<h:outputText styleClass="header-label" value="#{i18n.panel_createnewmaterialnumbersetdialog_panmaterials_title}"/>
+		</h:panelGrid>
+
+		<h:panelGrid columns="3">
+			<h:panelGroup id="listMaterialsGroup">
+				<h:outputLabel />
+				<h:panelGrid columns="3">
+					<h:outputLabel styleClass="label-field-mandatory" value="#{i18n.label_list_enter_filter}" for="listMaterialsFilter" />
+					<p:inputText id="listMaterialsFilter" value="#{createNewMaterialNumberSetDialog.materialsFilterCriterion}" />
+					<p:commandButton value="#{i18n.command_filter}" process="listMaterialsGroup" action="#{createNewMaterialNumberSetDialog.filterMaterials}" update="listMaterials" id="listMaterialsButton" />
+				</h:panelGrid>
+
+				<h:outputLabel value="" for="listMaterials" />
+				<p:pickList id="listMaterials" value="#{createNewMaterialNumberSetDialog.materialsList}" 
+					converter="#{materialTypeListDTOCreateMatNrSetConverter}" 
+					var="itm" itemValue="#{itm}" itemLabel="#{itm.materialNumber}" 
+					addLabel="#{i18n.pick_list_add}" addAllLabel="#{i18n.pick_list_add_all}" removeLabel="#{i18n.pick_list_remove}" removeAllLabel="#{i18n.pick_list_remove_all}" />
+				<p:tooltip for="listMaterials" value="" />
+			</h:panelGroup>
+		</h:panelGrid>
+	</p:panel>
+
 
 	<p/>
 

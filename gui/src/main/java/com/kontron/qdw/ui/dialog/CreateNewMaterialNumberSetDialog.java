@@ -1,22 +1,33 @@
 package com.kontron.qdw.ui.dialog;
 
-import org.slf4j.*;
-import jakarta.faces.context.*;
-import com.kontron.qdw.boundary.material.*;
-import java.lang.invoke.*;
-import org.primefaces.model.DualListModel;
 import static com.kontron.qdw.ui.TranslationKeys.*;
-import net.sourceforge.jbizmo.commons.webclient.primefaces.util.*;
-import jakarta.servlet.http.*;
-import jakarta.faces.application.FacesMessage;
-import java.util.*;
-import jakarta.faces.view.*;
 import static com.kontron.qdw.ui.UserSession.*;
-import com.kontron.qdw.ui.*;
-import com.kontron.qdw.dto.material.*;
-import jakarta.inject.*;
+
+import java.io.Serializable;
+import java.lang.invoke.MethodHandles;
+import java.util.*;
+import java.util.function.Function;
+import java.util.stream.Collectors;
+
+import org.primefaces.model.DualListModel;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import com.kontron.qdw.boundary.material.MaterialBoundaryService;
+import com.kontron.qdw.boundary.material.MaterialNumberSetBoundaryService;
+import com.kontron.qdw.dto.material.MaterialListDTO;
+import com.kontron.qdw.dto.material.MaterialNumberSetCreateDTO;
+import com.kontron.qdw.ui.UserSession;
+
+import jakarta.faces.application.FacesMessage;
+import jakarta.faces.context.FacesContext;
+import jakarta.faces.view.ViewScoped;
+import jakarta.inject.Inject;
+import jakarta.inject.Named;
+import jakarta.servlet.http.HttpServletResponse;
+import net.sourceforge.jbizmo.commons.annotation.Customized;
 import net.sourceforge.jbizmo.commons.annotation.Generated;
-import java.io.*;
+import net.sourceforge.jbizmo.commons.webclient.primefaces.util.MessageUtil;
 
 @Named("createNewMaterialNumberSetDialog")
 @ViewScoped
@@ -43,6 +54,9 @@ public class CreateNewMaterialNumberSetDialog implements Serializable {
     private DualListModel<MaterialListDTO> materialsList;
     @Generated
     private String materialsFilterCriterion;
+    private Map<String, MaterialListDTO> materialCache = new HashMap<>();
+
+
 
     /**
      * Default constructor
@@ -68,6 +82,40 @@ public class CreateNewMaterialNumberSetDialog implements Serializable {
         this.userSession = userSession;
         this.materialService = materialService;
     }
+
+
+
+    /** getAsObject() des Converters ruft diese Methode auf, um nicht für jeden Eintrag eine DB-Abfrage machen zu müssen. */
+    public MaterialListDTO getMatDtoFromCache(String submittedValue) {
+        return materialCache.get(submittedValue);
+    }
+
+    /**
+     * Perform filter operation
+     */
+    @Customized
+    public void filterMaterials() {
+        List<MaterialListDTO> selectedMaterials = materialsList.getTarget();
+        try {
+            final List<MaterialListDTO> materialsSourceList = materialService.findMaterials(materialsFilterCriterion);
+
+            materialCache.clear();
+            materialCache.putAll(materialsSourceList.stream()
+                    .collect(Collectors.toMap(MaterialListDTO::getMaterialNumber, Function.identity())));
+            materialCache.putAll(selectedMaterials.stream()
+                    .collect(Collectors.toMap(MaterialListDTO::getMaterialNumber, Function.identity())));
+
+            materialsSourceList.removeAll(selectedMaterials);
+            materialsSourceList.sort(Comparator.comparing(MaterialListDTO::getMaterialNumber));
+            materialsList = new DualListModel<>(materialsSourceList, selectedMaterials);
+        }
+        catch (final Exception e) {
+            logger.error("Error while fetching data for list field 'listMaterials'!", e);
+            materialsList = new DualListModel<>(Collections.emptyList(), selectedMaterials);
+        }
+    }
+
+
 
     /**
      * @return the model object
@@ -134,27 +182,6 @@ public class CreateNewMaterialNumberSetDialog implements Serializable {
     }
 
     /**
-     * Perform filter operation
-     */
-    @Generated
-    public void filterMaterials() {
-        materialsList = new DualListModel<>(Collections.emptyList(), materialsList.getTarget());
-
-        if (materialsFilterCriterion == null || materialsFilterCriterion.isEmpty())
-            return;
-
-        try {
-            final List<MaterialListDTO> materialsSourceList = materialService.findMaterials(materialsFilterCriterion);
-            materialsSourceList.removeAll(materialsList.getTarget());
-
-            materialsList = new DualListModel<>(materialsSourceList, materialsList.getTarget());
-        }
-        catch (final Exception e) {
-            logger.error("Error while fetching data for list field 'listMaterials'!", e);
-        }
-    }
-
-    /**
      * Initialize dialog
      */
     @Generated
@@ -164,8 +191,9 @@ public class CreateNewMaterialNumberSetDialog implements Serializable {
         bundle = ResourceBundle.getBundle(DEFAULT_BUNDLE_NAME, userSession.getLocale());
 
         // Check if user is allowed to open this page!
-        if (!userSession.checkAuthorization(true, ROLE_ADMINISTRATOR, ROLE_SUPERUSER))
+        if (!userSession.checkAuthorization(true, ROLE_ADMINISTRATOR, ROLE_SUPERUSER)) {
             return;
+        }
 
 
         try {
