@@ -213,6 +213,22 @@ public class MaterialRepository extends AbstractRepository<Material, Long> {
         return query.getResultList();
     }
 
+    /**
+     * Finde Materialien nach Ids
+     * 
+     * @return Liste der gefundenen Einträgen
+     */
+    public List<Material> findByIds(Collection<Long> ids, boolean fetchRevisions) {
+        String stmt = "select a "
+                + "from Material a "
+                + (fetchRevisions ? "left join fetch a.revisions " : "")
+                + "where a.id in :ids ";
+        return em
+                .createQuery(stmt, Material.class)
+                .setParameter("ids", ids)
+                .getResultList();
+    }
+
 
 
     /**

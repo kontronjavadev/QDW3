@@ -4,6 +4,8 @@ import com.kontron.qdw.domain.material.*;
 import net.sourceforge.jbizmo.commons.search.exception.*;
 import static net.sourceforge.jbizmo.commons.jpa.AbstractRepository.DEFAULT_LIST_SIZE;
 import java.util.*;
+import java.util.stream.Collectors;
+
 import jakarta.validation.ConstraintViolationException;
 import com.kontron.qdw.repository.material.*;
 import com.kontron.qdw.dto.material.*;
@@ -12,19 +14,22 @@ import jakarta.ejb.*;
 import jakarta.annotation.security.*;
 import net.sourceforge.jbizmo.commons.search.dto.*;
 import net.sourceforge.jbizmo.commons.repository.*;
+import net.sourceforge.jbizmo.commons.annotation.Customized;
 import net.sourceforge.jbizmo.commons.annotation.Generated;
 
 @Stateless
 public class MaterialNumberSetBoundaryService {
     @Generated
     private final MaterialNumberSetRepository repository;
+    private final MaterialRepository materialRepository;
 
     /**
      * Default constructor
      */
     @Generated
     public MaterialNumberSetBoundaryService() {
-        this.repository = null;
+        repository = null;
+        materialRepository = null;
     }
 
     /**
@@ -33,9 +38,88 @@ public class MaterialNumberSetBoundaryService {
      */
     @Inject
     @Generated
-    public MaterialNumberSetBoundaryService(MaterialNumberSetRepository repository) {
+    public MaterialNumberSetBoundaryService(MaterialNumberSetRepository repository, MaterialRepository materialRepository) {
         this.repository = repository;
+        this.materialRepository = materialRepository;
     }
+
+
+
+    /**
+     * Update existing material number set object
+     * @param matNrSetNeu the material number set to update
+     * @throws UniqueConstraintViolationException if a unique constraint check has failed
+     * @throws ConstraintViolationException if the validation of one or more persistent attribute values has failed
+     */
+    @Customized
+    @PermitAll
+    @TransactionAttribute(TransactionAttributeType.REQUIRES_NEW)
+    public void updateMaterialNumberSet(MaterialNumberSetUpdateDTO matNrSetNeu) {
+        // Find and attach matNrSetNeu
+        MaterialNumberSet matNrSetExist = repository.findById(matNrSetNeu.getId(), true);
+
+        matNrSetExist.setLabel(matNrSetNeu.getLabel() != null ? matNrSetNeu.getLabel().trim() : null);
+        matNrSetExist.setVersion(matNrSetNeu.getVersion());
+
+        // long start = System.currentTimeMillis();
+        // List<Material> materials = materialRepository.findByIds(matNrSetNeu.getMaterials().stream().map(MaterialListDTO::getId).toList(), false);
+        // matNrSetExist.setMaterials(materials);
+        // long end = System.currentTimeMillis();
+        // System.out.println("Material holen: " + (end - start) + " ms");
+
+
+        // matNrSetExist hat alle Materialien attached, matNrSetNeu hingegen detached, also abgleichen, um nur die nötigen nachzuladen
+        Set<Long> sollStand = matNrSetNeu.getMaterials().stream().map(MaterialListDTO::getId).collect(Collectors.toSet());
+
+        // nicht länger vorhandene Materialien aus dem matNrSetExist entfernen
+        matNrSetExist.getMaterials().removeIf(mat -> !sollStand.contains(mat.getId()));
+        // bisherige Materialien des matNrSetExist entfernen, um nur die hinzugekommenen nachzuladen
+        sollStand.removeAll(matNrSetExist.getMaterials().stream().map(Material::getId).toList());
+
+        List<Material> hinzugekommeneMat = materialRepository.findByIds(sollStand, false);
+        matNrSetExist.getMaterials().addAll(hinzugekommeneMat);
+
+
+        repository.merge(matNrSetExist, true, true);
+    }
+
+    /**
+     * Create new material number set
+     * @param object
+     * @throws UniqueConstraintViolationException if a unique constraint check has failed
+     * @throws ConstraintViolationException if the validation of one or more persistent attribute values has failed
+     * @return the persisted material number set object
+     */
+    @Customized
+    @PermitAll
+    @TransactionAttribute(TransactionAttributeType.REQUIRES_NEW)
+    public MaterialNumberSetCreateDTO createMaterialNumberSet(MaterialNumberSetCreateDTO object) {
+        // Create new object to be persisted
+        MaterialNumberSet newMaterialNumberSet = new MaterialNumberSet();
+        newMaterialNumberSet.setLabel(object.getLabel() != null ? object.getLabel().trim() : null);
+
+        Set<Long> matIds = object.getMaterials().stream().map(MaterialListDTO::getId).collect(Collectors.toSet());
+        List<Material> mats = materialRepository.findByIds(matIds, false);
+        newMaterialNumberSet.setMaterials(mats);
+
+
+        // newMaterialNumberSet.setMaterials(new ArrayList<>());
+        // for (final MaterialListDTO a : object.getMaterials()) {
+        // final Material b = repository.getReference(Material.class, a.getId());
+        // newMaterialNumberSet.getMaterials().add(b);
+        // }
+
+
+        newMaterialNumberSet = repository.persist(newMaterialNumberSet, true, true, true);
+
+        object.setId(newMaterialNumberSet.getId());
+        object.setVersion(newMaterialNumberSet.getVersion());
+        object.setCreationDate(newMaterialNumberSet.getCreationDate());
+
+        return object;
+    }
+
+
 
     /**
      * @return a list of material number sets objects
@@ -142,37 +226,6 @@ public class MaterialNumberSetBoundaryService {
     }
 
     /**
-     * Create new material number set
-     * @param object
-     * @throws UniqueConstraintViolationException if a unique constraint check has failed
-     * @throws ConstraintViolationException if the validation of one or more persistent attribute values has failed
-     * @return the persisted material number set object
-     */
-    @Generated
-    @PermitAll
-    @TransactionAttribute(TransactionAttributeType.REQUIRES_NEW)
-    public MaterialNumberSetCreateDTO createMaterialNumberSet(MaterialNumberSetCreateDTO object) {
-        // Create new object to be persisted
-        var newMaterialNumberSet = new MaterialNumberSet();
-        newMaterialNumberSet.setLabel(object.getLabel() != null ? object.getLabel().trim() : null);
-        newMaterialNumberSet.setMaterials(new ArrayList<>());
-
-        for (final MaterialListDTO a : object.getMaterials()) {
-            final Material b = repository.getReference(Material.class, a.getId());
-            newMaterialNumberSet.getMaterials().add(b);
-        }
-
-
-        newMaterialNumberSet = repository.persist(newMaterialNumberSet, true, true, true);
-
-        object.setId(newMaterialNumberSet.getId());
-        object.setVersion(newMaterialNumberSet.getVersion());
-        object.setCreationDate(newMaterialNumberSet.getCreationDate());
-
-        return object;
-    }
-
-    /**
      * Get all materials of a given material number set
      * @param id
      * @return a list of material objects
@@ -226,32 +279,6 @@ public class MaterialNumberSetBoundaryService {
         dto.setLastUpdate(materialNumberSet.getLastUpdate());
 
         return dto;
-    }
-
-    /**
-     * Update existing material number set object
-     * @param object the material number set to update
-     * @throws UniqueConstraintViolationException if a unique constraint check has failed
-     * @throws ConstraintViolationException if the validation of one or more persistent attribute values has failed
-     */
-    @Generated
-    @PermitAll
-    @TransactionAttribute(TransactionAttributeType.REQUIRES_NEW)
-    public void updateMaterialNumberSet(MaterialNumberSetUpdateDTO object) {
-        // Find and attach object
-        MaterialNumberSet materialNumberSet = repository.findById(object.getId(), true);
-
-        materialNumberSet.setLabel(object.getLabel() != null ? object.getLabel().trim() : null);
-        materialNumberSet.setVersion(object.getVersion());
-        materialNumberSet.setMaterials(new ArrayList<>());
-
-        for (final MaterialListDTO a : object.getMaterials()) {
-            final Material b = repository.getReference(Material.class, a.getId());
-            materialNumberSet.getMaterials().add(b);
-        }
-
-
-        repository.merge(materialNumberSet, true, false);
     }
 
     /**
