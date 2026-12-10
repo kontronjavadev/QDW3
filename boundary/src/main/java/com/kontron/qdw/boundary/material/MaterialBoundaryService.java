@@ -105,7 +105,10 @@ public class MaterialBoundaryService {
                 .createQuery(jpql, String.class)
                 .setParameter("materialNumber", matNrOhneWildcard);
 
-        matNrMitWildcard.addAll(query.getResultList());
+        List<String> resultList = query.getResultList();
+        if (CollectionUtils.isNotEmpty(resultList)) {
+            matNrMitWildcard.addAll(resultList);
+        }
         return matNrMitWildcard;
     }
 
