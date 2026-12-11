@@ -1,19 +1,24 @@
 package com.kontron.qdw.boundary.material;
 
-import com.kontron.qdw.domain.serial.*;
-import com.kontron.qdw.domain.material.*;
-import net.sourceforge.jbizmo.commons.search.exception.*;
 import static net.sourceforge.jbizmo.commons.jpa.AbstractRepository.MAX_LIST_SIZE;
-import java.util.*;
-import jakarta.validation.ConstraintViolationException;
-import com.kontron.qdw.repository.material.*;
-import com.kontron.qdw.dto.serial.*;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import com.kontron.qdw.domain.material.SerialNumberSet;
 import com.kontron.qdw.dto.material.*;
-import jakarta.inject.*;
+import com.kontron.qdw.dto.serial.SerialNumberSetSerialObjectsDTO;
+import com.kontron.qdw.repository.material.SerialNumberSetRepository;
+
+import jakarta.annotation.security.PermitAll;
 import jakarta.ejb.*;
-import jakarta.annotation.security.*;
-import net.sourceforge.jbizmo.commons.search.dto.*;
+import jakarta.inject.Inject;
+import jakarta.validation.ConstraintViolationException;
+import net.sourceforge.jbizmo.commons.annotation.Customized;
 import net.sourceforge.jbizmo.commons.annotation.Generated;
+import net.sourceforge.jbizmo.commons.search.dto.SearchDTO;
+import net.sourceforge.jbizmo.commons.search.dto.SearchFieldDataTypeEnum;
+import net.sourceforge.jbizmo.commons.search.exception.GeneralSearchException;
 
 @Stateless
 public class SerialNumberSetBoundaryService {
@@ -37,6 +42,82 @@ public class SerialNumberSetBoundaryService {
     public SerialNumberSetBoundaryService(SerialNumberSetRepository repository) {
         this.repository = repository;
     }
+
+
+
+    /**
+     * Create new serial number set
+     * @param object
+     * @throws ConstraintViolationException if the validation of one or more persistent attribute values has failed
+     * @return the persisted serial number set object
+     */
+    @Customized
+    @PermitAll
+    @TransactionAttribute(TransactionAttributeType.REQUIRES_NEW)
+    public SerialNumberSetCreateDTO createSerialNumberSet(SerialNumberSetCreateDTO object) {
+        // Create new object to be persisted
+        var newSerialNumberSet = new SerialNumberSet();
+        newSerialNumberSet.setCode(object.getCode() != null ? object.getCode().trim() : null);
+        newSerialNumberSet.setShortText(object.getShortText() != null ? object.getShortText().trim() : null);
+        newSerialNumberSet.setComment(object.getComment() != null ? object.getComment().trim() : null);
+        newSerialNumberSet.setSerialNumbers(new ArrayList<>(object.getSerialNumbers()));
+
+
+        newSerialNumberSet = repository.persist(newSerialNumberSet, true, true);
+
+        object.setCreationDate(newSerialNumberSet.getCreationDate());
+        object.setVersion(newSerialNumberSet.getVersion());
+
+        return object;
+    }
+
+    /**
+     * Update existing serial number set object
+     * @param object the serial number set to update
+     * @throws ConstraintViolationException if the validation of one or more persistent attribute values has failed
+     */
+    @Customized
+    @PermitAll
+    @TransactionAttribute(TransactionAttributeType.REQUIRES_NEW)
+    public void updateSerialNumberSet(SerialNumberSetUpdateDTO object) {
+        // Find and attach object
+        SerialNumberSet serialNumberSet = repository.findById(object.getCode(), true);
+
+        serialNumberSet.setShortText(object.getShortText() != null ? object.getShortText().trim() : null);
+        serialNumberSet.setComment(object.getComment() != null ? object.getComment().trim() : null);
+        serialNumberSet.setVersion(object.getVersion());
+        serialNumberSet.setSerialNumbers(new ArrayList<>(object.getSerialNumbers()));
+
+
+        repository.merge(serialNumberSet, false);
+    }
+
+    /**
+     * Find serial number set by its ID
+     * @param code
+     * @return the serial number set object
+     */
+    @Customized
+    @PermitAll
+    @TransactionAttribute(TransactionAttributeType.REQUIRES_NEW)
+    public SerialNumberSetUpdateDTO getSerialNumberSetForUpdate(String code) {
+        // Find persistent object
+        final SerialNumberSet serialNumberSet = repository.findById(code, true);
+
+        final SerialNumberSetUpdateDTO dto = new SerialNumberSetUpdateDTO();
+        dto.setCode(serialNumberSet.getCode());
+        dto.setShortText(serialNumberSet.getShortText());
+        dto.setComment(serialNumberSet.getComment());
+        dto.setCreationDate(serialNumberSet.getCreationDate());
+        dto.setLastUpdate(serialNumberSet.getLastUpdate());
+        dto.setVersion(serialNumberSet.getVersion());
+
+        dto.setSerialNumbers(new ArrayList<>(serialNumberSet.getSerialNumbers()));
+
+        return dto;
+    }
+
+
 
     /**
      * @param code
@@ -196,97 +277,6 @@ public class SerialNumberSetBoundaryService {
         dto.setCreationDate(serialNumberSet.getCreationDate());
         dto.setLastUpdate(serialNumberSet.getLastUpdate());
         dto.setVersion(serialNumberSet.getVersion());
-
-        return dto;
-    }
-
-    /**
-     * Create new serial number set
-     * @param object
-     * @throws ConstraintViolationException if the validation of one or more persistent attribute values has failed
-     * @return the persisted serial number set object
-     */
-    @Generated
-    @PermitAll
-    @TransactionAttribute(TransactionAttributeType.REQUIRES_NEW)
-    public SerialNumberSetCreateDTO createSerialNumberSet(SerialNumberSetCreateDTO object) {
-        // Create new object to be persisted
-        var newSerialNumberSet = new SerialNumberSet();
-        newSerialNumberSet.setCode(object.getCode() != null ? object.getCode().trim() : null);
-        newSerialNumberSet.setShortText(object.getShortText() != null ? object.getShortText().trim() : null);
-        newSerialNumberSet.setComment(object.getComment() != null ? object.getComment().trim() : null);
-        newSerialNumberSet.setSerialObjects(new ArrayList<>());
-
-        for (final SerialObjectListDTO a : object.getSerialObjects()) {
-            final SerialObject b = repository.getReference(SerialObject.class, a.getId());
-            newSerialNumberSet.getSerialObjects().add(b);
-        }
-
-
-        newSerialNumberSet = repository.persist(newSerialNumberSet, true, true);
-
-        object.setCreationDate(newSerialNumberSet.getCreationDate());
-        object.setVersion(newSerialNumberSet.getVersion());
-
-        return object;
-    }
-
-    /**
-     * Update existing serial number set object
-     * @param object the serial number set to update
-     * @throws ConstraintViolationException if the validation of one or more persistent attribute values has failed
-     */
-    @Generated
-    @PermitAll
-    @TransactionAttribute(TransactionAttributeType.REQUIRES_NEW)
-    public void updateSerialNumberSet(SerialNumberSetUpdateDTO object) {
-        // Find and attach object
-        SerialNumberSet serialNumberSet = repository.findById(object.getCode(), true);
-
-        serialNumberSet.setShortText(object.getShortText() != null ? object.getShortText().trim() : null);
-        serialNumberSet.setComment(object.getComment() != null ? object.getComment().trim() : null);
-        serialNumberSet.setVersion(object.getVersion());
-        serialNumberSet.setSerialObjects(new ArrayList<>());
-
-        for (final SerialObjectListDTO a : object.getSerialObjects()) {
-            final SerialObject b = repository.getReference(SerialObject.class, a.getId());
-            serialNumberSet.getSerialObjects().add(b);
-        }
-
-
-        repository.merge(serialNumberSet, false);
-    }
-
-    /**
-     * Find serial number set by its ID
-     * @param code
-     * @return the serial number set object
-     */
-    @Generated
-    @PermitAll
-    @TransactionAttribute(TransactionAttributeType.REQUIRES_NEW)
-    public SerialNumberSetUpdateDTO getSerialNumberSetForUpdate(String code) {
-        // Find persistent object
-        final SerialNumberSet serialNumberSet = repository.findById(code, true);
-
-        final var dto = new SerialNumberSetUpdateDTO();
-        dto.setCode(serialNumberSet.getCode());
-        dto.setShortText(serialNumberSet.getShortText());
-        dto.setComment(serialNumberSet.getComment());
-        dto.setCreationDate(serialNumberSet.getCreationDate());
-        dto.setLastUpdate(serialNumberSet.getLastUpdate());
-        dto.setVersion(serialNumberSet.getVersion());
-
-        dto.setSerialObjects(new ArrayList<>());
-
-        for (final SerialObject listElement : serialNumberSet.getSerialObjects()) {
-            final var listDTO = new SerialObjectListDTO();
-            listDTO.setId(listElement.getId());
-            listDTO.setSerialNumber(listElement.getSerialNumber());
-
-            dto.getSerialObjects().add(listDTO);
-        }
-
 
         return dto;
     }

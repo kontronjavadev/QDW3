@@ -1,14 +1,16 @@
 package com.kontron.qdw.domain.material;
 
-import com.kontron.qdw.domain.serial.*;
+import java.util.ArrayList;
+import java.util.Collection;
+
+import com.kontron.qdw.domain.base.AbstractFuntionalEntity;
+
 import jakarta.persistence.*;
-import java.util.*;
 import net.sourceforge.jbizmo.commons.annotation.Generated;
-import com.kontron.qdw.domain.base.*;
 
 @Entity
 @Table(name = "serial_number_set_tab")
-@NamedQuery(name = SerialNumberSet.NQ_GET_SERIALOBJECTS, query = "select b from SerialNumberSet a join a.serialObjects b where a.code = :code")
+@NamedQuery(name = SerialNumberSet.NQ_GET_SERIALNUMBERS, query = "select b from SerialNumberSet a join a.serialNumbers b where a.code = :code")
 @NamedQuery(name = SerialNumberSet.NQ_DELETE_ALL, query = "delete from SerialNumberSet a")
 @NamedQuery(name = SerialNumberSet.NQ_DELETE, query = "delete from SerialNumberSet a where a.code = :code")
 @NamedQuery(name = SerialNumberSet.NQ_GET_ALL, query = "select a from SerialNumberSet a")
@@ -24,17 +26,18 @@ public class SerialNumberSet extends AbstractFuntionalEntity {
     public static final String NQ_DELETE = "SerialNumberSet.delete";
     @Generated
     public static final String NQ_GET_SERIALOBJECTS = "SerialNumberSet.getSerialObjects";
+    public static final String NQ_GET_SERIALNUMBERS = "SerialNumberSet.getSerialNumbers";
     @Generated
     public static final String NQ_GET_ALL = "SerialNumberSet.getAll";
     @Generated
     public static final String NQ_CHECK = "SerialNumberSet.check";
     @Generated
     public static final String NQ_FIND = "SerialNumberSet.find";
-    @ManyToMany(fetch = FetchType.LAZY)
-    @JoinTable(name = "serial_number_set_item_tab", joinColumns = { @JoinColumn(name = "serial_number_set") }, inverseJoinColumns = {
-            @JoinColumn(name = "serial_number") })
-    @Generated
-    private Collection<SerialObject> serialObjects = new ArrayList<>();
+
+    @ElementCollection(fetch = FetchType.LAZY)
+    @CollectionTable(name = "serial_number_set_item_tab", joinColumns = @JoinColumn(name = "serial_number_set", referencedColumnName = "code"))
+    @Column(name = "serial_number", nullable = false, length = 50)
+    private Collection<String> serialNumbers = new ArrayList<>();
 
     /**
      * Default constructor
@@ -52,25 +55,8 @@ public class SerialNumberSet extends AbstractFuntionalEntity {
         super(code);
     }
 
-    /**
-     * @return a collection of serial objects
-     */
-    @Generated
-    public Collection<SerialObject> getSerialObjects() {
-        return this.serialObjects;
-    }
 
-    /**
-     * @param serialObjects the serial objects to set
-     */
-    @Generated
-    public void setSerialObjects(Collection<SerialObject> serialObjects) {
-        this.serialObjects = serialObjects;
-    }
 
-    /* (non-Javadoc)
-     * @see java.lang.Object#equals(java.lang.Object)
-     */
     @Generated
     @Override
     public boolean equals(Object obj) {
@@ -100,9 +86,6 @@ public class SerialNumberSet extends AbstractFuntionalEntity {
         return true;
     }
 
-    /* (non-Javadoc)
-     * @see java.lang.Object#hashCode()
-     */
     @Generated
     @Override
     public int hashCode() {
@@ -112,6 +95,16 @@ public class SerialNumberSet extends AbstractFuntionalEntity {
         }
 
         return getCode().hashCode();
+    }
+
+
+
+    public Collection<String> getSerialNumbers() {
+        return serialNumbers;
+    }
+
+    public void setSerialNumbers(Collection<String> serialNumbers) {
+        this.serialNumbers = serialNumbers;
     }
 
 }

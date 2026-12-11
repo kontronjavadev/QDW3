@@ -100,8 +100,7 @@
 
 				<h:outputLabel value="" for="listSerialObjects"/>
 				<p:pickList id="listSerialObjects" value="#{editSerialNumberSetDialog.serialObjectsList}" 
-					converter="#{serialObjectListDTOConverter}" 
-					var="itm" itemValue="#{itm}" itemLabel="#{itm.serialNumber}" 
+					var="itm" itemValue="#{itm}" itemLabel="#{itm}" 
 					addLabel="#{i18n.pick_list_add}" addAllLabel="#{i18n.pick_list_add_all}" removeLabel="#{i18n.pick_list_remove}" removeAllLabel="#{i18n.pick_list_remove_all}" />
 				<p:tooltip for="listSerialObjects" value=""/>
 

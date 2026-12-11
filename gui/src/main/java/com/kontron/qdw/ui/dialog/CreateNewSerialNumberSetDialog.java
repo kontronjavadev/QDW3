@@ -1,24 +1,29 @@
 package com.kontron.qdw.ui.dialog;
 
-import org.slf4j.*;
-import jakarta.faces.context.*;
-import com.kontron.qdw.boundary.material.*;
-import java.lang.invoke.*;
-import org.primefaces.model.DualListModel;
 import static com.kontron.qdw.ui.TranslationKeys.*;
-import net.sourceforge.jbizmo.commons.webclient.primefaces.util.*;
-import jakarta.servlet.http.*;
-import jakarta.faces.application.FacesMessage;
-import java.util.*;
-import com.kontron.qdw.dto.serial.*;
-import com.kontron.qdw.boundary.serial.*;
-import jakarta.faces.view.*;
 import static com.kontron.qdw.ui.UserSession.*;
-import com.kontron.qdw.ui.*;
-import com.kontron.qdw.dto.material.*;
-import jakarta.inject.*;
+
+import java.io.Serializable;
+import java.lang.invoke.MethodHandles;
+import java.util.*;
+
+import org.primefaces.model.DualListModel;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import com.kontron.qdw.boundary.material.SerialNumberSetBoundaryService;
+import com.kontron.qdw.boundary.serial.SerialObjectBoundaryService;
+import com.kontron.qdw.dto.material.SerialNumberSetCreateDTO;
+import com.kontron.qdw.ui.UserSession;
+
+import jakarta.faces.application.FacesMessage;
+import jakarta.faces.context.FacesContext;
+import jakarta.faces.view.ViewScoped;
+import jakarta.inject.Inject;
+import jakarta.inject.Named;
+import jakarta.servlet.http.HttpServletResponse;
 import net.sourceforge.jbizmo.commons.annotation.Generated;
-import java.io.*;
+import net.sourceforge.jbizmo.commons.webclient.primefaces.util.MessageUtil;
 
 @Named("createNewSerialNumberSetDialog")
 @ViewScoped
@@ -42,7 +47,7 @@ public class CreateNewSerialNumberSetDialog implements Serializable {
     @Generated
     private final transient SerialObjectBoundaryService serialObjectService;
     @Generated
-    private DualListModel<SerialObjectListDTO> serialObjectsList;
+    private DualListModel<String> serialObjectsList;
     @Generated
     private String serialObjectsFilterCriterion;
 
@@ -107,7 +112,7 @@ public class CreateNewSerialNumberSetDialog implements Serializable {
      * @return the item list
      */
     @Generated
-    public DualListModel<SerialObjectListDTO> getSerialObjectsList() {
+    public DualListModel<String> getSerialObjectsList() {
         return serialObjectsList;
     }
 
@@ -115,7 +120,7 @@ public class CreateNewSerialNumberSetDialog implements Serializable {
      * @param serialObjectsList
      */
     @Generated
-    public void setSerialObjectsList(DualListModel<SerialObjectListDTO> serialObjectsList) {
+    public void setSerialObjectsList(DualListModel<String> serialObjectsList) {
         this.serialObjectsList = serialObjectsList;
     }
 
@@ -142,11 +147,12 @@ public class CreateNewSerialNumberSetDialog implements Serializable {
     public void filterSerialObjects() {
         serialObjectsList = new DualListModel<>(Collections.emptyList(), serialObjectsList.getTarget());
 
-        if (serialObjectsFilterCriterion == null || serialObjectsFilterCriterion.isEmpty())
+        if (serialObjectsFilterCriterion == null || serialObjectsFilterCriterion.isEmpty()) {
             return;
+        }
 
         try {
-            final List<SerialObjectListDTO> serialObjectsSourceList = serialObjectService.findSerialObjects(serialObjectsFilterCriterion);
+            final List<String> serialObjectsSourceList = serialObjectService.findSerialObjects(serialObjectsFilterCriterion);
             serialObjectsSourceList.removeAll(serialObjectsList.getTarget());
 
             serialObjectsList = new DualListModel<>(serialObjectsSourceList, serialObjectsList.getTarget());
@@ -166,15 +172,16 @@ public class CreateNewSerialNumberSetDialog implements Serializable {
         bundle = ResourceBundle.getBundle(DEFAULT_BUNDLE_NAME, userSession.getLocale());
 
         // Check if user is allowed to open this page!
-        if (!userSession.checkAuthorization(true, ROLE_ADMINISTRATOR, ROLE_SUPERUSER))
+        if (!userSession.checkAuthorization(true, ROLE_ADMINISTRATOR, ROLE_SUPERUSER)) {
             return;
+        }
 
 
         try {
             serialNumberSet = new SerialNumberSetCreateDTO();
 
-            final var serialObjectsSourceList = new ArrayList<SerialObjectListDTO>();
-            final var serialObjectsTargetList = new ArrayList<SerialObjectListDTO>();
+            final var serialObjectsSourceList = new ArrayList<String>();
+            final var serialObjectsTargetList = new ArrayList<String>();
 
             serialObjectsList = new DualListModel<>(serialObjectsSourceList, serialObjectsTargetList);
 
@@ -210,7 +217,7 @@ public class CreateNewSerialNumberSetDialog implements Serializable {
         try {
             logger.debug("Perform save operation");
 
-            serialNumberSet.setSerialObjects(serialObjectsList.getTarget());
+            serialNumberSet.setSerialNumbers(serialObjectsList.getTarget());
             serialNumberSetService.createSerialNumberSet(serialNumberSet);
 
             return userSession.getLastPage();

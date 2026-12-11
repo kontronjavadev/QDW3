@@ -14,11 +14,13 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import org.apache.commons.collections4.CollectionUtils;
+import org.apache.commons.lang3.StringUtils;
 
 import jakarta.validation.ConstraintViolationException;
 import com.kontron.qdw.dto.serial.*;
 import com.kontron.qdw.dto.material.*;
 import jakarta.inject.*;
+import jakarta.persistence.TypedQuery;
 import jakarta.ejb.*;
 import jakarta.annotation.security.*;
 
@@ -223,6 +225,39 @@ public class SerialObjectBoundaryService {
      * @return a list of serial object objects
      * @throws GeneralSearchException if the search operation has failed
      */
+    @Customized
+    @PermitAll
+    @TransactionAttribute(TransactionAttributeType.REQUIRES_NEW)
+    public List<String> findSerialObjects(String filter) {
+        // wenn kein Filtertext oder nur Wildcard angegeben, entfällt die Filterung und es wird ohne Filter gesucht
+        boolean useFilter = StringUtils.isNotEmpty(filter) && !filter.equals(WILDCARD);
+        String whereClause = "";
+        if (useFilter) {
+            whereClause = "where so.serialNumber like :serialNumber ";
+        }
+
+        String jpql = "select distinct so.serialNumber from SerialObject so " + whereClause;
+
+
+        @SuppressWarnings("resource")
+        final TypedQuery<String> query = repository.getEntityManager()
+                .createQuery(jpql, String.class)
+                .setMaxResults(SMALL_LIST_SIZE);
+        if (useFilter) {
+            query.setParameter("serialNumber", filter + WILDCARD);
+        }
+
+        return query.getResultList();
+    }
+
+
+
+    /**
+     * Search for serial object objects
+     * @param filter
+     * @return a list of serial object objects
+     * @throws GeneralSearchException if the search operation has failed
+     */
     @PermitAll
     @TransactionAttribute(TransactionAttributeType.REQUIRES_NEW)
     public List<SerialObjectCompareDTO> findSerialObjectsForCompare(String filter) {
@@ -251,49 +286,6 @@ public class SerialObjectBoundaryService {
         }
 
         return repository.search(searchObj, SerialObjectCompareDTO.class, selectTokens);
-    }
-
-
-
-    /**
-     * Search for serial object objects
-     * @param filter
-     * @return a list of serial object objects
-     * @throws GeneralSearchException if the search operation has failed
-     */
-    @Generated
-    @PermitAll
-    @TransactionAttribute(TransactionAttributeType.REQUIRES_NEW)
-    public List<SerialObjectListDTO> findSerialObjects(String filter) {
-        if (filter != null && !filter.isEmpty() && !filter.equals(WILDCARD)) {
-            try {
-                Long.parseLong(filter);
-            }
-            catch (NumberFormatException e) {
-                return Collections.emptyList();
-            }
-        }
-
-        // Collect the select tokens of all fields that should be fetched
-        final var selectTokens = new ArrayList<String>();
-        selectTokens.add(SerialObjectListDTO.SELECT_ID);
-        selectTokens.add(SerialObjectListDTO.SELECT_SERIALNUMBER);
-
-        // Initialize the search object
-        final var searchObj = new SearchDTO();
-        searchObj.setExactFilterMatch(true);
-        searchObj.setCaseSensitive(true);
-        searchObj.setMaxResult(SMALL_LIST_SIZE);
-        searchObj.setFromClause("from SerialObject a");
-
-        if (filter != null && !filter.isEmpty() && !filter.equals(WILDCARD)) {
-            final var filterField = searchObj.addSearchField(SerialObjectListDTO.SELECT_SERIALNUMBER, SearchFieldDataTypeEnum.STRING);
-            filterField.setFilterCriteria(filter);
-            filterField.setSortIndex(1);
-            filterField.setSortOrder(SortDirectionEnum.ASC);
-        }
-
-        return repository.search(searchObj, SerialObjectListDTO.class, selectTokens);
     }
 
     /**
