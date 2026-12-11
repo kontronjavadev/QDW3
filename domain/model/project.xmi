@@ -2149,7 +2149,7 @@
   </net.sourceforge.jbizmo.model.dto:DTOBean>
   <net.sourceforge.jbizmo.model.java:Namespace name="material" parent="/2" javaTypes="/194 /584 /113 /632 /198 /196 /112 /631 /633" project="/0"/>
   <net.sourceforge.jbizmo.model.java:Namespace name="material" parent="/1" javaTypes="/193 /583 /197 /117 /634 /195 /129 /636" project="/0"/>
-  <net.sourceforge.jbizmo.model.java:Namespace name="material" parent="/3" javaTypes="/208 /202 /190 /582 /588 /601 /597 /116 /233 /125 /121 /242 /239 /191 /321 /646 /630 /649 /642 /659 /654 /205 /219 /192 /226 /223 /213 /246 /128 /232 /137 /133 /231 /635 /565 /663" project="/0"/>
+  <net.sourceforge.jbizmo.model.java:Namespace name="material" parent="/3" javaTypes="/208 /202 /190 /582 /588 /601 /597 /116 /233 /125 /121 /242 /239 /191 /321 /646 /630 /649 /642 /659 /654 /205 /219 /192 /226 /223 /213 /246 /128 /232 /137 /133 /231 /635 /565 /663 /671 /675 /680" project="/0"/>
   <net.sourceforge.jbizmo.model.java:Namespace name="material" parent="/4" project="/0"/>
   <net.sourceforge.jbizmo.model.repository:Repository name="MaterialTypeRepository" comment="Create, read, update and delete services for material type objects." namespace="/108">
     <domainObject href="package-material.xmi#//@domainObjects.0"/>
@@ -8553,7 +8553,7 @@
       <associationList xsi:type="net.sourceforge.net.model.domain:ManyToOneAssociation" href="package-mv.xmi#//@domainObjects.2/@associations.1"/>
     </attributes>
   </net.sourceforge.jbizmo.model.dto:DTOBean>
-  <net.sourceforge.jbizmo.model.client:FormGroup name="Service" groupOrder="5" forms="/643 /655 /397 /639 /660 /403 /548 /559 /650 /415 /409 /573 /602" panels="/647 /563 /566 /552 /664" roles="/0/@roles.0 /0/@roles.1 /0/@roles.2" project="/0">
+  <net.sourceforge.jbizmo.model.client:FormGroup name="Service" groupOrder="5" forms="/643 /672 /655 /676 /397 /639 /660 /403 /548 /559 /650 /667 /415 /409 /573 /602" panels="/647 /664 /563 /566 /552" roles="/0/@roles.0 /0/@roles.1 /0/@roles.2" project="/0">
     <childGroups name="Master data" parentGroup="/396" forms="/450 /465 /476 /487 /510 /525 /540 /446 /461 /479 /490 /506 /521 /536 /453 /468 /483 /498 /513 /528 /543 /442 /457 /472 /494 /502 /517 /532" roles="/0/@roles.0"/>
   </net.sourceforge.jbizmo.model.client:FormGroup>
   <net.sourceforge.jbizmo.model.client:Form name="MaterializedServiceMessageView" formType="SEARCHABLE_VIEW" formGroup="/396" title="Materialized service orders" formPanels="/398" dTO="/400" roles="/0/@roles.0 /0/@roles.1" boundaryMethod="/401/@boundaryMethods.0">
@@ -14015,6 +14015,18 @@
     <boundaryMethods name="getSerialObjectsOfSerialNumberSet" comment="Get all serial objects of a given serial number set" returnType="/666" returnTypeModifier="List" queryStatement="from SerialNumberSet x join x.serialObjects a join a.material b" customStatement="" methodType="FIND_BY_PARENT" serviceMethod="/633/@repositoryMethods.11">
       <methodParameters name="id" type="/0/@allSupportedTypes.12"/>
     </boundaryMethods>
+    <boundaryMethods name="findSerialNumberSetById" comment="Find serial number set by its ID" returnType="/671" methodType="FIND_BY_ID" serviceMethod="/633/@repositoryMethods.0">
+      <methodParameters name="code" type="/0/@allSupportedTypes.12"/>
+    </boundaryMethods>
+    <boundaryMethods name="createSerialNumberSet" comment="Create new serial number set" returnType="/675" methodType="CREATE" serviceMethod="/633/@repositoryMethods.5">
+      <methodParameters name="object" type="/675"/>
+    </boundaryMethods>
+    <boundaryMethods name="updateSerialNumberSet" comment="Update existing serial number set object" returnType="/0/@allSupportedTypes.0" methodType="UPDATE" serviceMethod="/633/@repositoryMethods.4">
+      <methodParameters name="object" type="/680"/>
+    </boundaryMethods>
+    <boundaryMethods name="getSerialNumberSetForUpdate" comment="Find serial number set by its ID" returnType="/680" methodType="FIND_BY_ID" serviceMethod="/633/@repositoryMethods.0">
+      <methodParameters name="code" type="/0/@allSupportedTypes.12"/>
+    </boundaryMethods>
   </net.sourceforge.jbizmo.model.boundary:BoundaryBean>
   <net.sourceforge.jbizmo.model.dto:DTOBean name="X2MessageFieldPerfReportDTO" comment="Instances of this class represent data transfer objects that are mapped to X2 message domain objects" namespace="/258" standardConversion="true" createdManually="true">
     <domainObject href="package-service.xmi#//@domainObjects.9"/>
@@ -14213,8 +14225,11 @@
     </attributes>
   </net.sourceforge.jbizmo.model.dto:DTOBean>
   <net.sourceforge.jbizmo.model.client:Form name="SerialNumberSetView" formType="SEARCHABLE_VIEW" formGroup="/396" title="Serial number sets" formPanels="/661" dTO="/663" roles="/0/@roles.0 /0/@roles.1 /0/@roles.2" boundaryMethod="/636/@boundaryMethods.2">
-    <actions name="actionDelete" description="Delete selected serial number set" boundaryMethod="/636/@boundaryMethods.4" roles="/0/@roles.0" type="DELETE"/>
-    <actions name="actionCopy" description="Create copy of selected serial number set" boundaryMethod="/636/@boundaryMethods.5" roles="/0/@roles.0" type="COPY"/>
+    <actions name="actionDelete" description="Delete selected serial number set" boundaryMethod="/636/@boundaryMethods.4" roles="/0/@roles.0 /0/@roles.2" type="DELETE"/>
+    <actions name="actionCopy" description="Create copy of selected serial number set" boundaryMethod="/636/@boundaryMethods.5" roles="/0/@roles.0 /0/@roles.2" type="COPY"/>
+    <actions name="actionCreate" description="Create new serial number set" targetForm="/672" roles="/0/@roles.0 /0/@roles.2"/>
+    <actions name="actionUpdate" description="Edit serial number set" targetForm="/676" roles="/0/@roles.0 /0/@roles.2" type="UPDATE"/>
+    <actions name="actionGet" description="View serial number set" targetForm="/667" roles="/0/@roles.0 /0/@roles.1 /0/@roles.2" type="READ"/>
     <domainObject href="package-material.xmi#//@domainObjects.7"/>
   </net.sourceforge.jbizmo.model.client:Form>
   <net.sourceforge.jbizmo.model.client:FormPanel name="SerialNumberSetPanel" form="/660" formTable="/662" dTO="/663" boundaryMethod="/636/@boundaryMethods.3"/>
@@ -14289,6 +14304,118 @@
     <attributes name="materialId" selectToken="b.id">
       <association xsi:type="net.sourceforge.net.model.domain:ManyToOneAssociation" href="package-serial.xmi#//@domainObjects.0/@associations.0"/>
       <domainAttribute href="package-base.xmi#//@domainObjects.0/@attributes.0"/>
+    </attributes>
+  </net.sourceforge.jbizmo.model.dto:DTOBean>
+  <net.sourceforge.jbizmo.model.client:Form name="ViewSerialNumberSetDialog" formType="READONLY" formGroup="/396" title="View serial number set" formPanels="/668 /669 /670" dTO="/671" roles="/0/@roles.0 /0/@roles.1 /0/@roles.2">
+    <actions name="actionGet" boundaryMethod="/636/@boundaryMethods.7" type="READ"/>
+    <domainObject href="package-material.xmi#//@domainObjects.7"/>
+  </net.sourceforge.jbizmo.model.client:Form>
+  <net.sourceforge.jbizmo.model.client:FormPanel name="panSerialNumberSet" label="Basic data" form="/667">
+    <fields name="txtCode" label="Code" readonly="true" width="140" dTOAttribute="/671/@attributes.0"/>
+    <fields name="txtShortText" colIndex="2" label="Short text" readonly="true" mandatory="false" width="140" dTOAttribute="/671/@attributes.1"/>
+    <fields name="txtComment" rowIndex="2" label="Comment" spanCols="true" readonly="true" mandatory="false" fieldType="MULTI_LINE_TEXT" dTOAttribute="/671/@attributes.2"/>
+  </net.sourceforge.jbizmo.model.client:FormPanel>
+  <net.sourceforge.jbizmo.model.client:FormPanel name="panAdministration" colIndex="2" label="Administration data" form="/667">
+    <fields name="txtCreationDate" label="Creation date" readonly="true" fieldType="DATE_TIME" width="120" dTOAttribute="/671/@attributes.3"/>
+    <fields name="txtLastUpdate" rowIndex="2" label="Last update" readonly="true" mandatory="false" fieldType="DATE_TIME" width="120" dTOAttribute="/671/@attributes.4"/>
+    <fields name="txtVersion" rowIndex="3" label="Version" readonly="true" width="120" dTOAttribute="/671/@attributes.5"/>
+  </net.sourceforge.jbizmo.model.client:FormPanel>
+  <net.sourceforge.jbizmo.model.client:FormPanel name="panSerialObjects" rowIndex="2" label="Serial objects" form="/667" basePanel="/664"/>
+  <net.sourceforge.jbizmo.model.dto:DTOBean name="SerialNumberSetViewDTO" comment="Data transfer object for serial number set objects" namespace="/110" standardConversion="true">
+    <domainObject href="package-material.xmi#//@domainObjects.7"/>
+    <attributes name="code">
+      <domainAttribute href="package-base.xmi#//@domainObjects.4/@attributes.0"/>
+    </attributes>
+    <attributes name="shortText">
+      <domainAttribute href="package-base.xmi#//@domainObjects.4/@attributes.1"/>
+    </attributes>
+    <attributes name="comment">
+      <domainAttribute href="package-base.xmi#//@domainObjects.4/@attributes.2"/>
+    </attributes>
+    <attributes name="creationDate">
+      <domainAttribute href="package-base.xmi#//@domainObjects.4/@attributes.3"/>
+    </attributes>
+    <attributes name="lastUpdate">
+      <domainAttribute href="package-base.xmi#//@domainObjects.4/@attributes.4"/>
+    </attributes>
+    <attributes name="version">
+      <domainAttribute href="package-base.xmi#//@domainObjects.4/@attributes.5"/>
+    </attributes>
+  </net.sourceforge.jbizmo.model.dto:DTOBean>
+  <net.sourceforge.jbizmo.model.client:Form name="CreateNewSerialNumberSetDialog" formType="CREATE" formGroup="/396" title="Create new serial number set" formPanels="/673 /674" dTO="/675" roles="/0/@roles.0 /0/@roles.2">
+    <actions name="actionCreate" boundaryMethod="/636/@boundaryMethods.8"/>
+    <domainObject href="package-material.xmi#//@domainObjects.7"/>
+  </net.sourceforge.jbizmo.model.client:Form>
+  <net.sourceforge.jbizmo.model.client:FormPanel name="panSerialNumberSet" label="Basic data" form="/672">
+    <fields name="txtCode" label="Code" width="140" dTOAttribute="/675/@attributes.0"/>
+    <fields name="txtShortText" colIndex="2" label="Short text" mandatory="false" width="140" dTOAttribute="/675/@attributes.1"/>
+    <fields name="txtComment" rowIndex="2" label="Comment" spanCols="true" mandatory="false" fieldType="MULTI_LINE_TEXT" dTOAttribute="/675/@attributes.2"/>
+    <fields name="txtCreationDate" rowIndex="3" visible="false" label="Creation date" readonly="true" fieldType="DATE_TIME" width="120" dTOAttribute="/675/@attributes.3"/>
+    <fields name="txtVersion" rowIndex="4" visible="false" label="Version" readonly="true" width="120" dTOAttribute="/675/@attributes.4"/>
+  </net.sourceforge.jbizmo.model.client:FormPanel>
+  <net.sourceforge.jbizmo.model.client:FormPanel name="panSerialObjects" rowIndex="2" label="Serial objects" form="/672">
+    <fields name="listSerialObjects" label="Serial objects" fieldType="SEARCHABLE_LIST" width="120" dTOAttribute="/675/@attributes.5"/>
+  </net.sourceforge.jbizmo.model.client:FormPanel>
+  <net.sourceforge.jbizmo.model.dto:DTOBean name="SerialNumberSetCreateDTO" comment="Data transfer object for serial number set objects" namespace="/110" standardConversion="true">
+    <domainObject href="package-material.xmi#//@domainObjects.7"/>
+    <attributes name="code">
+      <domainAttribute href="package-base.xmi#//@domainObjects.4/@attributes.0"/>
+    </attributes>
+    <attributes name="shortText">
+      <domainAttribute href="package-base.xmi#//@domainObjects.4/@attributes.1"/>
+    </attributes>
+    <attributes name="comment">
+      <domainAttribute href="package-base.xmi#//@domainObjects.4/@attributes.2"/>
+    </attributes>
+    <attributes name="creationDate">
+      <domainAttribute href="package-base.xmi#//@domainObjects.4/@attributes.3"/>
+    </attributes>
+    <attributes name="version">
+      <domainAttribute href="package-base.xmi#//@domainObjects.4/@attributes.5"/>
+    </attributes>
+    <attributes name="serialObjects" referencedDTOBean="/296">
+      <association xsi:type="net.sourceforge.net.model.domain:ManyToManyAssociation" href="package-material.xmi#//@domainObjects.7/@associations.0"/>
+    </attributes>
+  </net.sourceforge.jbizmo.model.dto:DTOBean>
+  <net.sourceforge.jbizmo.model.client:Form name="EditSerialNumberSetDialog" formGroup="/396" title="Edit serial number set" formPanels="/677 /678 /679" dTO="/680" roles="/0/@roles.0 /0/@roles.2">
+    <actions name="actionUpdate" boundaryMethod="/636/@boundaryMethods.9" type="UPDATE"/>
+    <domainObject href="package-material.xmi#//@domainObjects.7"/>
+  </net.sourceforge.jbizmo.model.client:Form>
+  <net.sourceforge.jbizmo.model.client:FormPanel name="panSerialNumberSet" label="Basic data" form="/676">
+    <fields name="txtCode" label="Code" readonly="true" width="140" dTOAttribute="/680/@attributes.0"/>
+    <fields name="txtShortText" colIndex="2" label="Short text" mandatory="false" width="140" dTOAttribute="/680/@attributes.1"/>
+    <fields name="txtComment" rowIndex="2" label="Comment" spanCols="true" mandatory="false" fieldType="MULTI_LINE_TEXT" dTOAttribute="/680/@attributes.2"/>
+  </net.sourceforge.jbizmo.model.client:FormPanel>
+  <net.sourceforge.jbizmo.model.client:FormPanel name="panAdministration" colIndex="2" label="Administration data" form="/676">
+    <fields name="txtCreationDate" label="Creation date" readonly="true" fieldType="DATE_TIME" width="120" dTOAttribute="/680/@attributes.3"/>
+    <fields name="txtLastUpdate" rowIndex="2" label="Last update" readonly="true" mandatory="false" fieldType="DATE_TIME" width="120" dTOAttribute="/680/@attributes.4"/>
+    <fields name="txtVersion" rowIndex="3" label="Version" readonly="true" width="120" dTOAttribute="/680/@attributes.5"/>
+  </net.sourceforge.jbizmo.model.client:FormPanel>
+  <net.sourceforge.jbizmo.model.client:FormPanel name="panSerialObjects" rowIndex="2" label="Serial objects" form="/676">
+    <fields name="listSerialObjects" label="Serial objects" fieldType="SEARCHABLE_LIST" width="120" dTOAttribute="/680/@attributes.6"/>
+  </net.sourceforge.jbizmo.model.client:FormPanel>
+  <net.sourceforge.jbizmo.model.dto:DTOBean name="SerialNumberSetUpdateDTO" comment="Data transfer object for serial number set objects" namespace="/110" standardConversion="true">
+    <domainObject href="package-material.xmi#//@domainObjects.7"/>
+    <attributes name="code">
+      <domainAttribute href="package-base.xmi#//@domainObjects.4/@attributes.0"/>
+    </attributes>
+    <attributes name="shortText">
+      <domainAttribute href="package-base.xmi#//@domainObjects.4/@attributes.1"/>
+    </attributes>
+    <attributes name="comment">
+      <domainAttribute href="package-base.xmi#//@domainObjects.4/@attributes.2"/>
+    </attributes>
+    <attributes name="creationDate">
+      <domainAttribute href="package-base.xmi#//@domainObjects.4/@attributes.3"/>
+    </attributes>
+    <attributes name="lastUpdate">
+      <domainAttribute href="package-base.xmi#//@domainObjects.4/@attributes.4"/>
+    </attributes>
+    <attributes name="version">
+      <domainAttribute href="package-base.xmi#//@domainObjects.4/@attributes.5"/>
+    </attributes>
+    <attributes name="serialObjects" referencedDTOBean="/296">
+      <association xsi:type="net.sourceforge.net.model.domain:ManyToManyAssociation" href="package-material.xmi#//@domainObjects.7/@associations.0"/>
     </attributes>
   </net.sourceforge.jbizmo.model.dto:DTOBean>
 </xmi:XMI>

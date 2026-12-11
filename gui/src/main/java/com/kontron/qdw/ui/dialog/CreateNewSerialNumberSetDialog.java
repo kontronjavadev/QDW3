@@ -1,0 +1,234 @@
+package com.kontron.qdw.ui.dialog;
+
+import org.slf4j.*;
+import jakarta.faces.context.*;
+import com.kontron.qdw.boundary.material.*;
+import java.lang.invoke.*;
+import org.primefaces.model.DualListModel;
+import static com.kontron.qdw.ui.TranslationKeys.*;
+import net.sourceforge.jbizmo.commons.webclient.primefaces.util.*;
+import jakarta.servlet.http.*;
+import jakarta.faces.application.FacesMessage;
+import java.util.*;
+import com.kontron.qdw.dto.serial.*;
+import com.kontron.qdw.boundary.serial.*;
+import jakarta.faces.view.*;
+import static com.kontron.qdw.ui.UserSession.*;
+import com.kontron.qdw.ui.*;
+import com.kontron.qdw.dto.material.*;
+import jakarta.inject.*;
+import net.sourceforge.jbizmo.commons.annotation.Generated;
+import java.io.*;
+
+@Named("createNewSerialNumberSetDialog")
+@ViewScoped
+public class CreateNewSerialNumberSetDialog implements Serializable {
+    @Generated
+    private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
+    @Generated
+    private static final long serialVersionUID = 1L;
+    @Generated
+    public static final String PAGE_INIT_URL = "/dialog/CreateNewSerialNumberSetDialog.jsf?faces-redirect=true";
+    @Generated
+    private SerialNumberSetCreateDTO serialNumberSet;
+    @Generated
+    private final transient SerialNumberSetBoundaryService serialNumberSetService;
+    @Generated
+    private final UserSession userSession;
+    @Generated
+    private String formTitle = "";
+    @Generated
+    private transient ResourceBundle bundle;
+    @Generated
+    private final transient SerialObjectBoundaryService serialObjectService;
+    @Generated
+    private DualListModel<SerialObjectListDTO> serialObjectsList;
+    @Generated
+    private String serialObjectsFilterCriterion;
+
+    /**
+     * Default constructor
+     */
+    @Generated
+    public CreateNewSerialNumberSetDialog() {
+        this.serialNumberSetService = null;
+        this.userSession = null;
+        this.serialObjectService = null;
+    }
+
+    /**
+     * Constructor for injecting all required beans
+     * @param serialNumberSetService
+     * @param userSession
+     * @param serialObjectService
+     */
+    @Inject
+    @Generated
+    public CreateNewSerialNumberSetDialog(SerialNumberSetBoundaryService serialNumberSetService, UserSession userSession,
+            SerialObjectBoundaryService serialObjectService) {
+        this.serialNumberSetService = serialNumberSetService;
+        this.userSession = userSession;
+        this.serialObjectService = serialObjectService;
+    }
+
+    /**
+     * @return the model object
+     */
+    @Generated
+    public SerialNumberSetCreateDTO getSerialNumberSet() {
+        return serialNumberSet;
+    }
+
+    /**
+     * @param serialNumberSet
+     */
+    @Generated
+    public void setSerialNumberSet(SerialNumberSetCreateDTO serialNumberSet) {
+        this.serialNumberSet = serialNumberSet;
+    }
+
+    /**
+     * @return the form title
+     */
+    @Generated
+    public String getFormTitle() {
+        return formTitle;
+    }
+
+    /**
+     * @param formTitle
+     */
+    @Generated
+    public void setFormTitle(String formTitle) {
+        this.formTitle = formTitle;
+    }
+
+    /**
+     * @return the item list
+     */
+    @Generated
+    public DualListModel<SerialObjectListDTO> getSerialObjectsList() {
+        return serialObjectsList;
+    }
+
+    /**
+     * @param serialObjectsList
+     */
+    @Generated
+    public void setSerialObjectsList(DualListModel<SerialObjectListDTO> serialObjectsList) {
+        this.serialObjectsList = serialObjectsList;
+    }
+
+    /**
+     * @return the filter criterion
+     */
+    @Generated
+    public String getSerialObjectsFilterCriterion() {
+        return serialObjectsFilterCriterion;
+    }
+
+    /**
+     * @param serialObjectsFilterCriterion
+     */
+    @Generated
+    public void setSerialObjectsFilterCriterion(String serialObjectsFilterCriterion) {
+        this.serialObjectsFilterCriterion = serialObjectsFilterCriterion;
+    }
+
+    /**
+     * Perform filter operation
+     */
+    @Generated
+    public void filterSerialObjects() {
+        serialObjectsList = new DualListModel<>(Collections.emptyList(), serialObjectsList.getTarget());
+
+        if (serialObjectsFilterCriterion == null || serialObjectsFilterCriterion.isEmpty())
+            return;
+
+        try {
+            final List<SerialObjectListDTO> serialObjectsSourceList = serialObjectService.findSerialObjects(serialObjectsFilterCriterion);
+            serialObjectsSourceList.removeAll(serialObjectsList.getTarget());
+
+            serialObjectsList = new DualListModel<>(serialObjectsSourceList, serialObjectsList.getTarget());
+        }
+        catch (final Exception e) {
+            logger.error("Error while fetching data for list field 'listSerialObjects'!", e);
+        }
+    }
+
+    /**
+     * Initialize dialog
+     */
+    @Generated
+    public void initView() {
+        logger.debug("Initialize dialog");
+
+        bundle = ResourceBundle.getBundle(DEFAULT_BUNDLE_NAME, userSession.getLocale());
+
+        // Check if user is allowed to open this page!
+        if (!userSession.checkAuthorization(true, ROLE_ADMINISTRATOR, ROLE_SUPERUSER))
+            return;
+
+
+        try {
+            serialNumberSet = new SerialNumberSetCreateDTO();
+
+            final var serialObjectsSourceList = new ArrayList<SerialObjectListDTO>();
+            final var serialObjectsTargetList = new ArrayList<SerialObjectListDTO>();
+
+            serialObjectsList = new DualListModel<>(serialObjectsSourceList, serialObjectsTargetList);
+
+
+            formTitle = bundle.getString(FORM_CREATENEWSERIALNUMBERSETDIALOG_TITLE);
+
+            logger.debug("Dialog initialization finished");
+        }
+        catch (final Exception e) {
+            logger.error("Dialog initialization failed!", e);
+
+            final FacesContext facesContext = FacesContext.getCurrentInstance();
+
+            try {
+                final String errorMessage = bundle.getString(DIALOG_INIT_FAIL);
+
+                facesContext.getExternalContext().responseSendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, errorMessage);
+            }
+            catch (final Exception ex) {
+                logger.error("Failed to send error code!", ex);
+            }
+
+            facesContext.responseComplete();
+        }
+    }
+
+    /**
+     * Save model object
+     * @return the navigation target
+     */
+    @Generated
+    public String save() {
+        try {
+            logger.debug("Perform save operation");
+
+            serialNumberSet.setSerialObjects(serialObjectsList.getTarget());
+            serialNumberSetService.createSerialNumberSet(serialNumberSet);
+
+            return userSession.getLastPage();
+        }
+        catch (final Exception e) {
+            logger.error("Error while performing save operation!", e);
+
+            MessageUtil.sendFacesMessage(bundle, FacesMessage.SEVERITY_ERROR, OPERATION_SAVE_FAIL, e);
+            return "";
+        }
+    }
+
+    /**
+     * @return the URL of the current page
+     */
+    @Generated
+    public String getCurrentPageURL() {
+        return CreateNewSerialNumberSetDialog.PAGE_INIT_URL;
+    }
+
+}

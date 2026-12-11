@@ -714,6 +714,7 @@ public interface TranslationKeys {
     String FORM_CREATENEWREPAIRTASKDIALOG_TITLE = "form_createnewrepairtaskdialog_title";
     String FORM_CREATENEWRMATYPEDIALOG_TITLE = "form_createnewrmatypedialog_title";
     String FORM_CREATENEWROLEDIALOG_TITLE = "form_createnewroledialog_title";
+    String FORM_CREATENEWSERIALNUMBERSETDIALOG_TITLE = "form_createnewserialnumbersetdialog_title";
     String FORM_CREATENEWSUPPLIERDIALOG_TITLE = "form_createnewsupplierdialog_title";
     String FORM_CREATENEWUSERDIALOG_TITLE = "form_createnewuserdialog_title";
     String FORM_CREATENEWVERTICALSECTORDIALOG_TITLE = "form_createnewverticalsectordialog_title";
@@ -739,6 +740,7 @@ public interface TranslationKeys {
     String FORM_EDITREPAIRSTATEDIALOG_TITLE = "form_editrepairstatedialog_title";
     String FORM_EDITREPAIRTASKDIALOG_TITLE = "form_editrepairtaskdialog_title";
     String FORM_EDITRMATYPEDIALOG_TITLE = "form_editrmatypedialog_title";
+    String FORM_EDITSERIALNUMBERSETDIALOG_TITLE = "form_editserialnumbersetdialog_title";
     String FORM_EDITSUPPLIERDIALOG_TITLE = "form_editsupplierdialog_title";
     String FORM_EDITUSERDIALOG_TITLE = "form_edituserdialog_title";
     String FORM_EDITUSERSETTINGSDIALOG_TITLE = "form_editusersettingsdialog_title";
@@ -801,6 +803,7 @@ public interface TranslationKeys {
     String FORM_VIEWREPAIRTASKDIALOG_TITLE = "form_viewrepairtaskdialog_title";
     String FORM_VIEWRMATYPEDIALOG_TITLE = "form_viewrmatypedialog_title";
     String FORM_VIEWROLEDIALOG_TITLE = "form_viewroledialog_title";
+    String FORM_VIEWSERIALNUMBERSETDIALOG_TITLE = "form_viewserialnumbersetdialog_title";
     String FORM_VIEWSERIALOBJECTASSEMBLYCHECKDIALOG_TITLE = "form_viewserialobjectassemblycheckdialog_title";
     String FORM_VIEWSERIALOBJECTDIALOG_TITLE = "form_viewserialobjectdialog_title";
     String FORM_VIEWSERVICEMESSAGEDIALOG_TITLE = "form_viewservicemessagedialog_title";
@@ -1173,17 +1176,20 @@ public interface TranslationKeys {
     String PANEL_COMPARETRACEBOMDIALOG_PANBOMITEMS_TITLE = "panel_comparetracebomdialog_panbomitems_title";
     String PANEL_CREATENEWEWSENTRYDIALOG_PANRECEIVERS_TITLE = "panel_createnewewsentrydialog_panreceivers_title";
     String PANEL_CREATENEWMATERIALNUMBERSETDIALOG_PANMATERIALS_TITLE = "panel_createnewmaterialnumbersetdialog_panmaterials_title";
+    String PANEL_CREATENEWSERIALNUMBERSETDIALOG_PANSERIALOBJECTS_TITLE = "panel_createnewserialnumbersetdialog_panserialobjects_title";
     String PANEL_CREATENEWUSERDIALOG_PANROLES_TITLE = "panel_createnewuserdialog_panroles_title";
     String PANEL_EDITEWSENTRYDIALOG_PANRECEIVERS_TITLE = "panel_editewsentrydialog_panreceivers_title";
     String PANEL_EDITMATERIALDIALOG_PANREVISIONS_TITLE = "panel_editmaterialdialog_panrevisions_title";
     String PANEL_EDITMATERIALNUMBERSETDIALOG_PANMATERIALS_TITLE = "panel_editmaterialnumbersetdialog_panmaterials_title";
     String PANEL_EDITMATERIALREVISIONDIALOG_PANBOMITEMS_TITLE = "panel_editmaterialrevisiondialog_panbomitems_title";
+    String PANEL_EDITSERIALNUMBERSETDIALOG_PANSERIALOBJECTS_TITLE = "panel_editserialnumbersetdialog_panserialobjects_title";
     String PANEL_EDITUSERDIALOG_PANROLES_TITLE = "panel_edituserdialog_panroles_title";
     String PANEL_VIEWEWSENTRYDIALOG_PANRECEIVERS_TITLE = "panel_viewewsentrydialog_panreceivers_title";
     String PANEL_VIEWMATERIALDIALOG_PANREVISIONS_TITLE = "panel_viewmaterialdialog_panrevisions_title";
     String PANEL_VIEWMATERIALNUMBERSETDIALOG_PANMATERIALS_TITLE = "panel_viewmaterialnumbersetdialog_panmaterials_title";
     String PANEL_VIEWMATERIALREVISIONDIALOG_PANBOMITEMS_TITLE = "panel_viewmaterialrevisiondialog_panbomitems_title";
     String PANEL_VIEWROLEDIALOG_USERS_TITLE = "panel_viewroledialog_users_title";
+    String PANEL_VIEWSERIALNUMBERSETDIALOG_PANSERIALOBJECTS_TITLE = "panel_viewserialnumbersetdialog_panserialobjects_title";
     String PANEL_VIEWSERIALOBJECTDIALOG_PANARRIVALS_TITLE = "panel_viewserialobjectdialog_panarrivals_title";
     String PANEL_VIEWSERIALOBJECTDIALOG_PANASSEMBLYRECORDS_TITLE = "panel_viewserialobjectdialog_panassemblyrecords_title";
     String PANEL_VIEWSERIALOBJECTDIALOG_PANSERIALOBJECTS_TITLE = "panel_viewserialobjectdialog_panserialobjects_title";

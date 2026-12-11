@@ -5,6 +5,7 @@ import com.kontron.qdw.boundary.material.*;
 import java.lang.invoke.*;
 import org.primefaces.model.DualListModel;
 import net.sourceforge.jbizmo.commons.webclient.primefaces.search.*;
+import com.kontron.qdw.ui.dialog.*;
 import static com.kontron.qdw.ui.TranslationKeys.*;
 import net.sourceforge.jbizmo.commons.webclient.primefaces.util.*;
 import jakarta.faces.application.FacesMessage;
@@ -106,7 +107,12 @@ public class SerialNumberSetView extends AbstractSearchableView implements Seria
      */
     @Generated
     public void onDoubleClick() {
-        // No appropriate form found!
+        logger.debug("Handle double-click event");
+
+        if (userSession.redirectTo(getCurrentPageURL(), openEditSerialNumberSetDialog()))
+            return;
+
+        userSession.redirectTo(getCurrentPageURL(), openViewSerialNumberSetDialog());
     }
 
     /**
@@ -134,10 +140,13 @@ public class SerialNumberSetView extends AbstractSearchableView implements Seria
      */
     @Generated
     public String copy() {
+        var url = "";
+        String newId;
+
         try {
             logger.debug("Create a copy of the selected object with id '{}'", selectedObject.getCode());
 
-            serialNumberSetService.copy(selectedObject.getCode(), userSession.getPrincipal().getId());
+            newId = serialNumberSetService.copy(selectedObject.getCode(), userSession.getPrincipal().getId());
         }
         catch (final Exception e) {
             logger.error("Error while creating a copy of the selected object!", e);
@@ -146,8 +155,55 @@ public class SerialNumberSetView extends AbstractSearchableView implements Seria
             return "";
         }
 
-        fetchSerialNumberSets();
-        return "";
+        if (userSession.checkAuthorization(false, ROLE_ADMINISTRATOR, ROLE_SUPERUSER))
+            url = EditSerialNumberSetDialog.PAGE_INIT_URL + java.net.URLEncoder.encode(newId, java.nio.charset.StandardCharsets.UTF_8);
+
+        userSession.setLastPage(getCurrentPageURL());
+        return url;
+    }
+
+    /**
+     * Open dialog
+     * @return the navigation target
+     */
+    @Generated
+    public String openCreateNewSerialNumberSetDialog() {
+        var url = "";
+
+        if (userSession.checkAuthorization(false, ROLE_ADMINISTRATOR, ROLE_SUPERUSER))
+            url = CreateNewSerialNumberSetDialog.PAGE_INIT_URL;
+
+        return url;
+    }
+
+    /**
+     * Open dialog
+     * @return the navigation target
+     */
+    @Generated
+    public String openEditSerialNumberSetDialog() {
+        var url = "";
+
+        if (userSession.checkAuthorization(false, ROLE_ADMINISTRATOR, ROLE_SUPERUSER))
+            url = EditSerialNumberSetDialog.PAGE_INIT_URL
+                    + java.net.URLEncoder.encode(selectedObject.getCode(), java.nio.charset.StandardCharsets.UTF_8);
+
+        return url;
+    }
+
+    /**
+     * Open dialog
+     * @return the navigation target
+     */
+    @Generated
+    public String openViewSerialNumberSetDialog() {
+        var url = "";
+
+        if (userSession.checkAuthorization(false, ROLE_ADMINISTRATOR, ROLE_READONLY, ROLE_SUPERUSER))
+            url = ViewSerialNumberSetDialog.PAGE_INIT_URL
+                    + java.net.URLEncoder.encode(selectedObject.getCode(), java.nio.charset.StandardCharsets.UTF_8);
+
+        return url;
     }
 
     /**
