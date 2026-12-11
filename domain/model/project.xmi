@@ -14143,7 +14143,7 @@
       <association xsi:type="net.sourceforge.net.model.domain:ManyToManyAssociation" href="package-material.xmi#//@domainObjects.6/@associations.0"/>
     </attributes>
   </net.sourceforge.jbizmo.model.dto:DTOBean>
-  <net.sourceforge.jbizmo.model.client:FormPanel name="MaterialNumberSetMaterialsPanel" formGroup="/396" label="PMaterials of a material number set" formTable="/649" dTO="/650" boundaryMethod="/635/@boundaryMethods.7">
+  <net.sourceforge.jbizmo.model.client:FormPanel name="MaterialNumberSetMaterialsPanel" formGroup="/396" label="Materials of a material number set" formTable="/649" dTO="/650" boundaryMethod="/635/@boundaryMethods.7">
     <actions name="actionGet" description="View material" targetForm="/235" roles="/0/@roles.0 /0/@roles.1 /0/@roles.2" type="READ"/>
     <association xsi:type="net.sourceforge.net.model.domain:ManyToManyAssociation" href="package-material.xmi#//@domainObjects.6/@associations.0"/>
   </net.sourceforge.jbizmo.model.client:FormPanel>
