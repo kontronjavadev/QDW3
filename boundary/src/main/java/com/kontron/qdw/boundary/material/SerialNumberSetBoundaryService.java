@@ -1,14 +1,16 @@
 package com.kontron.qdw.boundary.material;
 
+import com.kontron.qdw.domain.material.*;
+import net.sourceforge.jbizmo.commons.search.exception.*;
+import static net.sourceforge.jbizmo.commons.jpa.AbstractRepository.MAX_LIST_SIZE;
 import java.util.*;
 import jakarta.validation.ConstraintViolationException;
 import com.kontron.qdw.repository.material.*;
-import com.kontron.qdw.domain.material.*;
+import com.kontron.qdw.dto.serial.*;
 import com.kontron.qdw.dto.material.*;
 import jakarta.inject.*;
 import jakarta.ejb.*;
 import jakarta.annotation.security.*;
-import net.sourceforge.jbizmo.commons.search.exception.*;
 import net.sourceforge.jbizmo.commons.search.dto.*;
 import net.sourceforge.jbizmo.commons.annotation.Generated;
 
@@ -137,6 +139,41 @@ public class SerialNumberSetBoundaryService {
         final SerialNumberSet targetObject = repository.copy(sourceObject, null, loggedOnUserId);
 
         return targetObject.getCode();
+    }
+
+    /**
+     * Get all serial objects of a given serial number set
+     * @param id
+     * @return a list of serial object objects
+     * @throws GeneralSearchException if the search operation has failed
+     */
+    @Generated
+    @PermitAll
+    @TransactionAttribute(TransactionAttributeType.REQUIRES_NEW)
+    public List<SerialNumberSetSerialObjectsDTO> getSerialObjectsOfSerialNumberSet(String id) {
+        // Collect the select tokens of all fields that should be fetched
+        final var selectTokens = new ArrayList<String>();
+        selectTokens.add(SerialNumberSetSerialObjectsDTO.SELECT_SERIALNUMBER);
+        selectTokens.add(SerialNumberSetSerialObjectsDTO.SELECT_ASSEMBLYDATE);
+        selectTokens.add(SerialNumberSetSerialObjectsDTO.SELECT_CUSTOMERSERIALNUMBER);
+        selectTokens.add(SerialNumberSetSerialObjectsDTO.SELECT_PRODUCTIONORDERNUMBER);
+        selectTokens.add(SerialNumberSetSerialObjectsDTO.SELECT_ID);
+        selectTokens.add(SerialNumberSetSerialObjectsDTO.SELECT_CREATIONDATE);
+        selectTokens.add(SerialNumberSetSerialObjectsDTO.SELECT_LASTUPDATE);
+        selectTokens.add(SerialNumberSetSerialObjectsDTO.SELECT_MATERIALMATERIALNUMBER);
+        selectTokens.add(SerialNumberSetSerialObjectsDTO.SELECT_MATERIALID);
+
+        // Initialize the search object
+        final var searchObj = new SearchDTO();
+        searchObj.setExactFilterMatch(true);
+        searchObj.setCaseSensitive(true);
+        searchObj.setMaxResult(MAX_LIST_SIZE);
+        searchObj.setFromClause("from SerialNumberSet x join x.serialObjects a join a.material b");
+
+        final var parentFilterField = searchObj.addSearchField("x.code", SearchFieldDataTypeEnum.STRING);
+        parentFilterField.setFilterCriteria(id);
+
+        return repository.search(searchObj, SerialNumberSetSerialObjectsDTO.class, selectTokens);
     }
 
 }

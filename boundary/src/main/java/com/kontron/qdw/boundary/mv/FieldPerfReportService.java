@@ -746,7 +746,7 @@ public class FieldPerfReportService {
                 queryStatement.append(" and a.epidemicFailure = false ");
             }
 
-            // im Oiginal mit Bedingung, jedoch ist der Wert stets false, die Bedingung also stets erfüllt
+            // im Original mit Bedingung, jedoch ist der Wert stets false, die Bedingung also stets erfüllt
             // if (!input.isCMReport()) {
             // queryStatement.append(parseCriterion("a.errorCodeName", input.getErrorCode()));
             // }

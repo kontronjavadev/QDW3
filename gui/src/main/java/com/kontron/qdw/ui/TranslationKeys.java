@@ -257,6 +257,11 @@ public interface TranslationKeys {
     String COL_NOTIFICATIONVIEW_INITIATORNAME = "col_notificationview_initiatorname";
     String COL_NOTIFICATIONVIEW_NOTIFICATIONEND = "col_notificationview_notificationend";
     String COL_NOTIFICATIONVIEW_NOTIFICATIONSTART = "col_notificationview_notificationstart";
+    String COL_SERIALNUMBERSETSERIALOBJECTSPANEL_ASSEMBLYDATE = "col_serialnumbersetserialobjectspanel_assemblydate";
+    String COL_SERIALNUMBERSETSERIALOBJECTSPANEL_CUSTOMERSERIALNUMBER = "col_serialnumbersetserialobjectspanel_customerserialnumber";
+    String COL_SERIALNUMBERSETSERIALOBJECTSPANEL_MATERIALMATERIALNUMBER = "col_serialnumbersetserialobjectspanel_materialmaterialnumber";
+    String COL_SERIALNUMBERSETSERIALOBJECTSPANEL_PRODUCTIONORDERNUMBER = "col_serialnumbersetserialobjectspanel_productionordernumber";
+    String COL_SERIALNUMBERSETSERIALOBJECTSPANEL_SERIALNUMBER = "col_serialnumbersetserialobjectspanel_serialnumber";
     String COL_SERIALOBJECTARRIVALSPANEL_ARRIVALDATE = "col_serialobjectarrivalspanel_arrivaldate";
     String COL_SERIALOBJECTARRIVALSPANEL_MATREVMATMATERIALNUMBER = "col_serialobjectarrivalspanel_matrevmatmaterialnumber";
     String COL_SERIALOBJECTARRIVALSPANEL_MATREVMATSAPNUMBER = "col_serialobjectarrivalspanel_matrevmatsapnumber";

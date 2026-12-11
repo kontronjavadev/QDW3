@@ -1,0 +1,126 @@
+<ui:composition xmlns="https://jakarta.ee/xml/ns/jakartaee"
+	xmlns:ui="jakarta.faces.facelets"
+	xmlns:h="jakarta.faces.html"
+	xmlns:f="jakarta.faces.core"
+	xmlns:p="http://primefaces.org/ui">
+
+	<p:menubar>
+		<p:submenu icon="pi pi-refresh" label="#{i18n.mnu_view}">
+			<p:menuitem value="#{i18n.action_refresh}" ajax="false" icon="pi pi-refresh" actionListener="#{serialNumberSetSerialObjectsPanel.fetchSerialObjects}"/>
+		</p:submenu>
+		<p:submenu icon="pi pi-print" label="#{i18n.mnu_export}">
+			<p:menuitem value="#{i18n.action_export_xls}" ajax="false" icon="pi pi-file-excel">
+				<p:dataExporter type="xlsxstream" target="gridSerialNumberSetSerialObjectsPanel" fileName="SerialObjectList"/>
+			</p:menuitem>
+			<p:menuitem value="#{i18n.action_export_pdf}" ajax="false" icon="pi pi-file-pdf">
+				<p:dataExporter type="pdf" target="gridSerialNumberSetSerialObjectsPanel" fileName="SerialObjectList"/>
+			</p:menuitem>
+		</p:submenu>
+	</p:menubar>
+
+
+	<p:dataTable id="gridSerialNumberSetSerialObjectsPanel" var="serialNumberSetSerialObjectsPanelItem" rows="50"
+		selectionTextDisabled="false" allowUnsorting="true" resizeMode="expand" multiViewState="true" 
+		selectionMode="single"
+		selection="#{serialNumberSetSerialObjectsPanel.selItemOfSerialObjects}"
+		loadingMessage="#{i18n.action_fetch_data}"
+		value="#{serialNumberSetSerialObjectsPanel.serialObjectsList}" 
+		scrollable="false" styleClass="panelScrollable" 
+		paginatorPosition="top" paginatorAlwaysVisible="false" paginator="true" resizableColumns="true"
+		rowKey="#{serialNumberSetSerialObjectsPanelItem.id}"
+		paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+		rowsPerPageTemplate="50,150,400,1000,{ShowAll|'All'}">
+		<p:ajax event="rowDblselect" listener="#{serialNumberSetSerialObjectsPanel.onSerialObjectsGridDoubleClick}"/>
+
+		<p:column sortBy="#{serialNumberSetSerialObjectsPanelItem.serialNumber}" width="100" >
+			<f:facet name="header">
+				<h:outputText value="#{i18n.col_serialnumbersetserialobjectspanel_serialnumber}"/>
+			</f:facet>
+			<h:outputText value="#{serialNumberSetSerialObjectsPanelItem.serialNumber}" />
+		</p:column>
+
+		<p:column sortBy="#{serialNumberSetSerialObjectsPanelItem.customerSerialNumber}" width="100" 
+			exportHeaderValue="#{i18n.lbl_attr_customerserialnumber_tooltip}" class="thnowrap" >
+			<f:facet name="header">
+				<h:outputText value="#{i18n.col_serialnumbersetserialobjectspanel_customerserialnumber}" title="#{i18n.lbl_attr_customerserialnumber_tooltip}" styleClass="pf-tooltip-target" />
+			</f:facet>
+			<h:outputText value="#{serialNumberSetSerialObjectsPanelItem.customerSerialNumber}" />
+		</p:column>
+
+		<p:column sortBy="#{serialNumberSetSerialObjectsPanelItem.productionOrderNumber}" width="80" 
+			exportHeaderValue="#{i18n.lbl_attr_productionordernumber_tooltip}" class="thnowrap" >
+			<f:facet name="header">
+				<h:outputText value="#{i18n.col_serialnumbersetserialobjectspanel_productionordernumber}" title="#{i18n.lbl_attr_productionordernumber_tooltip}" styleClass="pf-tooltip-target" />
+			</f:facet>
+			<h:outputText value="#{serialNumberSetSerialObjectsPanelItem.productionOrderNumber}" />
+		</p:column>
+
+		<p:column sortBy="#{serialNumberSetSerialObjectsPanelItem.assemblyDate}" width="80" 
+			exportHeaderValue="#{i18n.lbl_attr_assemblydate_tooltip}" class="thnowrap" >
+			<f:facet name="header">
+				<h:outputText value="#{i18n.col_serialnumbersetserialobjectspanel_assemblydate}" title="#{i18n.lbl_attr_assemblydate_tooltip}" styleClass="pf-tooltip-target" />
+			</f:facet>
+			<h:outputText value="#{serialNumberSetSerialObjectsPanelItem.assemblyDate}">
+				<f:converter converterId="net.sourceforge.jbizmo.commons.webclient.primefaces.converter.LocalDateConverter"/>
+				<f:attribute name="pattern" value="#{userSession.dateFormat}"/>
+				<f:attribute name="timeZone" value="#{userSession.timeZone}"/>
+			</h:outputText>
+		</p:column>
+
+		<p:column sortBy="#{serialNumberSetSerialObjectsPanelItem.materialMaterialNumber}" width="150" 
+			exportValue="#{serialNumberSetSerialObjectsPanelItem.materialMaterialNumber}" class="tdnowrap" >
+			<f:facet name="header">
+				<h:outputText value="#{i18n.col_serialnumbersetserialobjectspanel_materialmaterialnumber}"/>
+			</f:facet>
+			<h:outputText value="#{serialNumberSetSerialObjectsPanelItem.materialMaterialNumber}" styleClass="pf-tooltip-target" />
+		</p:column>
+
+		<p:column sortBy="#{serialNumberSetSerialObjectsPanelItem.creationDate}" width="120" >
+			<f:facet name="header">
+				<h:outputText value="#{i18n.lbl_attr_abstractentitywithid_creationdate}"/>
+			</f:facet>
+			<h:outputText value="#{serialNumberSetSerialObjectsPanelItem.creationDate}">
+				<f:converter converterId="net.sourceforge.jbizmo.commons.webclient.primefaces.converter.LocalDateTimeConverter"/>
+				<f:attribute name="pattern" value="#{userSession.dateTimeFormat}"/>
+				<f:attribute name="timeZone" value="#{userSession.timeZone}"/>
+			</h:outputText>
+		</p:column>
+
+		<p:column sortBy="#{serialNumberSetSerialObjectsPanelItem.lastUpdate}" width="120" >
+			<f:facet name="header">
+				<h:outputText value="#{i18n.lbl_attr_abstractentitywithid_lastupdate}"/>
+			</f:facet>
+			<h:outputText value="#{serialNumberSetSerialObjectsPanelItem.lastUpdate}">
+				<f:converter converterId="net.sourceforge.jbizmo.commons.webclient.primefaces.converter.LocalDateTimeConverter"/>
+				<f:attribute name="pattern" value="#{userSession.dateTimeFormat}"/>
+				<f:attribute name="timeZone" value="#{userSession.timeZone}"/>
+			</h:outputText>
+		</p:column>
+	</p:dataTable>
+	<p/>
+
+	<h:outputText styleClass="label-field-mandatory" value="#{i18n.result_total_number_records} #{serialNumberSetSerialObjectsPanel.serialObjectsList.size()}"/>
+
+
+
+<!--Kontextmenü mit Möglichkeit, eine Zelle oder eine Zeile zu kopieren -->
+
+	<h:inputHidden id="snrsetsocellText" value="#{serialNumberSetSerialObjectsPanel.cellText}" />
+	<h:inputHidden id="snrsetsorowCsv" value="#{serialNumberSetSerialObjectsPanel.rowCsv}" />
+
+	<p:contextMenu for="gridSerialNumberSetSerialObjectsPanel" beforeShow="updateContextData(event, 'form:tabview2', 'snrsetso')" >
+		<p:menuitem value="#{i18n.action_view}" ajax="true" icon="pi pi-file" id="gridSerialNumberSetSerialObjectsPanel_mniView" rendered="#{userSession.checkAuthorizationString('ADMINISTRATOR;READONLY')}" action="#{serialNumberSetSerialObjectsPanel.openAssemblyCheckDialog}">
+			<f:setPropertyActionListener target="#{userSession.lastPage}" value="#{serialNumberSetSerialObjectsPanel.currentPageURL}"/>
+		</p:menuitem>
+		<p:menuitem value="#{i18n.action_view}" ajax="true" icon="pi pi-file" rendered="#{userSession.checkAuthorizationString('ADMINISTRATOR;READONLY')}" action="#{serialNumberSetSerialObjectsPanel.openViewSerialObjectDialog}">
+			<f:setPropertyActionListener target="#{userSession.lastPage}" value="#{serialNumberSetSerialObjectsPanel.currentPageURL}"/>
+		</p:menuitem>
+		<p:menuitem value="#{i18n.action_refresh}" ajax="false" type="push" icon="pi pi-refresh" id="gridSerialNumberSetSerialObjectsPanel_mniRefresh" actionListener="#{serialNumberSetSerialObjectsPanel.fetchSerialObjects}"/>
+
+		<p:separator/>
+
+		<p:menuitem value="#{i18n.ctxmenu_copy_cell}" actionListener="#{serialNumberSetSerialObjectsPanel.copyCellToClipboard}" icon="pi pi-copy" update="@none"/>
+		<p:menuitem value="#{i18n.ctxmenu_copy_row}" actionListener="#{serialNumberSetSerialObjectsPanel.copyRowToClipboard}" icon="pi pi-copy" update="@none"/>
+	</p:contextMenu>
+
+</ui:composition>
