@@ -31,6 +31,8 @@
 		</p:ajaxStatus>
 	</h:panelGrid>
 
+
+<h:panelGroup layout="block" style="display: flex; flex-direction: column; #{sizeServiceBean.dialogHeight()}; #{sizeServiceBean.panelWidth()};">
 	<p:tabView id="tabview1" dynamic="true" effect="fade" effectDuration="fast">
 	<p:tab id="tabPanSerialNumberSet" title="#{i18n.panel_basic_title}">
 	<h:panelGrid columns="6">
@@ -52,12 +54,11 @@
 		<h:outputLabel/>
 		<h:outputLabel/>
 		<h:outputLabel/>
-
 	</h:panelGrid>
 	</p:tab>
+
 	<p:tab id="tabPanAdministration" title="#{i18n.panel_admin_title}">
 	<h:panelGrid columns="3">
-
 		<h:outputLabel value="#{i18n.lbl_attr_abstractfuntionalentity_creationdate}:" for="txtCreationDate" styleClass="label-field-optional"/>
 		<p:inputText id="txtCreationDate" value="#{viewSerialNumberSetDialog.serialNumberSet.creationDate}" readonly="true">
 			<f:converter converterId="net.sourceforge.jbizmo.commons.webclient.primefaces.converter.LocalDateTimeConverter"/>
@@ -78,29 +79,24 @@
 		<p:inputText id="txtVersion" value="#{viewSerialNumberSetDialog.serialNumberSet.version}" readonly="true">
 		</p:inputText>
 		<p:tooltip for="txtVersion" value=""/>
-
 	</h:panelGrid>
 	</p:tab>
 	</p:tabView>
 
-	<p/>
 
-	<p:panel>
-	<h:panelGrid columns="1">
-		<h:outputText styleClass="header-label" value="#{i18n.panel_viewserialnumbersetdialog_panserialobjects_title}"/>
-	</h:panelGrid>
-
-	<h:panelGrid columns="1">
-
-		<ui:include src="panel/SerialNumberSetSerialObjectsPanel.xhtml"/>
-
-	</h:panelGrid>
-	</p:panel>
+<p:scrollPanel mode="native" style="flex: 1 1 auto; width: 100%; min-height: 80px; padding: unset; border: unset;" >
+	<p:tabView id="tabview2" dynamic="true" effect="fade" effectDuration="fast">
+		<p:tab id="panSerialObjects" title="#{i18n.panel_viewserialnumbersetdialog_panserialobjects_title}">
+			<ui:include src="panel/SerialNumberSetSerialObjectsPanel.xhtml"/>
+		</p:tab>
+	</p:tabView>
+</p:scrollPanel>
+</h:panelGroup>
 
 	<p/>
 
 	<h:panelGrid columns="1">
-		<p:commandButton id="cmdBack" value="#{i18n.command_back}" action="#{userSession.getLastPage}" immediate="true" ajax="false"/>
+		<p:commandButton id="cmdBack" icon="pi pi-caret-left" value="#{i18n.command_back}" action="#{userSession.getLastPage}" immediate="true" ajax="false"/>
 	</h:panelGrid>
 
 	<p:defaultCommand target=":form:cmdBack"/>

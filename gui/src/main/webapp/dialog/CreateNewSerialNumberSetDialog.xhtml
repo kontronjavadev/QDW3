@@ -65,34 +65,35 @@
 	<p/>
 
 	<p:panel>
-	<h:panelGrid columns="1">
-		<h:outputText styleClass="header-label" value="#{i18n.panel_createnewserialnumbersetdialog_panserialobjects_title}"/>
-	</h:panelGrid>
-
-	<h:panelGrid columns="3">
-
-		<h:panelGroup id="listSerialObjectsGroup">
-		<h:outputLabel/>
-		<h:panelGrid columns="3">
-			<h:outputLabel styleClass="label-field-mandatory" value="#{i18n.label_list_enter_filter}" for="listSerialObjectsFilter"/>
-			<p:inputText id="listSerialObjectsFilter" value="#{createNewSerialNumberSetDialog.serialObjectsFilterCriterion}">
-			</p:inputText>
-			<p:commandButton value="#{i18n.command_filter}" process="listSerialObjectsGroup" action="#{createNewSerialNumberSetDialog.filterSerialObjects}" update="listSerialObjects" id="listSerialObjectsButton"/>
+		<h:panelGrid columns="1">
+			<h:outputText styleClass="header-label" value="#{i18n.panel_createnewserialnumbersetdialog_panserialobjects_title}"/>
 		</h:panelGrid>
 
-		<h:outputLabel value="" for="listSerialObjects"/>
-		<p:pickList id="listSerialObjects" value="#{createNewSerialNumberSetDialog.serialObjectsList}" converter="#{serialObjectListDTOConverter}" addLabel="#{i18n.pick_list_add}" addAllLabel="#{i18n.pick_list_add_all}" removeLabel="#{i18n.pick_list_remove}" removeAllLabel="#{i18n.pick_list_remove_all}" var="listSerialObjectsItem" itemValue="#{listSerialObjectsItem}" itemLabel="#{listSerialObjectsItem.id}"/>
-		<p:tooltip for="listSerialObjects" value=""/>
-		</h:panelGroup>
+		<h:panelGrid columns="1">
+			<h:panelGroup id="listSerialObjectsGroup">
+				<h:outputLabel/>
+				<h:panelGrid columns="3">
+					<h:outputLabel styleClass="label-field-mandatory" value="#{i18n.label_list_enter_filter}" for="listSerialObjectsFilter"/>
+					<p:inputText id="listSerialObjectsFilter" value="#{createNewSerialNumberSetDialog.serialObjectsFilterCriterion}">
+					</p:inputText>
+					<p:commandButton value="#{i18n.command_filter}" process="listSerialObjectsGroup" action="#{createNewSerialNumberSetDialog.filterSerialObjects}" update="listSerialObjects" id="listSerialObjectsButton"/>
+				</h:panelGrid>
 
-	</h:panelGrid>
+				<h:outputLabel value="" for="listSerialObjects"/>
+				<p:pickList id="listSerialObjects" value="#{createNewSerialNumberSetDialog.serialObjectsList}" 
+					converter="#{serialObjectListDTOConverter}" 
+					var="listSerialObjectsItem" itemValue="#{listSerialObjectsItem}" itemLabel="#{listSerialObjectsItem.id}" 
+					addLabel="#{i18n.pick_list_add}" addAllLabel="#{i18n.pick_list_add_all}" removeLabel="#{i18n.pick_list_remove}" removeAllLabel="#{i18n.pick_list_remove_all}" />
+				<p:tooltip for="listSerialObjects" value=""/>
+			</h:panelGroup>
+		</h:panelGrid>
 	</p:panel>
 
 	<p/>
 
 	<h:panelGrid columns="2">
-		<p:commandButton id="cmdSave" action="#{createNewSerialNumberSetDialog.save}" value="#{i18n.command_save}" ajax="false"/>
-		<p:commandButton id="cmdBack" value="#{i18n.command_back}" action="#{userSession.getLastPage}" immediate="true" ajax="false"/>
+		<p:commandButton id="cmdSave" icon="pi pi-save" action="#{createNewSerialNumberSetDialog.save}" value="#{i18n.command_save}" ajax="false"/>
+		<p:commandButton id="cmdBack" icon="pi pi-caret-left" value="#{i18n.command_back}" action="#{userSession.getLastPage}" immediate="true" ajax="false"/>
 	</h:panelGrid>
 
 </ui:define>
