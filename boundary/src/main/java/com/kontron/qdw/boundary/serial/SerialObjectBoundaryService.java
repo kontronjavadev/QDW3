@@ -287,7 +287,7 @@ public class SerialObjectBoundaryService {
         searchObj.setFromClause("from SerialObject a");
 
         if (filter != null && !filter.isEmpty() && !filter.equals(WILDCARD)) {
-            final var filterField = searchObj.addSearchField(SerialObjectListDTO.SELECT_ID, SearchFieldDataTypeEnum.LONG);
+            final var filterField = searchObj.addSearchField(SerialObjectListDTO.SELECT_SERIALNUMBER, SearchFieldDataTypeEnum.STRING);
             filterField.setFilterCriteria(filter);
             filterField.setSortIndex(1);
             filterField.setSortOrder(SortDirectionEnum.ASC);

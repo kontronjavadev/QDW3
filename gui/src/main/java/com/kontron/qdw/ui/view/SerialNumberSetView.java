@@ -1,30 +1,40 @@
 package com.kontron.qdw.ui.view;
 
-import org.slf4j.*;
-import com.kontron.qdw.boundary.material.*;
-import java.lang.invoke.*;
-import org.primefaces.model.DualListModel;
-import net.sourceforge.jbizmo.commons.webclient.primefaces.search.*;
-import com.kontron.qdw.ui.dialog.*;
 import static com.kontron.qdw.ui.TranslationKeys.*;
-import net.sourceforge.jbizmo.commons.webclient.primefaces.util.*;
-import jakarta.faces.application.FacesMessage;
-import java.util.*;
-import jakarta.faces.view.*;
-import java.text.*;
 import static com.kontron.qdw.ui.UserSession.*;
-import com.kontron.qdw.ui.*;
-import com.kontron.qdw.service.*;
-import com.kontron.qdw.dto.material.*;
-import jakarta.faces.model.*;
-import jakarta.inject.*;
-import net.sourceforge.jbizmo.commons.search.dto.*;
+
+import java.io.Serializable;
+import java.lang.invoke.MethodHandles;
+import java.text.DecimalFormatSymbols;
+import java.util.*;
+
+import org.primefaces.model.DualListModel;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import com.kontron.qdw.boundary.material.SerialNumberSetBoundaryService;
+import com.kontron.qdw.dto.material.SerialNumberSetSearchDTO;
+import com.kontron.qdw.service.SavedQueryService;
+import com.kontron.qdw.ui.UserSession;
+import com.kontron.qdw.ui.dialog.*;
+import com.kontron.qdw.ui.view.util.SuperView;
+
+import jakarta.faces.application.FacesMessage;
+import jakarta.faces.model.SelectItem;
+import jakarta.faces.view.ViewScoped;
+import jakarta.inject.Inject;
+import jakarta.inject.Named;
+import net.sourceforge.jbizmo.commons.annotation.Customized;
 import net.sourceforge.jbizmo.commons.annotation.Generated;
-import java.io.*;
+import net.sourceforge.jbizmo.commons.search.dto.SearchDTO;
+import net.sourceforge.jbizmo.commons.search.dto.SearchFieldDataTypeEnum;
+import net.sourceforge.jbizmo.commons.webclient.primefaces.search.JSFSearchFieldDTO;
+import net.sourceforge.jbizmo.commons.webclient.primefaces.search.SearchInputFieldValidationException;
+import net.sourceforge.jbizmo.commons.webclient.primefaces.util.MessageUtil;
 
 @Named("serialNumberSetView")
 @ViewScoped
-public class SerialNumberSetView extends AbstractSearchableView implements Serializable {
+public class SerialNumberSetView extends SuperView implements Serializable {
     @Generated
     private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
     @Generated
@@ -78,6 +88,136 @@ public class SerialNumberSetView extends AbstractSearchableView implements Seria
         this.queryManager = queryManager;
     }
 
+
+
+    /**
+     * Initialize view
+     */
+    @Customized
+    public void initView() {
+        logger.debug("Initialize view");
+
+        bundle = ResourceBundle.getBundle(DEFAULT_BUNDLE_NAME, userSession.getLocale());
+
+        // Check if user is allowed to open this page!
+        if (!userSession.checkAuthorization(true, ROLE_ADMINISTRATOR, ROLE_READONLY, ROLE_SUPERUSER)) {
+            return;
+        }
+
+
+        formTitle = bundle.getString(FORM_SERIALNUMBERSETVIEW_TITLE);
+
+        if (searchObj == null) {
+            // Check if previous search exists!
+            final SearchDTO lastSearch = queryManager.getLastQuery(userSession.getPrincipal().getId(), VIEW_ID);
+            if (lastSearch != null) {
+                searchObj = lastSearch;
+                prepareAfterLoad();
+            }
+            else {
+                initSearchObject();
+            }
+        }
+
+        initProperties();
+        fetchSerialNumberSets();
+
+        logger.debug("View initialization finished");
+    }
+
+    /**
+     * Initialize search object
+     */
+    @Customized
+    public void initSearchObject() {
+        searchObj = new SearchDTO();
+        int colOrderId = -1;
+
+        // Initialize search object
+        searchObj.setMaxResult(1000);
+        searchObj.setExactFilterMatch(true);
+        searchObj.setCaseSensitive(true);
+        searchObj.setCount(true);
+
+        refreshFormatSettings();
+
+        new JSFSearchFieldDTO(searchObj, ++colOrderId, SerialNumberSetSearchDTO.SELECT_CODE,
+                bundle.getString(LBL_ATTR_ABSTRACTFUNTIONALENTITY_CODE), SearchFieldDataTypeEnum.STRING, 150);
+        new JSFSearchFieldDTO(searchObj, ++colOrderId, SerialNumberSetSearchDTO.SELECT_SHORTTEXT,
+                bundle.getString(LBL_ATTR_ABSTRACTFUNTIONALENTITY_SHORTTEXT), SearchFieldDataTypeEnum.STRING, 250);
+        new JSFSearchFieldDTO(searchObj, ++colOrderId, SerialNumberSetSearchDTO.SELECT_COMMENT,
+                bundle.getString(LBL_ATTR_ABSTRACTFUNTIONALENTITY_COMMENT), SearchFieldDataTypeEnum.STRING, 250);
+        new JSFSearchFieldDTO(searchObj, ++colOrderId, SerialNumberSetSearchDTO.SELECT_CREATIONDATE,
+                bundle.getString(LBL_ATTR_ABSTRACTFUNTIONALENTITY_CREATIONDATE), SearchFieldDataTypeEnum.LOCAL_DATE_TIME, 120);
+        new JSFSearchFieldDTO(searchObj, ++colOrderId, SerialNumberSetSearchDTO.SELECT_LASTUPDATE,
+                bundle.getString(LBL_ATTR_ABSTRACTFUNTIONALENTITY_LASTUPDATE), SearchFieldDataTypeEnum.LOCAL_DATE_TIME, 120);
+
+        visibleFields = new DualListModel<>();
+        visibleFields.setSource(new ArrayList<>());
+        visibleFields.setTarget(searchObj.getSearchFields());
+    }
+
+    /**
+     * Perform data fetch operation
+     */
+    @Customized
+    public void fetchSerialNumberSets() {
+        logger.debug("Perform data fetch operation");
+
+        try {
+            preSearch();
+        }
+        catch (final SearchInputFieldValidationException e) {
+            MessageUtil.sendFacesMessage(bundle, FacesMessage.SEVERITY_INFO, SEARCH_INPUT_VALIDATION, "", e.getSearchFieldName());
+            return;
+        }
+
+        refreshFormatSettings();
+
+        try {
+            serialNumberSetsList = serialNumberSetService.searchAllSerialNumberSets(searchObj);
+
+            if (searchObj.isCount()) {
+                if (serialNumberSetsList.size() == searchObj.getMaxResult()) {
+                    countResult = serialNumberSetService.countAllSerialNumberSets(searchObj);
+                }
+                else {
+                    countResult = serialNumberSetsList.size();
+                }
+            }
+
+            queryManager.saveQuery(userSession.getPrincipal().getId(), VIEW_ID, null, searchObj);
+        }
+        catch (final Exception e) {
+            logger.error("Error while fetching data!", e);
+
+            MessageUtil.sendFacesMessage(bundle, FacesMessage.SEVERITY_ERROR, OPERATION_FETCH_FAIL, e);
+        }
+        finally {
+            postSearch();
+        }
+    }
+
+    @Override
+    protected String getViewName() {
+        return VIEW_ID;
+    }
+
+    @Override
+    public void resetSearchObject() {
+        initSearchObject();
+        fetchSerialNumberSets();
+    }
+
+    /**
+     * Handle single click event: set selection to reselect after switching to another view and back to this view.
+     */
+    public void onClick() {
+        onClickCode(serialNumberSetsList, SerialNumberSetSearchDTO::getCode, this::setSelectedObject);
+    }
+
+
+
     /**
      * @return the list of elements
      */
@@ -109,8 +249,9 @@ public class SerialNumberSetView extends AbstractSearchableView implements Seria
     public void onDoubleClick() {
         logger.debug("Handle double-click event");
 
-        if (userSession.redirectTo(getCurrentPageURL(), openEditSerialNumberSetDialog()))
+        if (userSession.redirectTo(getCurrentPageURL(), openEditSerialNumberSetDialog())) {
             return;
+        }
 
         userSession.redirectTo(getCurrentPageURL(), openViewSerialNumberSetDialog());
     }
@@ -155,8 +296,9 @@ public class SerialNumberSetView extends AbstractSearchableView implements Seria
             return "";
         }
 
-        if (userSession.checkAuthorization(false, ROLE_ADMINISTRATOR, ROLE_SUPERUSER))
+        if (userSession.checkAuthorization(false, ROLE_ADMINISTRATOR, ROLE_SUPERUSER)) {
             url = EditSerialNumberSetDialog.PAGE_INIT_URL + java.net.URLEncoder.encode(newId, java.nio.charset.StandardCharsets.UTF_8);
+        }
 
         userSession.setLastPage(getCurrentPageURL());
         return url;
@@ -170,8 +312,9 @@ public class SerialNumberSetView extends AbstractSearchableView implements Seria
     public String openCreateNewSerialNumberSetDialog() {
         var url = "";
 
-        if (userSession.checkAuthorization(false, ROLE_ADMINISTRATOR, ROLE_SUPERUSER))
+        if (userSession.checkAuthorization(false, ROLE_ADMINISTRATOR, ROLE_SUPERUSER)) {
             url = CreateNewSerialNumberSetDialog.PAGE_INIT_URL;
+        }
 
         return url;
     }
@@ -184,9 +327,10 @@ public class SerialNumberSetView extends AbstractSearchableView implements Seria
     public String openEditSerialNumberSetDialog() {
         var url = "";
 
-        if (userSession.checkAuthorization(false, ROLE_ADMINISTRATOR, ROLE_SUPERUSER))
+        if (userSession.checkAuthorization(false, ROLE_ADMINISTRATOR, ROLE_SUPERUSER)) {
             url = EditSerialNumberSetDialog.PAGE_INIT_URL
                     + java.net.URLEncoder.encode(selectedObject.getCode(), java.nio.charset.StandardCharsets.UTF_8);
+        }
 
         return url;
     }
@@ -199,9 +343,10 @@ public class SerialNumberSetView extends AbstractSearchableView implements Seria
     public String openViewSerialNumberSetDialog() {
         var url = "";
 
-        if (userSession.checkAuthorization(false, ROLE_ADMINISTRATOR, ROLE_READONLY, ROLE_SUPERUSER))
+        if (userSession.checkAuthorization(false, ROLE_ADMINISTRATOR, ROLE_READONLY, ROLE_SUPERUSER)) {
             url = ViewSerialNumberSetDialog.PAGE_INIT_URL
                     + java.net.URLEncoder.encode(selectedObject.getCode(), java.nio.charset.StandardCharsets.UTF_8);
+        }
 
         return url;
     }
@@ -249,6 +394,7 @@ public class SerialNumberSetView extends AbstractSearchableView implements Seria
     /**
      * @return the name of the selected saved query
      */
+    @Override
     @Generated
     public String getSelectedSavedQuery() {
         return selectedSavedQuery;
@@ -280,105 +426,6 @@ public class SerialNumberSetView extends AbstractSearchableView implements Seria
         searchObj.setNumberFormat(userSession.getNumberFormat());
         searchObj.setDecimalSeparator(DecimalFormatSymbols.getInstance(userSession.getLocale()).getDecimalSeparator());
         searchObj.setGroupingSeparator(DecimalFormatSymbols.getInstance(userSession.getLocale()).getGroupingSeparator());
-    }
-
-    /**
-     * Initialize search object
-     */
-    @Generated
-    public void initSearchObject() {
-        searchObj = new SearchDTO();
-        int colOrderId = -1;
-
-        // Initialize search object
-        searchObj.setMaxResult(1000);
-        searchObj.setExactFilterMatch(true);
-        searchObj.setCaseSensitive(false);
-        searchObj.setCount(false);
-
-        refreshFormatSettings();
-
-        new JSFSearchFieldDTO(searchObj, ++colOrderId, SerialNumberSetSearchDTO.SELECT_CODE, bundle.getString(LBL_ATTR_ABSTRACTFUNTIONALENTITY_CODE),
-                SearchFieldDataTypeEnum.STRING, 150);
-        new JSFSearchFieldDTO(searchObj, ++colOrderId, SerialNumberSetSearchDTO.SELECT_SHORTTEXT,
-                bundle.getString(LBL_ATTR_ABSTRACTFUNTIONALENTITY_SHORTTEXT), SearchFieldDataTypeEnum.STRING, 250);
-        new JSFSearchFieldDTO(searchObj, ++colOrderId, SerialNumberSetSearchDTO.SELECT_COMMENT,
-                bundle.getString(LBL_ATTR_ABSTRACTFUNTIONALENTITY_COMMENT), SearchFieldDataTypeEnum.STRING, 250);
-        new JSFSearchFieldDTO(searchObj, ++colOrderId, SerialNumberSetSearchDTO.SELECT_CREATIONDATE,
-                bundle.getString(LBL_ATTR_ABSTRACTFUNTIONALENTITY_CREATIONDATE), SearchFieldDataTypeEnum.LOCAL_DATE_TIME, 120);
-        new JSFSearchFieldDTO(searchObj, ++colOrderId, SerialNumberSetSearchDTO.SELECT_LASTUPDATE,
-                bundle.getString(LBL_ATTR_ABSTRACTFUNTIONALENTITY_LASTUPDATE), SearchFieldDataTypeEnum.LOCAL_DATE_TIME, 120);
-
-        visibleFields = new DualListModel<>();
-        visibleFields.setSource(new ArrayList<>());
-        visibleFields.setTarget(searchObj.getSearchFields());
-    }
-
-    /**
-     * Initialize view
-     */
-    @Generated
-    public void initView() {
-        logger.debug("Initialize view");
-
-        bundle = ResourceBundle.getBundle(DEFAULT_BUNDLE_NAME, userSession.getLocale());
-
-        // Check if user is allowed to open this page!
-        if (!userSession.checkAuthorization(true, ROLE_ADMINISTRATOR, ROLE_READONLY, ROLE_SUPERUSER))
-            return;
-
-
-        formTitle = bundle.getString(FORM_SERIALNUMBERSETVIEW_TITLE);
-
-        // Check if previous search exists!
-        final SearchDTO lastSearch = queryManager.getLastQuery(userSession.getPrincipal().getId(), VIEW_ID);
-
-        if (lastSearch != null) {
-            searchObj = lastSearch;
-
-            prepareAfterLoad();
-        }
-        else
-            initSearchObject();
-
-        fetchSerialNumberSets();
-
-        logger.debug("View initialization finished");
-    }
-
-    /**
-     * Perform data fetch operation
-     */
-    @Generated
-    public void fetchSerialNumberSets() {
-        logger.debug("Perform data fetch operation");
-
-        try {
-            preSearch();
-        }
-        catch (final SearchInputFieldValidationException e) {
-            MessageUtil.sendFacesMessage(bundle, FacesMessage.SEVERITY_INFO, SEARCH_INPUT_VALIDATION, "", e.getSearchFieldName());
-            return;
-        }
-
-        refreshFormatSettings();
-
-        try {
-            serialNumberSetsList = serialNumberSetService.searchAllSerialNumberSets(searchObj);
-
-            if (searchObj.isCount())
-                countResult = serialNumberSetService.countAllSerialNumberSets(searchObj);
-
-            queryManager.saveQuery(userSession.getPrincipal().getId(), VIEW_ID, null, searchObj);
-        }
-        catch (final Exception e) {
-            logger.error("Error while fetching data!", e);
-
-            MessageUtil.sendFacesMessage(bundle, FacesMessage.SEVERITY_ERROR, OPERATION_FETCH_FAIL, e);
-        }
-        finally {
-            postSearch();
-        }
     }
 
     /**
@@ -445,8 +492,9 @@ public class SerialNumberSetView extends AbstractSearchableView implements Seria
         final var items = new SelectItem[savedQueries.size()];
         int i = 0;
 
-        for (final String item : savedQueries)
+        for (final String item : savedQueries) {
             items[i++] = new SelectItem(item, item);
+        }
 
         return items;
     }
@@ -456,8 +504,9 @@ public class SerialNumberSetView extends AbstractSearchableView implements Seria
      */
     @Generated
     public void deleteSavedQuery() {
-        if (selectedSavedQuery == null)
+        if (selectedSavedQuery == null) {
             return;
+        }
 
         logger.debug("Delete saved query");
 
@@ -472,8 +521,9 @@ public class SerialNumberSetView extends AbstractSearchableView implements Seria
      */
     @Generated
     public void runSavedQuery() {
-        if (selectedSavedQuery == null)
+        if (selectedSavedQuery == null) {
             return;
+        }
 
         logger.debug("Run saved query");
 
