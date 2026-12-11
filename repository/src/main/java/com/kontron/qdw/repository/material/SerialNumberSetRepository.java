@@ -1,39 +1,20 @@
 package com.kontron.qdw.repository.material;
 
+import com.kontron.qdw.domain.serial.*;
 import net.sourceforge.jbizmo.commons.random.*;
 import java.util.*;
 import com.kontron.qdw.domain.material.*;
-import jakarta.persistence.*;
 import net.sourceforge.jbizmo.commons.jpa.*;
-import jakarta.inject.*;
+import jakarta.persistence.*;
 import jakarta.ejb.*;
 import jakarta.validation.*;
+import net.sourceforge.jbizmo.commons.repository.*;
 import net.sourceforge.jbizmo.commons.annotation.Generated;
 
 @Stateless
 public class SerialNumberSetRepository extends AbstractRepository<SerialNumberSet, String> {
     @Generated
     private static final String PARAM_CODE = "code";
-    @Generated
-    private final SerialNumberSetItemRepository serialNumberSetItemManager;
-
-    /**
-     * Default constructor
-     */
-    @Generated
-    public SerialNumberSetRepository() {
-        this.serialNumberSetItemManager = null;
-    }
-
-    /**
-     * Constructor for injecting all required beans
-     * @param serialNumberSetItemManager
-     */
-    @Inject
-    @Generated
-    public SerialNumberSetRepository(SerialNumberSetItemRepository serialNumberSetItemManager) {
-        this.serialNumberSetItemManager = serialNumberSetItemManager;
-    }
 
     /**
      * Find a persistent serial number set by using the primary key of the provided object
@@ -65,28 +46,57 @@ public class SerialNumberSetRepository extends AbstractRepository<SerialNumberSe
 
         targetObject = persist(targetObject, false, false);
 
-        for (final SerialNumberSetItem serialNumberSetItem : sourceObject.getSerialNumbers()) {
-            var newSerialNumberSetItem = new SerialNumberSetItem();
-            newSerialNumberSetItem.setSerialNumberSet(targetObject);
-
-            newSerialNumberSetItem = serialNumberSetItemManager.copy(serialNumberSetItem, newSerialNumberSetItem, loggedOnUserId);
-            targetObject.getSerialNumbers().add(newSerialNumberSetItem);
-        }
+        for (final SerialObject serialObject : sourceObject.getSerialObjects())
+            targetObject.getSerialObjects().add(serialObject);
 
         return targetObject;
     }
 
     /**
-     * Get all serial number set items of this serial number set
+     * Get all serial objects of this serial number set
      * @param code
-     * @return a list of serial number set items of this serial number set
+     * @return a list of serial objects of this serial number set
      */
     @Generated
-    public List<SerialNumberSetItem> getSerialNumbers(String code) {
-        final TypedQuery<SerialNumberSetItem> query = em.createNamedQuery(SerialNumberSet.NQ_GET_SERIALNUMBERS, SerialNumberSetItem.class);
+    public List<SerialObject> getSerialObjects(String code) {
+        final TypedQuery<SerialObject> query = em.createNamedQuery(SerialNumberSet.NQ_GET_SERIALOBJECTS, SerialObject.class);
         query.setParameter(PARAM_CODE, code);
 
         return query.getResultList();
+    }
+
+    /**
+     * Remove the persistent serial object object from the corresponding list of this serial number set
+     * @param code
+     * @param serialObject
+     */
+    @Generated
+    public void removeSerialObjectFromSerialObjects(String code, SerialObject serialObject) {
+        final SerialNumberSet bean = findById(code, true);
+
+        for (final SerialObject item : bean.getSerialObjects())
+            if (serialObject.getId() == item.getId()) {
+                bean.getSerialObjects().remove(item);
+                return;
+            }
+    }
+
+    /**
+     * Add the persistent serial object object to the corresponding list of this serial number set
+     * @param code
+     * @param serialObject
+     * @throws DuplicateCollectionEntryException if the caller tries to add an element to the collection twice
+     */
+    @Generated
+    public void addSerialObjectToSerialObjects(String code, SerialObject serialObject) {
+        final SerialNumberSet bean = findById(code, true);
+
+        // Prevent duplicate entries
+        for (final SerialObject item : bean.getSerialObjects())
+            if (serialObject.getId() == item.getId())
+                throw new DuplicateCollectionEntryException("Entry already exists in this collection!");
+
+        bean.getSerialObjects().add(serialObject);
     }
 
 }

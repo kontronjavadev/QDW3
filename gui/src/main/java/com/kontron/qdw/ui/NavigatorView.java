@@ -343,6 +343,11 @@ public class NavigatorView implements Serializable {
             if (userSession.checkAuthorization(false, ROLE_ADMINISTRATOR, ROLE_READONLY, ROLE_SUPERUSER))
                 new DefaultTreeNode<>(VIEW_TYPE, new TreeNavigatorItem(bundle.getString(FORM_MATERIALNUMBERSETVIEW_TITLE),
                         req.getContextPath() + "/view/MaterialNumberSetView.jsf"), itemGroup0005);
+
+            // Serial number set
+            if (userSession.checkAuthorization(false, ROLE_ADMINISTRATOR, ROLE_READONLY, ROLE_SUPERUSER))
+                new DefaultTreeNode<>(VIEW_TYPE, new TreeNavigatorItem(bundle.getString(FORM_SERIALNUMBERSETVIEW_TITLE),
+                        req.getContextPath() + "/view/SerialNumberSetView.jsf"), itemGroup0005);
         }
 
         if (userSession.checkAuthorization(false, ROLE_ADMINISTRATOR, ROLE_SUPERUSER)) {

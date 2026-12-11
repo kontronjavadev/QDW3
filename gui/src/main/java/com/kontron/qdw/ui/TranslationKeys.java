@@ -767,6 +767,7 @@ public interface TranslationKeys {
     String FORM_RMATYPEVIEW_TITLE = "form_rmatypeview_title";
     String FORM_ROLEVIEW_TITLE = "form_roleview_title";
     String FORM_SAPDATAIMPORT_TITLE = "form_sapdataimport_title";
+    String FORM_SERIALNUMBERSETVIEW_TITLE = "form_serialnumbersetview_title";
     String FORM_SERIALOBJECTTRACEBOMVIEW_TITLE = "form_serialobjecttracebomview_title";
     String FORM_SERIALOBJECTVIEW_TITLE = "form_serialobjectview_title";
     String FORM_SERIALOBJECTWITHTRACEBOMVIEW_TITLE = "form_serialobjectwithtracebomview_title";

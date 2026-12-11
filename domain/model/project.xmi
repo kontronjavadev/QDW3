@@ -51,7 +51,6 @@
       <databaseTables href="package-material.xmi#//@domainObjects.6/@databaseTable"/>
       <databaseTables href="package-material.xmi#//@domainObjects.6/@associations.0/@table"/>
       <databaseTables href="package-material.xmi#//@domainObjects.7/@databaseTable"/>
-      <databaseTables href="package-material.xmi#//@domainObjects.8/@databaseTable"/>
       <databaseTables href="package-mv.xmi#//@domainObjects.0/@databaseTable"/>
       <databaseTables href="package-mv.xmi#//@domainObjects.1/@databaseTable"/>
       <databaseTables href="package-mv.xmi#//@domainObjects.2/@databaseTable"/>
@@ -79,11 +78,12 @@
       <databaseTables href="package-service.xmi#//@domainObjects.7/@databaseTable"/>
       <databaseTables href="package-service.xmi#//@domainObjects.8/@databaseTable"/>
       <databaseTables href="package-service.xmi#//@domainObjects.9/@databaseTable"/>
-      <databaseTables href="package-material.xmi#//@domainObjects.9/@databaseTable"/>
-      <databaseTables href="package-material.xmi#//@domainObjects.9/@associations.1/@table"/>
+      <databaseTables href="package-material.xmi#//@domainObjects.8/@databaseTable"/>
+      <databaseTables href="package-material.xmi#//@domainObjects.8/@associations.1/@table"/>
       <databaseTables href="package-base.xmi#//@domainObjects.16/@databaseTable"/>
       <databaseTables href="package-base.xmi#//@domainObjects.16/@associations.1/@table"/>
       <databaseTables href="package-base.xmi#//@domainObjects.17/@databaseTable"/>
+      <databaseTables href="package-material.xmi#//@domainObjects.7/@associations.0/@table"/>
       <allSupportedColumnTypes javaTypes="/0/@allSupportedTypes.1 /0/@allSupportedTypes.6" name="INTEGER" omitSizeInformation="true"/>
       <allSupportedColumnTypes javaTypes="/0/@allSupportedTypes.2 /0/@allSupportedTypes.7" name="BIGINT" omitSizeInformation="true"/>
       <allSupportedColumnTypes javaTypes="/0/@allSupportedTypes.3 /0/@allSupportedTypes.8" name="DOUBLE" omitSizeInformation="true"/>
@@ -2147,9 +2147,9 @@
       <domainAttribute href="package-base.xmi#//@domainObjects.5/@attributes.5"/>
     </attributes>
   </net.sourceforge.jbizmo.model.dto:DTOBean>
-  <net.sourceforge.jbizmo.model.java:Namespace name="material" parent="/2" javaTypes="/194 /584 /113 /632 /198 /196 /112 /631 /634 /633" project="/0"/>
-  <net.sourceforge.jbizmo.model.java:Namespace name="material" parent="/1" javaTypes="/193 /583 /197 /117 /635 /195 /129 /637" project="/0"/>
-  <net.sourceforge.jbizmo.model.java:Namespace name="material" parent="/3" javaTypes="/208 /202 /190 /582 /588 /601 /597 /116 /233 /125 /121 /242 /239 /191 /321 /647 /630 /650 /643 /205 /219 /192 /226 /223 /213 /246 /128 /232 /137 /133 /231 /636 /565 /655 /660" project="/0"/>
+  <net.sourceforge.jbizmo.model.java:Namespace name="material" parent="/2" javaTypes="/194 /584 /113 /632 /198 /196 /112 /631 /633" project="/0"/>
+  <net.sourceforge.jbizmo.model.java:Namespace name="material" parent="/1" javaTypes="/193 /583 /197 /117 /634 /195 /129 /636" project="/0"/>
+  <net.sourceforge.jbizmo.model.java:Namespace name="material" parent="/3" javaTypes="/208 /202 /190 /582 /588 /601 /597 /116 /233 /125 /121 /242 /239 /191 /321 /646 /630 /649 /642 /659 /654 /205 /219 /192 /226 /223 /213 /246 /128 /232 /137 /133 /231 /635 /565 /663" project="/0"/>
   <net.sourceforge.jbizmo.model.java:Namespace name="material" parent="/4" project="/0"/>
   <net.sourceforge.jbizmo.model.repository:Repository name="MaterialTypeRepository" comment="Create, read, update and delete services for material type objects." namespace="/108">
     <domainObject href="package-material.xmi#//@domainObjects.0"/>
@@ -4296,7 +4296,7 @@
   <net.sourceforge.jbizmo.model.client:FormGroup name="Serial object" groupOrder="4" forms="/260 /266 /286 /307 /303 /625 /322 /317 /339 /384 /388 /392 /346 /380 /292 /365 /331 /352 /374 /356" panels="/606 /615 /328 /612 /609 /371 /362" roles="/0/@roles.0 /0/@roles.1" project="/0"/>
   <net.sourceforge.jbizmo.model.java:Namespace name="mv" parent="/2" javaTypes="/265 /271 /291 /316 /327 /344 /402" project="/0"/>
   <net.sourceforge.jbizmo.model.java:Namespace name="mv" parent="/1" javaTypes="/264 /270 /290 /315 /326 /343 /401" project="/0"/>
-  <net.sourceforge.jbizmo.model.java:Namespace name="mv" parent="/3" javaTypes="/263 /269 /289 /320 /325 /342 /395 /400 /639" project="/0"/>
+  <net.sourceforge.jbizmo.model.java:Namespace name="mv" parent="/3" javaTypes="/263 /269 /289 /320 /325 /342 /395 /400 /638" project="/0"/>
   <net.sourceforge.jbizmo.model.java:Namespace name="mv" parent="/4" project="/0"/>
   <net.sourceforge.jbizmo.model.java:Namespace name="serial" parent="/2" javaTypes="/300 /619 /370 /302 /351 /361 /338" project="/0"/>
   <net.sourceforge.jbizmo.model.java:Namespace name="serial" parent="/1" javaTypes="/299 /618 /369 /301 /350 /337 /360" project="/0"/>
@@ -4304,7 +4304,7 @@
   <net.sourceforge.jbizmo.model.java:Namespace name="serial" parent="/4" project="/0"/>
   <net.sourceforge.jbizmo.model.java:Namespace name="service" parent="/2" javaTypes="/408 /414 /429 /431 /433 /435 /437 /439 /441 /570" project="/0"/>
   <net.sourceforge.jbizmo.model.java:Namespace name="service" parent="/1" javaTypes="/407 /413 /428 /430 /432 /434 /436 /438 /440 /569" project="/0"/>
-  <net.sourceforge.jbizmo.model.java:Namespace name="service" parent="/3" javaTypes="/452 /445 /423 /456 /449 /467 /460 /547 /424 /471 /464 /478 /475 /427 /486 /482 /489 /497 /422 /501 /493 /512 /505 /426 /516 /509 /527 /520 /425 /531 /524 /542 /535 /420 /546 /539 /614 /419 /577 /406 /551 /568 /412 /421 /562 /554 /576 /638 /605" project="/0"/>
+  <net.sourceforge.jbizmo.model.java:Namespace name="service" parent="/3" javaTypes="/452 /445 /423 /456 /449 /467 /460 /547 /424 /471 /464 /478 /475 /427 /486 /482 /489 /497 /422 /501 /493 /512 /505 /426 /516 /509 /527 /520 /425 /531 /524 /542 /535 /420 /546 /539 /614 /419 /577 /406 /551 /568 /412 /421 /562 /554 /576 /637 /605" project="/0"/>
   <net.sourceforge.jbizmo.model.java:Namespace name="service" parent="/4" project="/0"/>
   <net.sourceforge.jbizmo.model.client:Form name="AggregatedArrivalView" formType="SEARCHABLE_VIEW" formGroup="/247" title="Aggregated arrivals" formPanels="/261" dTO="/263" roles="/0/@roles.0 /0/@roles.1" boundaryMethod="/264/@boundaryMethods.0">
     <actions name="actionDelete" description="Delete selected aggregated arrival" boundaryMethod="/264/@boundaryMethods.2" type="DELETE"/>
@@ -8553,7 +8553,7 @@
       <associationList xsi:type="net.sourceforge.net.model.domain:ManyToOneAssociation" href="package-mv.xmi#//@domainObjects.2/@associations.1"/>
     </attributes>
   </net.sourceforge.jbizmo.model.dto:DTOBean>
-  <net.sourceforge.jbizmo.model.client:FormGroup name="Service" groupOrder="5" forms="/644 /656 /397 /640 /403 /548 /559 /651 /415 /409 /573 /602" panels="/648 /563 /566 /552" roles="/0/@roles.0 /0/@roles.1 /0/@roles.2" project="/0">
+  <net.sourceforge.jbizmo.model.client:FormGroup name="Service" groupOrder="5" forms="/643 /655 /397 /639 /660 /403 /548 /559 /650 /415 /409 /573 /602" panels="/647 /563 /566 /552" roles="/0/@roles.0 /0/@roles.1 /0/@roles.2" project="/0">
     <childGroups name="Master data" parentGroup="/396" forms="/450 /465 /476 /487 /510 /525 /540 /446 /461 /479 /490 /506 /521 /536 /453 /468 /483 /498 /513 /528 /543 /442 /457 /472 /494 /502 /517 /532" roles="/0/@roles.0"/>
   </net.sourceforge.jbizmo.model.client:FormGroup>
   <net.sourceforge.jbizmo.model.client:Form name="MaterializedServiceMessageView" formType="SEARCHABLE_VIEW" formGroup="/396" title="Materialized service orders" formPanels="/398" dTO="/400" roles="/0/@roles.0 /0/@roles.1" boundaryMethod="/401/@boundaryMethods.0">
@@ -12649,7 +12649,7 @@
   <net.sourceforge.jbizmo.model.client:FormGroup name="System" groupOrder="6" forms="/579 /593 /598 /585" panels="/589" roles="/0/@roles.0 /0/@roles.2" project="/0"/>
   <net.sourceforge.jbizmo.model.client:Form name="CreateNewEWSEntryDialog" formType="CREATE" formGroup="/578" title="Create new EWS entry" formPanels="/580 /581" dTO="/582" roles="/0/@roles.0">
     <actions name="actionCreate" boundaryMethod="/583/@boundaryMethods.0"/>
-    <domainObject href="package-material.xmi#//@domainObjects.9"/>
+    <domainObject href="package-material.xmi#//@domainObjects.8"/>
   </net.sourceforge.jbizmo.model.client:Form>
   <net.sourceforge.jbizmo.model.client:FormPanel name="panEWSEntry" label="Basic data" form="/579">
     <fields name="txtThreshold" label="Threshold" width="140" defaultValue="1.0" dTOAttribute="/582/@attributes.0"/>
@@ -12665,18 +12665,18 @@
     <fields name="listReceivers" label="Receivers" fieldType="SEARCHABLE_LIST" width="140" dTOAttribute="/582/@attributes.8"/>
   </net.sourceforge.jbizmo.model.client:FormPanel>
   <net.sourceforge.jbizmo.model.dto:DTOBean name="EWSEntryCreateDTO" comment="Data transfer object for EWS entry objects" namespace="/110" standardConversion="true">
-    <domainObject href="package-material.xmi#//@domainObjects.9"/>
+    <domainObject href="package-material.xmi#//@domainObjects.8"/>
     <attributes name="threshold">
-      <domainAttribute href="package-material.xmi#//@domainObjects.9/@attributes.0"/>
+      <domainAttribute href="package-material.xmi#//@domainObjects.8/@attributes.0"/>
     </attributes>
     <attributes name="boardOrSystem">
-      <domainAttribute href="package-material.xmi#//@domainObjects.9/@attributes.1"/>
+      <domainAttribute href="package-material.xmi#//@domainObjects.8/@attributes.1"/>
     </attributes>
     <attributes name="filterCriterion">
-      <domainAttribute href="package-material.xmi#//@domainObjects.9/@attributes.2"/>
+      <domainAttribute href="package-material.xmi#//@domainObjects.8/@attributes.2"/>
     </attributes>
     <attributes name="type">
-      <domainAttribute href="package-material.xmi#//@domainObjects.9/@attributes.3"/>
+      <domainAttribute href="package-material.xmi#//@domainObjects.8/@attributes.3"/>
     </attributes>
     <attributes name="id">
       <domainAttribute href="package-base.xmi#//@domainObjects.0/@attributes.0"/>
@@ -12688,14 +12688,14 @@
       <domainAttribute href="package-base.xmi#//@domainObjects.0/@attributes.2"/>
     </attributes>
     <attributes name="material" referencedDTOBean="/191">
-      <association xsi:type="net.sourceforge.net.model.domain:ManyToOneAssociation" href="package-material.xmi#//@domainObjects.9/@associations.0"/>
+      <association xsi:type="net.sourceforge.net.model.domain:ManyToOneAssociation" href="package-material.xmi#//@domainObjects.8/@associations.0"/>
     </attributes>
     <attributes name="receivers" referencedDTOBean="/276">
-      <association xsi:type="net.sourceforge.net.model.domain:ManyToManyAssociation" href="package-material.xmi#//@domainObjects.9/@associations.1"/>
+      <association xsi:type="net.sourceforge.net.model.domain:ManyToManyAssociation" href="package-material.xmi#//@domainObjects.8/@associations.1"/>
     </attributes>
   </net.sourceforge.jbizmo.model.dto:DTOBean>
   <net.sourceforge.jbizmo.model.boundary:BoundaryBean name="EWSEntryBoundaryServiceBean" comment="Boundary service for EWS entry objects" namespace="/109" interfaceName="EWSEntryBoundaryService" repository="/584">
-    <domainObject href="package-material.xmi#//@domainObjects.9"/>
+    <domainObject href="package-material.xmi#//@domainObjects.8"/>
     <boundaryMethods name="createEWSEntry" comment="Create new EWS entry" returnType="/582" methodType="CREATE" serviceMethod="/584/@repositoryMethods.5">
       <methodParameters name="object" type="/582"/>
     </boundaryMethods>
@@ -12721,75 +12721,75 @@
     </boundaryMethods>
   </net.sourceforge.jbizmo.model.boundary:BoundaryBean>
   <net.sourceforge.jbizmo.model.repository:Repository name="EWSEntryRepository" comment="Create, read, update and delete services for EWS entry objects." namespace="/108">
-    <domainObject href="package-material.xmi#//@domainObjects.9"/>
+    <domainObject href="package-material.xmi#//@domainObjects.8"/>
     <repositoryMethods name="findById" javaType="/584" transactionType="REQUIRED" methodType="FIND_BY_ID">
-      <returnType href="package-material.xmi#//@domainObjects.9"/>
+      <returnType href="package-material.xmi#//@domainObjects.8"/>
       <methodParameters name="id" type="/0/@allSupportedTypes.2"/>
     </repositoryMethods>
     <repositoryMethods name="findById" javaType="/584" transactionType="REQUIRED" methodType="FIND_EXISTING">
-      <returnType href="package-material.xmi#//@domainObjects.9"/>
+      <returnType href="package-material.xmi#//@domainObjects.8"/>
       <methodParameters name="id" type="/0/@allSupportedTypes.2"/>
       <methodParameters name="mustExist" type="/0/@allSupportedTypes.4"/>
     </repositoryMethods>
     <repositoryMethods name="findById" javaType="/584" transactionType="REQUIRED" methodType="FIND_BY_OBJECT">
-      <returnType href="package-material.xmi#//@domainObjects.9"/>
+      <returnType href="package-material.xmi#//@domainObjects.8"/>
       <methodParameters name="eWSEntry">
-        <type href="package-material.xmi#//@domainObjects.9"/>
+        <type href="package-material.xmi#//@domainObjects.8"/>
       </methodParameters>
     </repositoryMethods>
     <repositoryMethods name="deleteAll" javaType="/584" returnType="/0/@allSupportedTypes.0" transactionType="REQUIRED" methodType="DELETE_ALL"/>
     <repositoryMethods name="merge" javaType="/584" transactionType="REQUIRED" methodType="MERGE">
-      <returnType href="package-material.xmi#//@domainObjects.9"/>
+      <returnType href="package-material.xmi#//@domainObjects.8"/>
       <methodParameters name="eWSEntry">
-        <type href="package-material.xmi#//@domainObjects.9"/>
+        <type href="package-material.xmi#//@domainObjects.8"/>
       </methodParameters>
     </repositoryMethods>
     <repositoryMethods name="persist" javaType="/584" transactionType="REQUIRED" methodType="PERSIST">
-      <returnType href="package-material.xmi#//@domainObjects.9"/>
+      <returnType href="package-material.xmi#//@domainObjects.8"/>
       <methodParameters name="eWSEntry">
-        <type href="package-material.xmi#//@domainObjects.9"/>
+        <type href="package-material.xmi#//@domainObjects.8"/>
       </methodParameters>
     </repositoryMethods>
     <repositoryMethods name="copy" javaType="/584" transactionType="REQUIRED" methodType="COPY">
-      <returnType href="package-material.xmi#//@domainObjects.9"/>
+      <returnType href="package-material.xmi#//@domainObjects.8"/>
       <methodParameters name="sourceObject">
-        <type href="package-material.xmi#//@domainObjects.9"/>
+        <type href="package-material.xmi#//@domainObjects.8"/>
       </methodParameters>
       <methodParameters name="targetObject">
-        <type href="package-material.xmi#//@domainObjects.9"/>
+        <type href="package-material.xmi#//@domainObjects.8"/>
       </methodParameters>
     </repositoryMethods>
     <repositoryMethods name="delete" javaType="/584" returnType="/0/@allSupportedTypes.0" transactionType="REQUIRED" methodType="DELETE">
       <methodParameters name="id" type="/0/@allSupportedTypes.2"/>
     </repositoryMethods>
     <repositoryMethods name="findAll" javaType="/584" returnTypeModifier="List" transactionType="REQUIRED">
-      <returnType href="package-material.xmi#//@domainObjects.9"/>
+      <returnType href="package-material.xmi#//@domainObjects.8"/>
     </repositoryMethods>
     <repositoryMethods name="existsById" javaType="/584" returnType="/0/@allSupportedTypes.4" transactionType="REQUIRED" methodType="EXISTS_BY_ID">
       <methodParameters name="id" type="/0/@allSupportedTypes.2"/>
     </repositoryMethods>
     <repositoryMethods name="count" javaType="/584" returnType="/0/@allSupportedTypes.7" transactionType="REQUIRED" methodType="COUNT_ALL"/>
     <repositoryMethods name="search" javaType="/584" returnTypeModifier="List" transactionType="REQUIRED" methodType="SEARCH">
-      <returnType href="package-material.xmi#//@domainObjects.9"/>
+      <returnType href="package-material.xmi#//@domainObjects.8"/>
     </repositoryMethods>
     <repositoryMethods name="count" javaType="/584" returnType="/0/@allSupportedTypes.7" transactionType="REQUIRED" methodType="COUNT"/>
     <repositoryMethods name="getMaterial" javaType="/584" transactionType="REQUIRED" methodType="GET_ASSOCIATION" hint="NQ_GET_MATERIAL">
       <returnType href="package-material.xmi#//@domainObjects.2"/>
       <methodParameters xsi:type="net.sourceforge.jbizmo.model.repository:RepositoryMethodParameter" name="id" type="/0/@allSupportedTypes.2">
-        <association xsi:type="net.sourceforge.net.model.domain:ManyToOneAssociation" href="package-material.xmi#//@domainObjects.9/@associations.0"/>
+        <association xsi:type="net.sourceforge.net.model.domain:ManyToOneAssociation" href="package-material.xmi#//@domainObjects.8/@associations.0"/>
       </methodParameters>
     </repositoryMethods>
     <repositoryMethods name="getReceivers" javaType="/584" returnTypeModifier="List" transactionType="REQUIRED" methodType="GET_ASSOCIATION" hint="NQ_GET_RECEIVERS">
       <returnType href="package-base.xmi#//@domainObjects.1"/>
       <methodParameters xsi:type="net.sourceforge.jbizmo.model.repository:RepositoryMethodParameter" name="id" type="/0/@allSupportedTypes.2">
-        <association xsi:type="net.sourceforge.net.model.domain:ManyToManyAssociation" href="package-material.xmi#//@domainObjects.9/@associations.1"/>
+        <association xsi:type="net.sourceforge.net.model.domain:ManyToManyAssociation" href="package-material.xmi#//@domainObjects.8/@associations.1"/>
       </methodParameters>
     </repositoryMethods>
     <repositoryMethods name="setMaterial" javaType="/584" returnType="/0/@allSupportedTypes.0" transactionType="REQUIRED" methodType="CHANGE_PARENT">
       <methodParameters name="id" type="/0/@allSupportedTypes.2"/>
       <methodParameters xsi:type="net.sourceforge.jbizmo.model.repository:RepositoryMethodParameter" name="material">
         <type href="package-material.xmi#//@domainObjects.2"/>
-        <association xsi:type="net.sourceforge.net.model.domain:ManyToOneAssociation" href="package-material.xmi#//@domainObjects.9/@associations.0"/>
+        <association xsi:type="net.sourceforge.net.model.domain:ManyToOneAssociation" href="package-material.xmi#//@domainObjects.8/@associations.0"/>
       </methodParameters>
     </repositoryMethods>
     <repositoryMethods name="removeUserFromReceivers" javaType="/584" returnType="/0/@allSupportedTypes.0" transactionType="REQUIRED" methodType="REMOVE_FROM_ASSOCIATION">
@@ -12807,7 +12807,7 @@
   </net.sourceforge.jbizmo.model.repository:Repository>
   <net.sourceforge.jbizmo.model.client:Form name="ViewEWSEntryDialog" formType="READONLY" formGroup="/578" title="View EWS entry" formPanels="/586 /587 /592" dTO="/588" roles="/0/@roles.0 /0/@roles.2">
     <actions name="actionGet" boundaryMethod="/583/@boundaryMethods.1" type="READ"/>
-    <domainObject href="package-material.xmi#//@domainObjects.9"/>
+    <domainObject href="package-material.xmi#//@domainObjects.8"/>
   </net.sourceforge.jbizmo.model.client:Form>
   <net.sourceforge.jbizmo.model.client:FormPanel name="panEWSEntry" label="Basic data" form="/585">
     <fields name="txtThreshold" label="Threshold" readonly="true" width="140" dTOAttribute="/588/@attributes.0"/>
@@ -12823,18 +12823,18 @@
     <fields name="txtLastUpdate" rowIndex="4" label="Last update" readonly="true" mandatory="false" fieldType="DATE_TIME" width="120" dTOAttribute="/588/@attributes.7"/>
   </net.sourceforge.jbizmo.model.client:FormPanel>
   <net.sourceforge.jbizmo.model.dto:DTOBean name="EWSEntryDTO" comment="Data transfer object for EWS entry objects" namespace="/110" standardConversion="true">
-    <domainObject href="package-material.xmi#//@domainObjects.9"/>
+    <domainObject href="package-material.xmi#//@domainObjects.8"/>
     <attributes name="threshold">
-      <domainAttribute href="package-material.xmi#//@domainObjects.9/@attributes.0"/>
+      <domainAttribute href="package-material.xmi#//@domainObjects.8/@attributes.0"/>
     </attributes>
     <attributes name="boardOrSystem">
-      <domainAttribute href="package-material.xmi#//@domainObjects.9/@attributes.1"/>
+      <domainAttribute href="package-material.xmi#//@domainObjects.8/@attributes.1"/>
     </attributes>
     <attributes name="filterCriterion">
-      <domainAttribute href="package-material.xmi#//@domainObjects.9/@attributes.2"/>
+      <domainAttribute href="package-material.xmi#//@domainObjects.8/@attributes.2"/>
     </attributes>
     <attributes name="type">
-      <domainAttribute href="package-material.xmi#//@domainObjects.9/@attributes.3"/>
+      <domainAttribute href="package-material.xmi#//@domainObjects.8/@attributes.3"/>
     </attributes>
     <attributes name="id">
       <domainAttribute href="package-base.xmi#//@domainObjects.0/@attributes.0"/>
@@ -12849,11 +12849,11 @@
       <domainAttribute href="package-base.xmi#//@domainObjects.0/@attributes.3"/>
     </attributes>
     <attributes name="material" referencedDTOBean="/191">
-      <association xsi:type="net.sourceforge.net.model.domain:ManyToOneAssociation" href="package-material.xmi#//@domainObjects.9/@associations.0"/>
+      <association xsi:type="net.sourceforge.net.model.domain:ManyToOneAssociation" href="package-material.xmi#//@domainObjects.8/@associations.0"/>
     </attributes>
   </net.sourceforge.jbizmo.model.dto:DTOBean>
   <net.sourceforge.jbizmo.model.client:FormPanel name="EWSEntryReceiversPanel" formGroup="/578" label="Users of a EWS entry" formTable="/590" dTO="/591" boundaryMethod="/583/@boundaryMethods.2">
-    <association xsi:type="net.sourceforge.net.model.domain:ManyToManyAssociation" href="package-material.xmi#//@domainObjects.9/@associations.1"/>
+    <association xsi:type="net.sourceforge.net.model.domain:ManyToManyAssociation" href="package-material.xmi#//@domainObjects.8/@associations.1"/>
   </net.sourceforge.jbizmo.model.client:FormPanel>
   <net.sourceforge.jbizmo.model.client:FormTable name="UserTable" formPanel="/589">
     <fields width="200" title="Name" dTOAttribute="/591/@attributes.0"/>
@@ -12879,7 +12879,7 @@
   <net.sourceforge.jbizmo.model.client:FormPanel name="panReceivers" rowIndex="2" label="Receivers" form="/585" basePanel="/589"/>
   <net.sourceforge.jbizmo.model.client:Form name="EditEWSEntryDialog" formGroup="/578" title="Edit EWS entry" formPanels="/594 /595 /596" dTO="/597" roles="/0/@roles.0">
     <actions name="actionUpdate" boundaryMethod="/583/@boundaryMethods.3" type="UPDATE"/>
-    <domainObject href="package-material.xmi#//@domainObjects.9"/>
+    <domainObject href="package-material.xmi#//@domainObjects.8"/>
   </net.sourceforge.jbizmo.model.client:Form>
   <net.sourceforge.jbizmo.model.client:FormPanel name="panEWSEntry" label="Basic data" form="/593">
     <fields name="txtThreshold" label="Threshold" width="140" dTOAttribute="/597/@attributes.0"/>
@@ -12898,18 +12898,18 @@
     <fields name="listReceivers" label="Receivers" fieldType="SEARCHABLE_LIST" width="120" dTOAttribute="/597/@attributes.9"/>
   </net.sourceforge.jbizmo.model.client:FormPanel>
   <net.sourceforge.jbizmo.model.dto:DTOBean name="EWSEntryUpdateDTO" comment="Data transfer object for EWS entry objects" namespace="/110" standardConversion="true">
-    <domainObject href="package-material.xmi#//@domainObjects.9"/>
+    <domainObject href="package-material.xmi#//@domainObjects.8"/>
     <attributes name="threshold">
-      <domainAttribute href="package-material.xmi#//@domainObjects.9/@attributes.0"/>
+      <domainAttribute href="package-material.xmi#//@domainObjects.8/@attributes.0"/>
     </attributes>
     <attributes name="boardOrSystem">
-      <domainAttribute href="package-material.xmi#//@domainObjects.9/@attributes.1"/>
+      <domainAttribute href="package-material.xmi#//@domainObjects.8/@attributes.1"/>
     </attributes>
     <attributes name="filterCriterion">
-      <domainAttribute href="package-material.xmi#//@domainObjects.9/@attributes.2"/>
+      <domainAttribute href="package-material.xmi#//@domainObjects.8/@attributes.2"/>
     </attributes>
     <attributes name="type">
-      <domainAttribute href="package-material.xmi#//@domainObjects.9/@attributes.3"/>
+      <domainAttribute href="package-material.xmi#//@domainObjects.8/@attributes.3"/>
     </attributes>
     <attributes name="id">
       <domainAttribute href="package-base.xmi#//@domainObjects.0/@attributes.0"/>
@@ -12924,10 +12924,10 @@
       <domainAttribute href="package-base.xmi#//@domainObjects.0/@attributes.3"/>
     </attributes>
     <attributes name="material" referencedDTOBean="/191">
-      <association xsi:type="net.sourceforge.net.model.domain:ManyToOneAssociation" href="package-material.xmi#//@domainObjects.9/@associations.0"/>
+      <association xsi:type="net.sourceforge.net.model.domain:ManyToOneAssociation" href="package-material.xmi#//@domainObjects.8/@associations.0"/>
     </attributes>
     <attributes name="receivers" referencedDTOBean="/276">
-      <association xsi:type="net.sourceforge.net.model.domain:ManyToManyAssociation" href="package-material.xmi#//@domainObjects.9/@associations.1"/>
+      <association xsi:type="net.sourceforge.net.model.domain:ManyToManyAssociation" href="package-material.xmi#//@domainObjects.8/@associations.1"/>
     </attributes>
   </net.sourceforge.jbizmo.model.dto:DTOBean>
   <net.sourceforge.jbizmo.model.client:Form name="EWSEntryView" formType="SEARCHABLE_VIEW" formGroup="/578" title="EWS entries view" formPanels="/599" dTO="/601" roles="/0/@roles.0 /0/@roles.2" boundaryMethod="/583/@boundaryMethods.5">
@@ -12936,7 +12936,7 @@
     <actions name="actionUpdate" description="Edit EWS entry" targetForm="/593" roles="/0/@roles.0" type="UPDATE"/>
     <actions name="actionGet" description="View EWS entry" targetForm="/585" roles="/0/@roles.0 /0/@roles.2" type="READ"/>
     <actions name="actionCopy" description="Create copy of selected EWS entry" boundaryMethod="/583/@boundaryMethods.8" roles="/0/@roles.0" type="COPY"/>
-    <domainObject href="package-material.xmi#//@domainObjects.9"/>
+    <domainObject href="package-material.xmi#//@domainObjects.8"/>
   </net.sourceforge.jbizmo.model.client:Form>
   <net.sourceforge.jbizmo.model.client:FormPanel name="EWSEntryPanel" form="/598" formTable="/600" dTO="/601" boundaryMethod="/583/@boundaryMethods.6"/>
   <net.sourceforge.jbizmo.model.client:FormTable name="EWSEntryTable" formPanel="/599">
@@ -12951,18 +12951,18 @@
     <fields colIndex="9" visible="false" width="80" title="Material id" fieldType="LONG" dTOAttribute="/601/@attributes.8"/>
   </net.sourceforge.jbizmo.model.client:FormTable>
   <net.sourceforge.jbizmo.model.dto:DTOBean name="EWSEntrySearchDTO" comment="DTO for ews entry objects" namespace="/110">
-    <domainObject href="package-material.xmi#//@domainObjects.9"/>
+    <domainObject href="package-material.xmi#//@domainObjects.8"/>
     <attributes name="threshold" selectToken="a.threshold">
-      <domainAttribute href="package-material.xmi#//@domainObjects.9/@attributes.0"/>
+      <domainAttribute href="package-material.xmi#//@domainObjects.8/@attributes.0"/>
     </attributes>
     <attributes name="boardOrSystem" selectToken="a.boardOrSystem">
-      <domainAttribute href="package-material.xmi#//@domainObjects.9/@attributes.1"/>
+      <domainAttribute href="package-material.xmi#//@domainObjects.8/@attributes.1"/>
     </attributes>
     <attributes name="filterCriterion" selectToken="a.filterCriterion">
-      <domainAttribute href="package-material.xmi#//@domainObjects.9/@attributes.2"/>
+      <domainAttribute href="package-material.xmi#//@domainObjects.8/@attributes.2"/>
     </attributes>
     <attributes name="type" selectToken="a.type">
-      <domainAttribute href="package-material.xmi#//@domainObjects.9/@attributes.3"/>
+      <domainAttribute href="package-material.xmi#//@domainObjects.8/@attributes.3"/>
     </attributes>
     <attributes name="id" selectToken="a.id">
       <domainAttribute href="package-base.xmi#//@domainObjects.0/@attributes.0"/>
@@ -12974,11 +12974,11 @@
       <domainAttribute href="package-base.xmi#//@domainObjects.0/@attributes.3"/>
     </attributes>
     <attributes name="materialMaterialNumber" selectToken="b.materialNumber">
-      <association xsi:type="net.sourceforge.net.model.domain:ManyToOneAssociation" href="package-material.xmi#//@domainObjects.9/@associations.0"/>
+      <association xsi:type="net.sourceforge.net.model.domain:ManyToOneAssociation" href="package-material.xmi#//@domainObjects.8/@associations.0"/>
       <domainAttribute href="package-material.xmi#//@domainObjects.2/@attributes.0"/>
     </attributes>
     <attributes name="materialId" selectToken="b.id">
-      <association xsi:type="net.sourceforge.net.model.domain:ManyToOneAssociation" href="package-material.xmi#//@domainObjects.9/@associations.0"/>
+      <association xsi:type="net.sourceforge.net.model.domain:ManyToOneAssociation" href="package-material.xmi#//@domainObjects.8/@associations.0"/>
       <domainAttribute href="package-base.xmi#//@domainObjects.0/@attributes.0"/>
     </attributes>
   </net.sourceforge.jbizmo.model.dto:DTOBean>
@@ -13940,77 +13940,22 @@
       <returnType href="package-material.xmi#//@domainObjects.7"/>
     </repositoryMethods>
     <repositoryMethods name="count" javaType="/633" returnType="/0/@allSupportedTypes.7" transactionType="REQUIRED" methodType="COUNT"/>
-    <repositoryMethods name="getSerialNumbers" javaType="/633" returnTypeModifier="List" transactionType="REQUIRED" methodType="GET_ASSOCIATION" hint="NQ_GET_SERIALNUMBERS">
-      <returnType href="package-material.xmi#//@domainObjects.8"/>
+    <repositoryMethods name="getSerialObjects" javaType="/633" returnTypeModifier="List" transactionType="REQUIRED" methodType="GET_ASSOCIATION" hint="NQ_GET_SERIALOBJECTS">
+      <returnType href="package-serial.xmi#//@domainObjects.0"/>
       <methodParameters xsi:type="net.sourceforge.jbizmo.model.repository:RepositoryMethodParameter" name="code" type="/0/@allSupportedTypes.12">
-        <association xsi:type="net.sourceforge.net.model.domain:OneToManyAssociation" href="package-material.xmi#//@domainObjects.7/@associations.0"/>
+        <association xsi:type="net.sourceforge.net.model.domain:ManyToManyAssociation" href="package-material.xmi#//@domainObjects.7/@associations.0"/>
       </methodParameters>
     </repositoryMethods>
-  </net.sourceforge.jbizmo.model.repository:Repository>
-  <net.sourceforge.jbizmo.model.repository:Repository name="SerialNumberSetItemRepository" comment="Create, read, update and delete services for serial number set item objects." namespace="/108">
-    <domainObject href="package-material.xmi#//@domainObjects.8"/>
-    <repositoryMethods name="findById" javaType="/634" transactionType="REQUIRED" methodType="FIND_BY_ID">
-      <returnType href="package-material.xmi#//@domainObjects.8"/>
-      <methodParameters name="id" type="/0/@allSupportedTypes.2"/>
-    </repositoryMethods>
-    <repositoryMethods name="findById" javaType="/634" transactionType="REQUIRED" methodType="FIND_EXISTING">
-      <returnType href="package-material.xmi#//@domainObjects.8"/>
-      <methodParameters name="id" type="/0/@allSupportedTypes.2"/>
-      <methodParameters name="mustExist" type="/0/@allSupportedTypes.4"/>
-    </repositoryMethods>
-    <repositoryMethods name="findById" javaType="/634" transactionType="REQUIRED" methodType="FIND_BY_OBJECT">
-      <returnType href="package-material.xmi#//@domainObjects.8"/>
-      <methodParameters name="serialNumberSetItem">
-        <type href="package-material.xmi#//@domainObjects.8"/>
+    <repositoryMethods name="removeSerialObjectFromSerialObjects" javaType="/633" returnType="/0/@allSupportedTypes.0" transactionType="REQUIRED" methodType="REMOVE_FROM_ASSOCIATION">
+      <methodParameters name="code" type="/0/@allSupportedTypes.12"/>
+      <methodParameters name="serialObject" hint="serialObjects">
+        <type href="package-serial.xmi#//@domainObjects.0"/>
       </methodParameters>
     </repositoryMethods>
-    <repositoryMethods name="deleteAll" javaType="/634" returnType="/0/@allSupportedTypes.0" transactionType="REQUIRED" methodType="DELETE_ALL"/>
-    <repositoryMethods name="merge" javaType="/634" transactionType="REQUIRED" methodType="MERGE">
-      <returnType href="package-material.xmi#//@domainObjects.8"/>
-      <methodParameters name="serialNumberSetItem">
-        <type href="package-material.xmi#//@domainObjects.8"/>
-      </methodParameters>
-    </repositoryMethods>
-    <repositoryMethods name="persist" javaType="/634" transactionType="REQUIRED" methodType="PERSIST">
-      <returnType href="package-material.xmi#//@domainObjects.8"/>
-      <methodParameters name="serialNumberSetItem">
-        <type href="package-material.xmi#//@domainObjects.8"/>
-      </methodParameters>
-    </repositoryMethods>
-    <repositoryMethods name="copy" javaType="/634" transactionType="REQUIRED" methodType="COPY">
-      <returnType href="package-material.xmi#//@domainObjects.8"/>
-      <methodParameters name="sourceObject">
-        <type href="package-material.xmi#//@domainObjects.8"/>
-      </methodParameters>
-      <methodParameters name="targetObject">
-        <type href="package-material.xmi#//@domainObjects.8"/>
-      </methodParameters>
-    </repositoryMethods>
-    <repositoryMethods name="delete" javaType="/634" returnType="/0/@allSupportedTypes.0" transactionType="REQUIRED" methodType="DELETE">
-      <methodParameters name="id" type="/0/@allSupportedTypes.2"/>
-    </repositoryMethods>
-    <repositoryMethods name="findAll" javaType="/634" returnTypeModifier="List" transactionType="REQUIRED">
-      <returnType href="package-material.xmi#//@domainObjects.8"/>
-    </repositoryMethods>
-    <repositoryMethods name="existsById" javaType="/634" returnType="/0/@allSupportedTypes.4" transactionType="REQUIRED" methodType="EXISTS_BY_ID">
-      <methodParameters name="id" type="/0/@allSupportedTypes.2"/>
-    </repositoryMethods>
-    <repositoryMethods name="count" javaType="/634" returnType="/0/@allSupportedTypes.7" transactionType="REQUIRED" methodType="COUNT_ALL"/>
-    <repositoryMethods name="search" javaType="/634" returnTypeModifier="List" transactionType="REQUIRED" methodType="SEARCH">
-      <returnType href="package-material.xmi#//@domainObjects.8"/>
-    </repositoryMethods>
-    <repositoryMethods name="count" javaType="/634" returnType="/0/@allSupportedTypes.7" transactionType="REQUIRED" methodType="COUNT"/>
-    <repositoryMethods name="getSerialNumberSet" javaType="/634" transactionType="REQUIRED" methodType="GET_ASSOCIATION" hint="NQ_GET_SERIALNUMBERSET">
-      <returnType href="package-material.xmi#//@domainObjects.7"/>
-      <methodParameters xsi:type="net.sourceforge.jbizmo.model.repository:RepositoryMethodParameter" name="id" type="/0/@allSupportedTypes.2">
-        <association xsi:type="net.sourceforge.net.model.domain:ManyToOneAssociation" href="package-material.xmi#//@domainObjects.8/@associations.0"/>
-      </methodParameters>
-    </repositoryMethods>
-    <repositoryMethods name="setSerialNumberSet" javaType="/634" returnType="/0/@allSupportedTypes.0" transactionType="REQUIRED" methodType="CHANGE_PARENT">
-      <methodParameters name="id" type="/0/@allSupportedTypes.2"/>
-      <methodParameters xsi:type="net.sourceforge.jbizmo.model.repository:RepositoryMethodParameter" name="serialNumberSet">
-        <type href="package-material.xmi#//@domainObjects.7"/>
-        <association xsi:type="net.sourceforge.net.model.domain:ManyToOneAssociation" href="package-material.xmi#//@domainObjects.8/@associations.0"/>
+    <repositoryMethods name="addSerialObjectToSerialObjects" javaType="/633" returnType="/0/@allSupportedTypes.0" transactionType="REQUIRED" methodType="ADD_TO_ASSOCIATION">
+      <methodParameters name="code" type="/0/@allSupportedTypes.12"/>
+      <methodParameters name="serialObject" hint="serialObjects">
+        <type href="package-serial.xmi#//@domainObjects.0"/>
       </methodParameters>
     </repositoryMethods>
   </net.sourceforge.jbizmo.model.repository:Repository>
@@ -14020,7 +13965,7 @@
     <boundaryMethods name="findById" comment="" returnType="/630" methodType="FIND_BY_ID" serviceMethod="/632/@repositoryMethods.0">
       <methodParameters name="id" type="/0/@allSupportedTypes.2" hint=""/>
     </boundaryMethods>
-    <boundaryMethods name="searchAllMaterialNumberSets" comment="Search for material number set objects" returnType="/643" returnTypeModifier="List" queryStatement="from MaterialNumberSet a" customStatement="order by a.label" methodType="SEARCH" serviceMethod="/632/@repositoryMethods.15"/>
+    <boundaryMethods name="searchAllMaterialNumberSets" comment="Search for material number set objects" returnType="/642" returnTypeModifier="List" queryStatement="from MaterialNumberSet a" customStatement="order by a.label" methodType="SEARCH" serviceMethod="/632/@repositoryMethods.15"/>
     <boundaryMethods name="countAllMaterialNumberSets" comment="Count material number set objects" returnType="/0/@allSupportedTypes.2" queryStatement="from MaterialNumberSet a" customStatement="order by a.label" methodType="COUNT" serviceMethod="/632/@repositoryMethods.16"/>
     <boundaryMethods name="deleteMaterialNumberSet" comment="Delete existing material number set" returnType="/0/@allSupportedTypes.0" serviceMethod="/632/@repositoryMethods.7">
       <methodParameters name="id" type="/0/@allSupportedTypes.2"/>
@@ -14028,19 +13973,19 @@
     <boundaryMethods name="copy" comment="Create copy of selected material number set" returnType="/0/@allSupportedTypes.2" methodType="COPY" serviceMethod="/632/@repositoryMethods.6">
       <methodParameters name="sourceObjectId" type="/0/@allSupportedTypes.2"/>
     </boundaryMethods>
-    <boundaryMethods name="createMaterialNumberSet" comment="Create new material number set" returnType="/647" methodType="CREATE" serviceMethod="/632/@repositoryMethods.5">
-      <methodParameters name="object" type="/647"/>
+    <boundaryMethods name="createMaterialNumberSet" comment="Create new material number set" returnType="/646" methodType="CREATE" serviceMethod="/632/@repositoryMethods.5">
+      <methodParameters name="object" type="/646"/>
     </boundaryMethods>
-    <boundaryMethods name="getMaterialsOfMaterialNumberSet" comment="Get all materials of a given material number set" returnType="/650" returnTypeModifier="List" queryStatement="from MaterialNumberSet x join x.materials a join a.ownerLocation b join a.materialClass c join a.materialType d" customStatement="" methodType="FIND_BY_PARENT" serviceMethod="/632/@repositoryMethods.15">
+    <boundaryMethods name="getMaterialsOfMaterialNumberSet" comment="Get all materials of a given material number set" returnType="/649" returnTypeModifier="List" queryStatement="from MaterialNumberSet x join x.materials a join a.ownerLocation b join a.materialClass c join a.materialType d" customStatement="" methodType="FIND_BY_PARENT" serviceMethod="/632/@repositoryMethods.15">
       <methodParameters name="id" type="/0/@allSupportedTypes.2"/>
     </boundaryMethods>
-    <boundaryMethods name="findMaterialNumberSetById" comment="Find material number set by its ID" returnType="/655" methodType="FIND_BY_ID" serviceMethod="/632/@repositoryMethods.0">
+    <boundaryMethods name="findMaterialNumberSetById" comment="Find material number set by its ID" returnType="/654" methodType="FIND_BY_ID" serviceMethod="/632/@repositoryMethods.0">
       <methodParameters name="id" type="/0/@allSupportedTypes.2"/>
     </boundaryMethods>
     <boundaryMethods name="updateMaterialNumberSet" comment="Update existing material number set object" returnType="/0/@allSupportedTypes.0" methodType="UPDATE" serviceMethod="/632/@repositoryMethods.4">
-      <methodParameters name="object" type="/660"/>
+      <methodParameters name="object" type="/659"/>
     </boundaryMethods>
-    <boundaryMethods name="getMaterialNumberSetForUpdate" comment="Find material number set by its ID" returnType="/660" methodType="FIND_BY_ID" serviceMethod="/632/@repositoryMethods.0">
+    <boundaryMethods name="getMaterialNumberSetForUpdate" comment="Find material number set by its ID" returnType="/659" methodType="FIND_BY_ID" serviceMethod="/632/@repositoryMethods.0">
       <methodParameters name="id" type="/0/@allSupportedTypes.2"/>
     </boundaryMethods>
   </net.sourceforge.jbizmo.model.boundary:BoundaryBean>
@@ -14055,10 +14000,18 @@
   </net.sourceforge.jbizmo.model.dto:DTOBean>
   <net.sourceforge.jbizmo.model.boundary:BoundaryBean name="SerialNumberSetBoundaryServiceBean" comment="Boundary service for serial number set objects" namespace="/109" interfaceName="SerialNumberSetBoundaryService" repository="/633">
     <domainObject href="package-material.xmi#//@domainObjects.7"/>
-    <boundaryMethods name="findById" comment="" returnType="/636" methodType="FIND_BY_ID" serviceMethod="/633/@repositoryMethods.0">
+    <boundaryMethods name="findById" comment="" returnType="/635" methodType="FIND_BY_ID" serviceMethod="/633/@repositoryMethods.0">
       <methodParameters name="code" type="/0/@allSupportedTypes.12" hint=""/>
     </boundaryMethods>
-    <boundaryMethods name="findAll" comment="" returnType="/636" returnTypeModifier="List" methodType="FIND_ALL" serviceMethod="/633/@repositoryMethods.8"/>
+    <boundaryMethods name="findAll" comment="" returnType="/635" returnTypeModifier="List" methodType="FIND_ALL" serviceMethod="/633/@repositoryMethods.8"/>
+    <boundaryMethods name="searchAllSerialNumberSets" comment="Search for serial number set objects" returnType="/663" returnTypeModifier="List" queryStatement="from SerialNumberSet a" customStatement="order by a.code" methodType="SEARCH" serviceMethod="/633/@repositoryMethods.11"/>
+    <boundaryMethods name="countAllSerialNumberSets" comment="Count serial number set objects" returnType="/0/@allSupportedTypes.2" queryStatement="from SerialNumberSet a" customStatement="order by a.code" methodType="COUNT" serviceMethod="/633/@repositoryMethods.12"/>
+    <boundaryMethods name="deleteSerialNumberSet" comment="Delete existing serial number set" returnType="/0/@allSupportedTypes.0" serviceMethod="/633/@repositoryMethods.7">
+      <methodParameters name="code" type="/0/@allSupportedTypes.12"/>
+    </boundaryMethods>
+    <boundaryMethods name="copy" comment="Create copy of selected serial number set" returnType="/0/@allSupportedTypes.12" methodType="COPY" serviceMethod="/633/@repositoryMethods.6">
+      <methodParameters name="sourceObjectId" type="/0/@allSupportedTypes.12"/>
+    </boundaryMethods>
   </net.sourceforge.jbizmo.model.boundary:BoundaryBean>
   <net.sourceforge.jbizmo.model.dto:DTOBean name="X2MessageFieldPerfReportDTO" comment="Instances of this class represent data transfer objects that are mapped to X2 message domain objects" namespace="/258" standardConversion="true" createdManually="true">
     <domainObject href="package-service.xmi#//@domainObjects.9"/>
@@ -14082,20 +14035,20 @@
       <domainAttribute href="package-mv.xmi#//@domainObjects.4/@attributes.12"/>
     </attributes>
   </net.sourceforge.jbizmo.model.dto:DTOBean>
-  <net.sourceforge.jbizmo.model.client:Form name="MaterialNumberSetView" formType="SEARCHABLE_VIEW" formGroup="/396" title="Material number sets" formPanels="/641" dTO="/643" roles="/0/@roles.0 /0/@roles.1 /0/@roles.2" boundaryMethod="/635/@boundaryMethods.2">
-    <actions name="actionDelete" description="Delete selected material number set" boundaryMethod="/635/@boundaryMethods.4" roles="/0/@roles.0 /0/@roles.2" type="DELETE"/>
-    <actions name="actionCopy" description="Create copy of selected material number set" boundaryMethod="/635/@boundaryMethods.5" roles="/0/@roles.0 /0/@roles.2" type="COPY"/>
-    <actions name="actionCreate" description="Create new material number set" targetForm="/644" roles="/0/@roles.0 /0/@roles.2"/>
-    <actions name="actionUpdate" description="Edit material number set" targetForm="/656" roles="/0/@roles.0 /0/@roles.2" type="UPDATE"/>
-    <actions name="actionGet" description="View material number set" targetForm="/651" roles="/0/@roles.0 /0/@roles.1 /0/@roles.2" type="READ"/>
+  <net.sourceforge.jbizmo.model.client:Form name="MaterialNumberSetView" formType="SEARCHABLE_VIEW" formGroup="/396" title="Material number sets" formPanels="/640" dTO="/642" roles="/0/@roles.0 /0/@roles.1 /0/@roles.2" boundaryMethod="/634/@boundaryMethods.2">
+    <actions name="actionDelete" description="Delete selected material number set" boundaryMethod="/634/@boundaryMethods.4" roles="/0/@roles.0 /0/@roles.2" type="DELETE"/>
+    <actions name="actionCopy" description="Create copy of selected material number set" boundaryMethod="/634/@boundaryMethods.5" roles="/0/@roles.0 /0/@roles.2" type="COPY"/>
+    <actions name="actionCreate" description="Create new material number set" targetForm="/643" roles="/0/@roles.0 /0/@roles.2"/>
+    <actions name="actionUpdate" description="Edit material number set" targetForm="/655" roles="/0/@roles.0 /0/@roles.2" type="UPDATE"/>
+    <actions name="actionGet" description="View material number set" targetForm="/650" roles="/0/@roles.0 /0/@roles.1 /0/@roles.2" type="READ"/>
     <domainObject href="package-material.xmi#//@domainObjects.6"/>
   </net.sourceforge.jbizmo.model.client:Form>
-  <net.sourceforge.jbizmo.model.client:FormPanel name="MaterialNumberSetPanel" form="/640" formTable="/642" dTO="/643" boundaryMethod="/635/@boundaryMethods.3"/>
-  <net.sourceforge.jbizmo.model.client:FormTable name="MaterialNumberSetTable" formPanel="/641">
-    <fields width="150" title="Label" dTOAttribute="/643/@attributes.0"/>
-    <fields colIndex="2" visible="false" identifier="true" width="80" title="Id" fieldType="LONG" dTOAttribute="/643/@attributes.1"/>
-    <fields colIndex="3" width="120" title="Creation date" fieldType="LOCAL_DATE_TIME" dTOAttribute="/643/@attributes.2"/>
-    <fields colIndex="4" width="120" title="Last update" fieldType="LOCAL_DATE_TIME" dTOAttribute="/643/@attributes.3"/>
+  <net.sourceforge.jbizmo.model.client:FormPanel name="MaterialNumberSetPanel" form="/639" formTable="/641" dTO="/642" boundaryMethod="/634/@boundaryMethods.3"/>
+  <net.sourceforge.jbizmo.model.client:FormTable name="MaterialNumberSetTable" formPanel="/640">
+    <fields width="150" title="Label" dTOAttribute="/642/@attributes.0"/>
+    <fields colIndex="2" visible="false" identifier="true" width="80" title="Id" fieldType="LONG" dTOAttribute="/642/@attributes.1"/>
+    <fields colIndex="3" width="120" title="Creation date" fieldType="LOCAL_DATE_TIME" dTOAttribute="/642/@attributes.2"/>
+    <fields colIndex="4" width="120" title="Last update" fieldType="LOCAL_DATE_TIME" dTOAttribute="/642/@attributes.3"/>
   </net.sourceforge.jbizmo.model.client:FormTable>
   <net.sourceforge.jbizmo.model.dto:DTOBean name="MaterialNumberSetSearchDTO" comment="DTO for material number set objects" namespace="/110">
     <domainObject href="package-material.xmi#//@domainObjects.6"/>
@@ -14112,18 +14065,18 @@
       <domainAttribute href="package-base.xmi#//@domainObjects.0/@attributes.3"/>
     </attributes>
   </net.sourceforge.jbizmo.model.dto:DTOBean>
-  <net.sourceforge.jbizmo.model.client:Form name="CreateNewMaterialNumberSetDialog" formType="CREATE" formGroup="/396" title="Create new material number set" formPanels="/645 /646" dTO="/647" roles="/0/@roles.0 /0/@roles.2">
-    <actions name="actionCreate" boundaryMethod="/635/@boundaryMethods.6"/>
+  <net.sourceforge.jbizmo.model.client:Form name="CreateNewMaterialNumberSetDialog" formType="CREATE" formGroup="/396" title="Create new material number set" formPanels="/644 /645" dTO="/646" roles="/0/@roles.0 /0/@roles.2">
+    <actions name="actionCreate" boundaryMethod="/634/@boundaryMethods.6"/>
     <domainObject href="package-material.xmi#//@domainObjects.6"/>
   </net.sourceforge.jbizmo.model.client:Form>
-  <net.sourceforge.jbizmo.model.client:FormPanel name="panMaterialNumberSet" label="Basic data" form="/644">
-    <fields name="txtLabel" label="Label" width="140" dTOAttribute="/647/@attributes.0"/>
-    <fields name="txtId" rowIndex="2" visible="false" label="Id" width="120" dTOAttribute="/647/@attributes.1"/>
-    <fields name="txtVersion" rowIndex="3" visible="false" label="Version" readonly="true" width="120" dTOAttribute="/647/@attributes.2"/>
-    <fields name="txtCreationDate" rowIndex="4" visible="false" label="Creation date" readonly="true" fieldType="DATE_TIME" width="120" dTOAttribute="/647/@attributes.3"/>
+  <net.sourceforge.jbizmo.model.client:FormPanel name="panMaterialNumberSet" label="Basic data" form="/643">
+    <fields name="txtLabel" label="Label" width="140" dTOAttribute="/646/@attributes.0"/>
+    <fields name="txtId" rowIndex="2" visible="false" label="Id" width="120" dTOAttribute="/646/@attributes.1"/>
+    <fields name="txtVersion" rowIndex="3" visible="false" label="Version" readonly="true" width="120" dTOAttribute="/646/@attributes.2"/>
+    <fields name="txtCreationDate" rowIndex="4" visible="false" label="Creation date" readonly="true" fieldType="DATE_TIME" width="120" dTOAttribute="/646/@attributes.3"/>
   </net.sourceforge.jbizmo.model.client:FormPanel>
-  <net.sourceforge.jbizmo.model.client:FormPanel name="panMaterials" rowIndex="2" label="Materials" form="/644">
-    <fields name="listMaterials" label="Materials" fieldType="SEARCHABLE_LIST" width="120" dTOAttribute="/647/@attributes.4"/>
+  <net.sourceforge.jbizmo.model.client:FormPanel name="panMaterials" rowIndex="2" label="Materials" form="/643">
+    <fields name="listMaterials" label="Materials" fieldType="SEARCHABLE_LIST" width="120" dTOAttribute="/646/@attributes.4"/>
   </net.sourceforge.jbizmo.model.client:FormPanel>
   <net.sourceforge.jbizmo.model.dto:DTOBean name="MaterialNumberSetCreateDTO" comment="Data transfer object for material number set objects" namespace="/110" standardConversion="true">
     <domainObject href="package-material.xmi#//@domainObjects.6"/>
@@ -14143,19 +14096,19 @@
       <association xsi:type="net.sourceforge.net.model.domain:ManyToManyAssociation" href="package-material.xmi#//@domainObjects.6/@associations.0"/>
     </attributes>
   </net.sourceforge.jbizmo.model.dto:DTOBean>
-  <net.sourceforge.jbizmo.model.client:FormPanel name="MaterialNumberSetMaterialsPanel" formGroup="/396" label="Materials of a material number set" formTable="/649" dTO="/650" boundaryMethod="/635/@boundaryMethods.7">
+  <net.sourceforge.jbizmo.model.client:FormPanel name="MaterialNumberSetMaterialsPanel" formGroup="/396" label="Materials of a material number set" formTable="/648" dTO="/649" boundaryMethod="/634/@boundaryMethods.7">
     <actions name="actionGet" description="View material" targetForm="/235" roles="/0/@roles.0 /0/@roles.1 /0/@roles.2" type="READ"/>
     <association xsi:type="net.sourceforge.net.model.domain:ManyToManyAssociation" href="package-material.xmi#//@domainObjects.6/@associations.0"/>
   </net.sourceforge.jbizmo.model.client:FormPanel>
-  <net.sourceforge.jbizmo.model.client:FormTable name="MaterialTable" formPanel="/648">
-    <fields width="150" title="Material no." dTOAttribute="/650/@attributes.0"/>
-    <fields colIndex="2" width="150" title="SAP no." dTOAttribute="/650/@attributes.1"/>
-    <fields colIndex="3" width="80" title="Mat. type" dTOAttribute="/650/@attributes.7"/>
-    <fields colIndex="4" width="120" title="Material class" dTOAttribute="/650/@attributes.6"/>
-    <fields colIndex="5" width="150" title="Material hierarchy" dTOAttribute="/650/@attributes.3"/>
-    <fields colIndex="6" width="250" title="Short text" dTOAttribute="/650/@attributes.2"/>
-    <fields colIndex="7" title="Owner loc." dTOAttribute="/650/@attributes.5"/>
-    <fields colIndex="8" visible="false" identifier="true" width="80" title="Id" fieldType="LONG" dTOAttribute="/650/@attributes.4"/>
+  <net.sourceforge.jbizmo.model.client:FormTable name="MaterialTable" formPanel="/647">
+    <fields width="150" title="Material no." dTOAttribute="/649/@attributes.0"/>
+    <fields colIndex="2" width="150" title="SAP no." dTOAttribute="/649/@attributes.1"/>
+    <fields colIndex="3" width="80" title="Mat. type" dTOAttribute="/649/@attributes.7"/>
+    <fields colIndex="4" width="120" title="Material class" dTOAttribute="/649/@attributes.6"/>
+    <fields colIndex="5" width="150" title="Material hierarchy" dTOAttribute="/649/@attributes.3"/>
+    <fields colIndex="6" width="250" title="Short text" dTOAttribute="/649/@attributes.2"/>
+    <fields colIndex="7" title="Owner loc." dTOAttribute="/649/@attributes.5"/>
+    <fields colIndex="8" visible="false" identifier="true" width="80" title="Id" fieldType="LONG" dTOAttribute="/649/@attributes.4"/>
   </net.sourceforge.jbizmo.model.client:FormTable>
   <net.sourceforge.jbizmo.model.dto:DTOBean name="MaterialNumberSetMaterialsDTO" comment="DTO for material objects" namespace="/110">
     <domainObject href="package-material.xmi#//@domainObjects.2"/>
@@ -14187,20 +14140,20 @@
       <domainAttribute href="package-base.xmi#//@domainObjects.4/@attributes.0"/>
     </attributes>
   </net.sourceforge.jbizmo.model.dto:DTOBean>
-  <net.sourceforge.jbizmo.model.client:Form name="ViewMaterialNumberSetDialog" formType="READONLY" formGroup="/396" title="View material number set" formPanels="/652 /653 /654" dTO="/655" roles="/0/@roles.0 /0/@roles.1 /0/@roles.2">
-    <actions name="actionGet" boundaryMethod="/635/@boundaryMethods.8" type="READ"/>
+  <net.sourceforge.jbizmo.model.client:Form name="ViewMaterialNumberSetDialog" formType="READONLY" formGroup="/396" title="View material number set" formPanels="/651 /652 /653" dTO="/654" roles="/0/@roles.0 /0/@roles.1 /0/@roles.2">
+    <actions name="actionGet" boundaryMethod="/634/@boundaryMethods.8" type="READ"/>
     <domainObject href="package-material.xmi#//@domainObjects.6"/>
   </net.sourceforge.jbizmo.model.client:Form>
-  <net.sourceforge.jbizmo.model.client:FormPanel name="panMaterialNumberSet" label="Basic data" form="/651">
-    <fields name="txtLabel" label="Label" readonly="true" width="140" dTOAttribute="/655/@attributes.0"/>
+  <net.sourceforge.jbizmo.model.client:FormPanel name="panMaterialNumberSet" label="Basic data" form="/650">
+    <fields name="txtLabel" label="Label" readonly="true" width="140" dTOAttribute="/654/@attributes.0"/>
   </net.sourceforge.jbizmo.model.client:FormPanel>
-  <net.sourceforge.jbizmo.model.client:FormPanel name="panAdministration" colIndex="2" label="Administration data" form="/651">
-    <fields name="txtId" label="Id" readonly="true" width="120" dTOAttribute="/655/@attributes.1"/>
-    <fields name="txtVersion" rowIndex="2" label="Version" readonly="true" width="120" dTOAttribute="/655/@attributes.2"/>
-    <fields name="txtCreationDate" rowIndex="3" label="Creation date" readonly="true" fieldType="DATE_TIME" width="120" dTOAttribute="/655/@attributes.3"/>
-    <fields name="txtLastUpdate" rowIndex="4" label="Last update" readonly="true" mandatory="false" fieldType="DATE_TIME" width="120" dTOAttribute="/655/@attributes.4"/>
+  <net.sourceforge.jbizmo.model.client:FormPanel name="panAdministration" colIndex="2" label="Administration data" form="/650">
+    <fields name="txtId" label="Id" readonly="true" width="120" dTOAttribute="/654/@attributes.1"/>
+    <fields name="txtVersion" rowIndex="2" label="Version" readonly="true" width="120" dTOAttribute="/654/@attributes.2"/>
+    <fields name="txtCreationDate" rowIndex="3" label="Creation date" readonly="true" fieldType="DATE_TIME" width="120" dTOAttribute="/654/@attributes.3"/>
+    <fields name="txtLastUpdate" rowIndex="4" label="Last update" readonly="true" mandatory="false" fieldType="DATE_TIME" width="120" dTOAttribute="/654/@attributes.4"/>
   </net.sourceforge.jbizmo.model.client:FormPanel>
-  <net.sourceforge.jbizmo.model.client:FormPanel name="panMaterials" rowIndex="2" label="Materials" form="/651" basePanel="/648"/>
+  <net.sourceforge.jbizmo.model.client:FormPanel name="panMaterials" rowIndex="2" label="Materials" form="/650" basePanel="/647"/>
   <net.sourceforge.jbizmo.model.dto:DTOBean name="MaterialNumberSetViewDTO" comment="Data transfer object for material number set objects" namespace="/110" standardConversion="true">
     <domainObject href="package-material.xmi#//@domainObjects.6"/>
     <attributes name="label">
@@ -14219,21 +14172,21 @@
       <domainAttribute href="package-base.xmi#//@domainObjects.0/@attributes.3"/>
     </attributes>
   </net.sourceforge.jbizmo.model.dto:DTOBean>
-  <net.sourceforge.jbizmo.model.client:Form name="EditMaterialNumberSetDialog" formGroup="/396" title="Edit material number set" formPanels="/657 /658 /659" dTO="/660" roles="/0/@roles.0 /0/@roles.1 /0/@roles.2">
-    <actions name="actionUpdate" boundaryMethod="/635/@boundaryMethods.9" type="UPDATE"/>
+  <net.sourceforge.jbizmo.model.client:Form name="EditMaterialNumberSetDialog" formGroup="/396" title="Edit material number set" formPanels="/656 /657 /658" dTO="/659" roles="/0/@roles.0 /0/@roles.1 /0/@roles.2">
+    <actions name="actionUpdate" boundaryMethod="/634/@boundaryMethods.9" type="UPDATE"/>
     <domainObject href="package-material.xmi#//@domainObjects.6"/>
   </net.sourceforge.jbizmo.model.client:Form>
-  <net.sourceforge.jbizmo.model.client:FormPanel name="panMaterialNumberSet" label="Basic data" form="/656">
-    <fields name="txtLabel" label="Label" width="140" dTOAttribute="/660/@attributes.0"/>
+  <net.sourceforge.jbizmo.model.client:FormPanel name="panMaterialNumberSet" label="Basic data" form="/655">
+    <fields name="txtLabel" label="Label" width="140" dTOAttribute="/659/@attributes.0"/>
   </net.sourceforge.jbizmo.model.client:FormPanel>
-  <net.sourceforge.jbizmo.model.client:FormPanel name="panAdministration" colIndex="2" label="Administration data" form="/656">
-    <fields name="txtId" label="Id" readonly="true" width="120" dTOAttribute="/660/@attributes.1"/>
-    <fields name="txtVersion" rowIndex="2" label="Version" readonly="true" width="120" dTOAttribute="/660/@attributes.2"/>
-    <fields name="txtCreationDate" rowIndex="3" label="Creation date" readonly="true" fieldType="DATE_TIME" width="120" dTOAttribute="/660/@attributes.3"/>
-    <fields name="txtLastUpdate" rowIndex="4" label="Last update" readonly="true" mandatory="false" fieldType="DATE_TIME" width="120" dTOAttribute="/660/@attributes.4"/>
+  <net.sourceforge.jbizmo.model.client:FormPanel name="panAdministration" colIndex="2" label="Administration data" form="/655">
+    <fields name="txtId" label="Id" readonly="true" width="120" dTOAttribute="/659/@attributes.1"/>
+    <fields name="txtVersion" rowIndex="2" label="Version" readonly="true" width="120" dTOAttribute="/659/@attributes.2"/>
+    <fields name="txtCreationDate" rowIndex="3" label="Creation date" readonly="true" fieldType="DATE_TIME" width="120" dTOAttribute="/659/@attributes.3"/>
+    <fields name="txtLastUpdate" rowIndex="4" label="Last update" readonly="true" mandatory="false" fieldType="DATE_TIME" width="120" dTOAttribute="/659/@attributes.4"/>
   </net.sourceforge.jbizmo.model.client:FormPanel>
-  <net.sourceforge.jbizmo.model.client:FormPanel name="panMaterials" rowIndex="2" label="Materials" form="/656">
-    <fields name="listMaterials" label="Materials" fieldType="SEARCHABLE_LIST" width="120" dTOAttribute="/660/@attributes.5"/>
+  <net.sourceforge.jbizmo.model.client:FormPanel name="panMaterials" rowIndex="2" label="Materials" form="/655">
+    <fields name="listMaterials" label="Materials" fieldType="SEARCHABLE_LIST" width="120" dTOAttribute="/659/@attributes.5"/>
   </net.sourceforge.jbizmo.model.client:FormPanel>
   <net.sourceforge.jbizmo.model.dto:DTOBean name="MaterialNumberSetUpdateDTO" comment="Data transfer object for material number set objects" namespace="/110" standardConversion="true">
     <domainObject href="package-material.xmi#//@domainObjects.6"/>
@@ -14254,6 +14207,37 @@
     </attributes>
     <attributes name="materials" referencedDTOBean="/191">
       <association xsi:type="net.sourceforge.net.model.domain:ManyToManyAssociation" href="package-material.xmi#//@domainObjects.6/@associations.0"/>
+    </attributes>
+  </net.sourceforge.jbizmo.model.dto:DTOBean>
+  <net.sourceforge.jbizmo.model.client:Form name="SerialNumberSetView" formType="SEARCHABLE_VIEW" formGroup="/396" title="Serial number sets" formPanels="/661" dTO="/663" roles="/0/@roles.0 /0/@roles.1 /0/@roles.2" boundaryMethod="/636/@boundaryMethods.2">
+    <actions name="actionDelete" description="Delete selected serial number set" boundaryMethod="/636/@boundaryMethods.4" roles="/0/@roles.0" type="DELETE"/>
+    <actions name="actionCopy" description="Create copy of selected serial number set" boundaryMethod="/636/@boundaryMethods.5" roles="/0/@roles.0" type="COPY"/>
+    <domainObject href="package-material.xmi#//@domainObjects.7"/>
+  </net.sourceforge.jbizmo.model.client:Form>
+  <net.sourceforge.jbizmo.model.client:FormPanel name="SerialNumberSetPanel" form="/660" formTable="/662" dTO="/663" boundaryMethod="/636/@boundaryMethods.3"/>
+  <net.sourceforge.jbizmo.model.client:FormTable name="SerialNumberSetTable" formPanel="/661">
+    <fields identifier="true" width="150" title="Code" dTOAttribute="/663/@attributes.0"/>
+    <fields colIndex="2" width="250" title="Short text" dTOAttribute="/663/@attributes.1"/>
+    <fields colIndex="3" width="250" title="Comment" dTOAttribute="/663/@attributes.2"/>
+    <fields colIndex="4" width="120" title="Creation date" fieldType="LOCAL_DATE_TIME" dTOAttribute="/663/@attributes.3"/>
+    <fields colIndex="5" width="120" title="Last update" fieldType="LOCAL_DATE_TIME" dTOAttribute="/663/@attributes.4"/>
+  </net.sourceforge.jbizmo.model.client:FormTable>
+  <net.sourceforge.jbizmo.model.dto:DTOBean name="SerialNumberSetSearchDTO" comment="DTO for serial number set objects" namespace="/110">
+    <domainObject href="package-material.xmi#//@domainObjects.7"/>
+    <attributes name="code" selectToken="a.code">
+      <domainAttribute href="package-base.xmi#//@domainObjects.4/@attributes.0"/>
+    </attributes>
+    <attributes name="shortText" selectToken="a.shortText">
+      <domainAttribute href="package-base.xmi#//@domainObjects.4/@attributes.1"/>
+    </attributes>
+    <attributes name="comment" selectToken="a.comment">
+      <domainAttribute href="package-base.xmi#//@domainObjects.4/@attributes.2"/>
+    </attributes>
+    <attributes name="creationDate" selectToken="a.creationDate">
+      <domainAttribute href="package-base.xmi#//@domainObjects.4/@attributes.3"/>
+    </attributes>
+    <attributes name="lastUpdate" selectToken="a.lastUpdate">
+      <domainAttribute href="package-base.xmi#//@domainObjects.4/@attributes.4"/>
     </attributes>
   </net.sourceforge.jbizmo.model.dto:DTOBean>
 </xmi:XMI>

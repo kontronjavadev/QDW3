@@ -14,7 +14,7 @@ import org.slf4j.LoggerFactory;
 import com.kontron.qdw.boundary.service.X2MessageBoundaryService;
 import com.kontron.qdw.boundary.util.Constants;
 import com.kontron.qdw.domain.material.Material;
-import com.kontron.qdw.domain.material.SerialNumberSetItem;
+import com.kontron.qdw.domain.serial.SerialObject;
 import com.kontron.qdw.dto.base.*;
 import com.kontron.qdw.dto.mv.*;
 import com.kontron.qdw.dto.mv.report.*;
@@ -762,10 +762,16 @@ public class FieldPerfReportService {
         }
 
         if (input.getSelectedSerNrSet() != null) {
-            List<SerialNumberSetItem> serNrSetItems = serNrSetRepo.getSerialNumbers(input.getSelectedSerNrSet().getCode());
-            List<String> serialNumbers = serNrSetItems.stream()
-                    .map(SerialNumberSetItem::getSerialNumber)
-                    .collect(Collectors.toList());
+            // Seriennummer bereits gecached?
+            if (input.getCachedSerialNrs() == null) {
+                List<SerialObject> serNrSetItems = serNrSetRepo.getSerialObjects(input.getSelectedSerNrSet().getCode());
+                input.setCachedSerialNrs(serNrSetItems.stream()
+                        .map(SerialObject::getSerialNumber)
+                        .collect(Collectors.toSet()));
+            }
+            Set<String> serialNumbers = input.getCachedSerialNrs();
+
+            // make SQL-String
             queryStatement.append("and ").append(StringUtil.collectionToSqlLikeString(serialNumberAttribute, serialNumbers)).append(" ");
         }
 

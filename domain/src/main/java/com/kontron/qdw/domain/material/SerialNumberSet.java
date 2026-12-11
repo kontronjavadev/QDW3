@@ -1,5 +1,6 @@
 package com.kontron.qdw.domain.material;
 
+import com.kontron.qdw.domain.serial.*;
 import jakarta.persistence.*;
 import java.util.*;
 import net.sourceforge.jbizmo.commons.annotation.Generated;
@@ -7,7 +8,7 @@ import com.kontron.qdw.domain.base.*;
 
 @Entity
 @Table(name = "serial_number_set_tab")
-@NamedQuery(name = SerialNumberSet.NQ_GET_SERIALNUMBERS, query = "select b from SerialNumberSet a join a.serialNumbers b where a.code = :code")
+@NamedQuery(name = SerialNumberSet.NQ_GET_SERIALOBJECTS, query = "select b from SerialNumberSet a join a.serialObjects b where a.code = :code")
 @NamedQuery(name = SerialNumberSet.NQ_DELETE_ALL, query = "delete from SerialNumberSet a")
 @NamedQuery(name = SerialNumberSet.NQ_DELETE, query = "delete from SerialNumberSet a where a.code = :code")
 @NamedQuery(name = SerialNumberSet.NQ_GET_ALL, query = "select a from SerialNumberSet a")
@@ -22,16 +23,18 @@ public class SerialNumberSet extends AbstractFuntionalEntity {
     @Generated
     public static final String NQ_DELETE = "SerialNumberSet.delete";
     @Generated
-    public static final String NQ_GET_ALL = "SerialNumberSet.getAll";
+    public static final String NQ_GET_SERIALOBJECTS = "SerialNumberSet.getSerialObjects";
     @Generated
-    public static final String NQ_GET_SERIALNUMBERS = "SerialNumberSet.getSerialNumbers";
+    public static final String NQ_GET_ALL = "SerialNumberSet.getAll";
     @Generated
     public static final String NQ_CHECK = "SerialNumberSet.check";
     @Generated
     public static final String NQ_FIND = "SerialNumberSet.find";
-    @OneToMany(targetEntity = SerialNumberSetItem.class, mappedBy = "serialNumberSet", fetch = FetchType.LAZY, cascade = { CascadeType.ALL })
+    @ManyToMany(fetch = FetchType.LAZY)
+    @JoinTable(name = "serial_number_set_item_tab", joinColumns = { @JoinColumn(name = "serial_number_set") }, inverseJoinColumns = {
+            @JoinColumn(name = "serial_number") })
     @Generated
-    private Collection<SerialNumberSetItem> serialNumbers = new ArrayList<>();
+    private Collection<SerialObject> serialObjects = new ArrayList<>();
 
     /**
      * Default constructor
@@ -50,19 +53,19 @@ public class SerialNumberSet extends AbstractFuntionalEntity {
     }
 
     /**
-     * @return a collection of serial number set items
+     * @return a collection of serial objects
      */
     @Generated
-    public Collection<SerialNumberSetItem> getSerialNumbers() {
-        return this.serialNumbers;
+    public Collection<SerialObject> getSerialObjects() {
+        return this.serialObjects;
     }
 
     /**
-     * @param serialNumbers the serial number set items to set
+     * @param serialObjects the serial objects to set
      */
     @Generated
-    public void setSerialNumbers(Collection<SerialNumberSetItem> serialNumbers) {
-        this.serialNumbers = serialNumbers;
+    public void setSerialObjects(Collection<SerialObject> serialObjects) {
+        this.serialObjects = serialObjects;
     }
 
     /* (non-Javadoc)
@@ -71,23 +74,28 @@ public class SerialNumberSet extends AbstractFuntionalEntity {
     @Generated
     @Override
     public boolean equals(Object obj) {
-        if (this == obj)
+        if (this == obj) {
             return true;
+        }
 
-        if (obj == null)
+        if (obj == null) {
             return false;
+        }
 
-        if (getClass() != obj.getClass())
+        if (getClass() != obj.getClass()) {
             return false;
+        }
 
         final var bean = (SerialNumberSet) obj;
 
         if (getCode() == null) {
-            if (bean.getCode() != null)
+            if (bean.getCode() != null) {
                 return false;
+            }
         }
-        else if (!getCode().equals(bean.getCode()))
+        else if (!getCode().equals(bean.getCode())) {
             return false;
+        }
 
         return true;
     }
@@ -99,8 +107,9 @@ public class SerialNumberSet extends AbstractFuntionalEntity {
     @Override
     public int hashCode() {
         // Return hash code of current date if primary key field is not yet set!
-        if (getCode() == null)
+        if (getCode() == null) {
             return new java.util.Date().hashCode();
+        }
 
         return getCode().hashCode();
     }

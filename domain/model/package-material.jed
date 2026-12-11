@@ -261,32 +261,7 @@
     </children>
     <styles xmi:type="notation:ShapeStyle" xmi:id="_NOO34c7KEfCL2IMxWht5pQ" fontName="Segoe UI"/>
     <element xmi:type="net.sourceforge.net.model.domain:DomainObject" href="package-material.xmi#//@domainObjects.7"/>
-    <layoutConstraint xmi:type="notation:Bounds" xmi:id="_NOO34s7KEfCL2IMxWht5pQ" x="20" y="270" width="225"/>
-  </children>
-  <children xmi:type="notation:Node" xmi:id="_U8VzEM7KEfCL2IMxWht5pQ" type="2001">
-    <children xmi:type="notation:Node" xmi:id="_U8WaIM7KEfCL2IMxWht5pQ" type="5002"/>
-    <children xmi:type="notation:Node" xmi:id="_U8WaIc7KEfCL2IMxWht5pQ" type="7001">
-      <children xmi:type="notation:Node" xmi:id="_cGklIM7KEfCL2IMxWht5pQ" type="3001">
-        <children xmi:type="notation:Node" xmi:id="_cGlMMM7KEfCL2IMxWht5pQ" type="5001"/>
-        <styles xmi:type="notation:ShapeStyle" xmi:id="_cGklIc7KEfCL2IMxWht5pQ" fontName="Segoe UI"/>
-        <styles xmi:type="notation:FontStyle" xmi:id="_cGklIs7KEfCL2IMxWht5pQ"/>
-        <element xmi:type="net.sourceforge.net.model.domain:DomainAttribute" href="package-material.xmi#//@domainObjects.8/@attributes.0"/>
-        <layoutConstraint xmi:type="notation:Bounds" xmi:id="_cGklI87KEfCL2IMxWht5pQ"/>
-      </children>
-      <children xmi:type="notation:Node" xmi:id="_iYjgkM7KEfCL2IMxWht5pQ" type="3001">
-        <children xmi:type="notation:Node" xmi:id="_iYkHoM7KEfCL2IMxWht5pQ" type="5001"/>
-        <styles xmi:type="notation:ShapeStyle" xmi:id="_iYjgkc7KEfCL2IMxWht5pQ" fontName="Segoe UI"/>
-        <styles xmi:type="notation:FontStyle" xmi:id="_iYjgks7KEfCL2IMxWht5pQ"/>
-        <element xmi:type="net.sourceforge.net.model.domain:DomainAttribute" href="package-material.xmi#//@domainObjects.8/@attributes.1"/>
-        <layoutConstraint xmi:type="notation:Bounds" xmi:id="_iYjgk87KEfCL2IMxWht5pQ"/>
-      </children>
-      <styles xmi:type="notation:DrawerStyle" xmi:id="_U8WaIs7KEfCL2IMxWht5pQ"/>
-      <styles xmi:type="notation:SortingStyle" xmi:id="_U8WaI87KEfCL2IMxWht5pQ"/>
-      <styles xmi:type="notation:FilteringStyle" xmi:id="_U8WaJM7KEfCL2IMxWht5pQ"/>
-    </children>
-    <styles xmi:type="notation:ShapeStyle" xmi:id="_U8VzEc7KEfCL2IMxWht5pQ" fontName="Segoe UI"/>
-    <element xmi:type="net.sourceforge.net.model.domain:DomainObject" href="package-material.xmi#//@domainObjects.8"/>
-    <layoutConstraint xmi:type="notation:Bounds" xmi:id="_U8VzEs7KEfCL2IMxWht5pQ" x="20" y="390" width="225"/>
+    <layoutConstraint xmi:type="notation:Bounds" xmi:id="_NOO34s7KEfCL2IMxWht5pQ" x="20" y="220" width="225"/>
   </children>
   <children xmi:type="notation:Node" xmi:id="_DK78wNUGEfCWGID7eCV8GA" type="2001">
     <children xmi:type="notation:Node" xmi:id="_DK9K4NUGEfCWGID7eCV8GA" type="5002"/>
@@ -295,21 +270,21 @@
         <children xmi:type="notation:Node" xmi:id="_Fq2X8NUKEfCWGID7eCV8GA" type="5001"/>
         <styles xmi:type="notation:ShapeStyle" xmi:id="_Fq1J0dUKEfCWGID7eCV8GA" fontName="Segoe UI"/>
         <styles xmi:type="notation:FontStyle" xmi:id="_Fq1J0tUKEfCWGID7eCV8GA"/>
-        <element xmi:type="net.sourceforge.net.model.domain:DomainAttribute" href="package-material.xmi#//@domainObjects.9/@attributes.0"/>
+        <element xmi:type="net.sourceforge.net.model.domain:DomainAttribute" href="package-material.xmi#//@domainObjects.8/@attributes.0"/>
         <layoutConstraint xmi:type="notation:Bounds" xmi:id="_Fq1J09UKEfCWGID7eCV8GA"/>
       </children>
       <children xmi:type="notation:Node" xmi:id="_MeXTINUKEfCWGID7eCV8GA" type="3001">
         <children xmi:type="notation:Node" xmi:id="_MeXTJNUKEfCWGID7eCV8GA" type="5001"/>
         <styles xmi:type="notation:ShapeStyle" xmi:id="_MeXTIdUKEfCWGID7eCV8GA" fontName="Segoe UI"/>
         <styles xmi:type="notation:FontStyle" xmi:id="_MeXTItUKEfCWGID7eCV8GA"/>
-        <element xmi:type="net.sourceforge.net.model.domain:DomainAttribute" href="package-material.xmi#//@domainObjects.9/@attributes.1"/>
+        <element xmi:type="net.sourceforge.net.model.domain:DomainAttribute" href="package-material.xmi#//@domainObjects.8/@attributes.1"/>
         <layoutConstraint xmi:type="notation:Bounds" xmi:id="_MeXTI9UKEfCWGID7eCV8GA"/>
       </children>
       <children xmi:type="notation:Node" xmi:id="_RPVHwNUKEfCWGID7eCV8GA" type="3001">
         <children xmi:type="notation:Node" xmi:id="_RPVu0NUKEfCWGID7eCV8GA" type="5001"/>
         <styles xmi:type="notation:ShapeStyle" xmi:id="_RPVHwdUKEfCWGID7eCV8GA" fontName="Segoe UI"/>
         <styles xmi:type="notation:FontStyle" xmi:id="_RPVHwtUKEfCWGID7eCV8GA"/>
-        <element xmi:type="net.sourceforge.net.model.domain:DomainAttribute" href="package-material.xmi#//@domainObjects.9/@attributes.2"/>
+        <element xmi:type="net.sourceforge.net.model.domain:DomainAttribute" href="package-material.xmi#//@domainObjects.8/@attributes.2"/>
         <layoutConstraint xmi:type="notation:Bounds" xmi:id="_RPVHw9UKEfCWGID7eCV8GA"/>
       </children>
       <styles xmi:type="notation:DrawerStyle" xmi:id="_DK9K4tUGEfCWGID7eCV8GA"/>
@@ -317,7 +292,7 @@
       <styles xmi:type="notation:FilteringStyle" xmi:id="_DK9K5NUGEfCWGID7eCV8GA"/>
     </children>
     <styles xmi:type="notation:ShapeStyle" xmi:id="_DK78wdUGEfCWGID7eCV8GA" fontName="Segoe UI"/>
-    <element xmi:type="net.sourceforge.net.model.domain:DomainObject" href="package-material.xmi#//@domainObjects.9"/>
+    <element xmi:type="net.sourceforge.net.model.domain:DomainObject" href="package-material.xmi#//@domainObjects.8"/>
     <layoutConstraint xmi:type="notation:Bounds" xmi:id="_DK78wtUGEfCWGID7eCV8GA" x="405" y="510"/>
   </children>
   <children xmi:type="notation:Node" xmi:id="_JeygcNUGEfCWGID7eCV8GA" type="2002">
@@ -368,6 +343,20 @@
     <styles xmi:type="notation:ShapeStyle" xmi:id="_JJrrwdUJEfCWGID7eCV8GA" fontName="Segoe UI"/>
     <element xmi:type="net.sourceforge.net.model.domain:DomainObject" href="package-base.xmi#//@domainObjects.1"/>
     <layoutConstraint xmi:type="notation:Bounds" xmi:id="_JJrrwtUJEfCWGID7eCV8GA" x="20" y="510"/>
+  </children>
+  <children xmi:type="notation:Node" xmi:id="_lHncoPUnEfGn74MqsZMuBQ" type="2001">
+    <eAnnotations xmi:type="ecore:EAnnotation" xmi:id="_lHruEPUnEfGn74MqsZMuBQ" source="Shortcut">
+      <details xmi:type="ecore:EStringToStringMapEntry" xmi:id="_lHruEfUnEfGn74MqsZMuBQ" key="modelID" value="JBizMo"/>
+    </eAnnotations>
+    <children xmi:type="notation:Node" xmi:id="_lHqf8PUnEfGn74MqsZMuBQ" type="5002"/>
+    <children xmi:type="notation:Node" xmi:id="_lHrHAPUnEfGn74MqsZMuBQ" type="7001">
+      <styles xmi:type="notation:DrawerStyle" xmi:id="_lHrHAfUnEfGn74MqsZMuBQ"/>
+      <styles xmi:type="notation:SortingStyle" xmi:id="_lHrHAvUnEfGn74MqsZMuBQ"/>
+      <styles xmi:type="notation:FilteringStyle" xmi:id="_lHrHA_UnEfGn74MqsZMuBQ"/>
+    </children>
+    <styles xmi:type="notation:ShapeStyle" xmi:id="_lHncofUnEfGn74MqsZMuBQ" fontName="Segoe UI"/>
+    <element xmi:type="net.sourceforge.net.model.domain:DomainObject" href="package-serial.xmi#//@domainObjects.0"/>
+    <layoutConstraint xmi:type="notation:Bounds" xmi:id="_lHncovUnEfGn74MqsZMuBQ" x="20" y="310"/>
   </children>
   <styles xmi:type="notation:DiagramStyle" xmi:id="_C5oAEcneEfCVXICFVn3xHg"/>
   <element xmi:type="net.sourceforge.net.model.domain:DomainNamespace" href="package-material.xmi#/"/>
@@ -499,16 +488,10 @@
     <sourceAnchor xmi:type="notation:IdentityAnchor" xmi:id="_RRMXAM7KEfCL2IMxWht5pQ" id="(0.5777777777777777,0.16666666666666666)"/>
     <targetAnchor xmi:type="notation:IdentityAnchor" xmi:id="_RRMXAc7KEfCL2IMxWht5pQ" id="(0.584070796460177,0.0718954248366013)"/>
   </edges>
-  <edges xmi:type="notation:Edge" xmi:id="_3hrPYM7KEfCL2IMxWht5pQ" type="4006" source="_NOO34M7KEfCL2IMxWht5pQ" target="_U8VzEM7KEfCL2IMxWht5pQ">
-    <styles xmi:type="notation:RoutingStyle" xmi:id="_3hrPYc7KEfCL2IMxWht5pQ" routing="Rectilinear"/>
-    <styles xmi:type="notation:FontStyle" xmi:id="_3hrPYs7KEfCL2IMxWht5pQ" fontName="Segoe UI"/>
-    <element xmi:type="net.sourceforge.net.model.domain:OneToManyAssociation" href="package-material.xmi#//@domainObjects.7/@associations.0"/>
-    <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_3hrPY87KEfCL2IMxWht5pQ" points="[2, 21, 2, -114]$[2, 99, 2, -36]"/>
-  </edges>
   <edges xmi:type="notation:Edge" xmi:id="_Ex2QMNUGEfCWGID7eCV8GA" type="4005" source="_DK78wNUGEfCWGID7eCV8GA" target="__0vyYMqkEfC51s13ddEfcA">
     <styles xmi:type="notation:ConnectorStyle" xmi:id="_Ex2QMdUGEfCWGID7eCV8GA" routing="Rectilinear"/>
     <styles xmi:type="notation:FontStyle" xmi:id="_Ex2QMtUGEfCWGID7eCV8GA" fontName="Segoe UI"/>
-    <element xmi:type="net.sourceforge.net.model.domain:DomainInheritance" href="package-material.xmi#//@domainObjects.9/@inheritance"/>
+    <element xmi:type="net.sourceforge.net.model.domain:DomainInheritance" href="package-material.xmi#//@domainObjects.8/@inheritance"/>
     <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_Ex2QM9UGEfCWGID7eCV8GA" points="[171, -30, -267, -5]$[263, -30, -175, -5]"/>
     <sourceAnchor xmi:type="notation:IdentityAnchor" xmi:id="_Ex4FYNUGEfCWGID7eCV8GA" id="(0.14,0.40476190476190477)"/>
     <targetAnchor xmi:type="notation:IdentityAnchor" xmi:id="_Ex4FYdUGEfCWGID7eCV8GA" id="(0.7743362831858407,0.17699115044247787)"/>
@@ -516,14 +499,14 @@
   <edges xmi:type="notation:Edge" xmi:id="_sCCSENUGEfCWGID7eCV8GA" type="4004" source="_DK78wNUGEfCWGID7eCV8GA" target="_K5kxwMqlEfC51s13ddEfcA">
     <styles xmi:type="notation:RoutingStyle" xmi:id="_sCCSEdUGEfCWGID7eCV8GA" routing="Rectilinear"/>
     <styles xmi:type="notation:FontStyle" xmi:id="_sCCSEtUGEfCWGID7eCV8GA" fontName="Segoe UI"/>
-    <element xmi:type="net.sourceforge.net.model.domain:ManyToOneAssociation" href="package-material.xmi#//@domainObjects.9/@associations.0"/>
+    <element xmi:type="net.sourceforge.net.model.domain:ManyToOneAssociation" href="package-material.xmi#//@domainObjects.8/@associations.0"/>
     <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_sCCSE9UGEfCWGID7eCV8GA" points="[81, -56, -161, 475]$[81, -141, -161, 390]$[201, -141, -41, 390]$[201, -325, -41, 206]"/>
     <targetAnchor xmi:type="notation:IdentityAnchor" xmi:id="_sCEHQNUGEfCWGID7eCV8GA" id="(0.8626609442060086,0.046296296296296294)"/>
   </edges>
   <edges xmi:type="notation:Edge" xmi:id="_sRqiINUJEfCWGID7eCV8GA" type="4002" source="_DK78wNUGEfCWGID7eCV8GA" target="_JJrrwNUJEfCWGID7eCV8GA">
     <styles xmi:type="notation:RoutingStyle" xmi:id="_sRqiIdUJEfCWGID7eCV8GA" routing="Rectilinear"/>
     <styles xmi:type="notation:FontStyle" xmi:id="_sRqiItUJEfCWGID7eCV8GA" fontName="Segoe UI"/>
-    <element xmi:type="net.sourceforge.net.model.domain:ManyToManyAssociation" href="package-material.xmi#//@domainObjects.9/@associations.1"/>
+    <element xmi:type="net.sourceforge.net.model.domain:ManyToManyAssociation" href="package-material.xmi#//@domainObjects.8/@associations.1"/>
     <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_sRqiI9UJEfCWGID7eCV8GA" points="[-70, 1, 181, 0]$[-224, -12, 27, -13]"/>
     <sourceAnchor xmi:type="notation:IdentityAnchor" xmi:id="_sRsXUNUJEfCWGID7eCV8GA" id="(0.546875,0.22641509433962265)"/>
     <targetAnchor xmi:type="notation:IdentityAnchor" xmi:id="_sRsXUdUJEfCWGID7eCV8GA" id="(0.8582375478927203,0.11504424778761062)"/>
@@ -531,9 +514,16 @@
   <edges xmi:type="notation:Edge" xmi:id="_0KLzkNpZEfCdwrpKy4SKNQ" type="4001" source="_DK78wNUGEfCWGID7eCV8GA" target="_JeygcNUGEfCWGID7eCV8GA">
     <styles xmi:type="notation:RoutingStyle" xmi:id="_0KLzkdpZEfCdwrpKy4SKNQ" routing="Rectilinear"/>
     <styles xmi:type="notation:FontStyle" xmi:id="_0KLzktpZEfCdwrpKy4SKNQ" fontName="Segoe UI"/>
-    <element xmi:type="net.sourceforge.net.model.domain:EnumAssociation" href="package-material.xmi#//@domainObjects.9/@enumAssociations.0"/>
+    <element xmi:type="net.sourceforge.net.model.domain:EnumAssociation" href="package-material.xmi#//@domainObjects.8/@enumAssociations.0"/>
     <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_0KLzk9pZEfCdwrpKy4SKNQ" points="[4, 78, 0, -65]$[7, 135, 3, -8]"/>
     <sourceAnchor xmi:type="notation:IdentityAnchor" xmi:id="_0KShQNpZEfCdwrpKy4SKNQ" id="(0.3383838383838384,0.16129032258064516)"/>
     <targetAnchor xmi:type="notation:IdentityAnchor" xmi:id="_0KShQdpZEfCdwrpKy4SKNQ" id="(0.7395833333333334,0.07339449541284404)"/>
+  </edges>
+  <edges xmi:type="notation:Edge" xmi:id="_vUIegPUoEfGn74MqsZMuBQ" type="4002" source="_NOO34M7KEfCL2IMxWht5pQ" target="_lHncoPUnEfGn74MqsZMuBQ">
+    <styles xmi:type="notation:RoutingStyle" xmi:id="_vUIegfUoEfGn74MqsZMuBQ" routing="Rectilinear"/>
+    <styles xmi:type="notation:FontStyle" xmi:id="_vUIegvUoEfGn74MqsZMuBQ" fontName="Segoe UI"/>
+    <element xmi:type="net.sourceforge.net.model.domain:ManyToManyAssociation" href="package-material.xmi#//@domainObjects.7/@associations.0"/>
+    <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_vUIeg_UoEfGn74MqsZMuBQ" points="[-3, 21, 0, -93]$[-6, 104, -3, -10]"/>
+    <targetAnchor xmi:type="notation:IdentityAnchor" xmi:id="_vUJsoPUoEfGn74MqsZMuBQ" id="(0.45416666666666666,0.08849557522123894)"/>
   </edges>
 </notation:Diagram>

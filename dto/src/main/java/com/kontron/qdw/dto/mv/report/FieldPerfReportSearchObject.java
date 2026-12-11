@@ -80,6 +80,7 @@ public class FieldPerfReportSearchObject implements Serializable {
 
     // Erweiterug caching
     private Set<Long> cachedMaterialIds = new HashSet<>();
+    private Set<String> cachedSerialNrs = new HashSet<>();
 
 
 
@@ -439,6 +440,7 @@ public class FieldPerfReportSearchObject implements Serializable {
 
     public void clearSearchCache() {
         cachedMaterialIds = new HashSet<>();
+        cachedSerialNrs = new HashSet<>();
     }
 
     public Set<Long> getCachedMaterialIds() {
@@ -447,6 +449,14 @@ public class FieldPerfReportSearchObject implements Serializable {
 
     public void setCachedMaterialIds(Set<Long> cachedMaterialIds) {
         this.cachedMaterialIds = cachedMaterialIds;
+    }
+
+    public Set<String> getCachedSerialNrs() {
+        return cachedSerialNrs;
+    }
+
+    public void setCachedSerialNrs(Set<String> cachedSerialNrs) {
+        this.cachedSerialNrs = cachedSerialNrs;
     }
 
 }
