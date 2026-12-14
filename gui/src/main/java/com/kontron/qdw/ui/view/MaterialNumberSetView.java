@@ -8,13 +8,14 @@ import java.lang.invoke.MethodHandles;
 import java.text.DecimalFormatSymbols;
 import java.util.*;
 
-import org.primefaces.model.DualListModel;
+import org.primefaces.model.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.kontron.qdw.boundary.material.MaterialNumberSetBoundaryService;
 import com.kontron.qdw.dto.material.MaterialNumberSetSearchDTO;
 import com.kontron.qdw.service.SavedQueryService;
+import com.kontron.qdw.ui.NavigatorView;
 import com.kontron.qdw.ui.UserSession;
 import com.kontron.qdw.ui.dialog.*;
 import com.kontron.qdw.ui.view.util.SuperView;
@@ -30,6 +31,7 @@ import net.sourceforge.jbizmo.commons.search.dto.SearchDTO;
 import net.sourceforge.jbizmo.commons.search.dto.SearchFieldDataTypeEnum;
 import net.sourceforge.jbizmo.commons.webclient.primefaces.search.JSFSearchFieldDTO;
 import net.sourceforge.jbizmo.commons.webclient.primefaces.search.SearchInputFieldValidationException;
+import net.sourceforge.jbizmo.commons.webclient.primefaces.tree.TreeNavigatorItem;
 import net.sourceforge.jbizmo.commons.webclient.primefaces.util.MessageUtil;
 
 @Named("materialNumberSetView")
@@ -64,15 +66,17 @@ public class MaterialNumberSetView extends SuperView implements Serializable {
     @Generated
     private String selectedSavedQuery;
     private boolean back;
+    private final NavigatorView navigatorView;
 
     /**
      * Default constructor
      */
     @Generated
     public MaterialNumberSetView() {
-        this.userSession = null;
-        this.materialNumberSetService = null;
-        this.queryManager = null;
+        userSession = null;
+        materialNumberSetService = null;
+        navigatorView = null;
+        queryManager = null;
     }
 
     /**
@@ -83,9 +87,11 @@ public class MaterialNumberSetView extends SuperView implements Serializable {
      */
     @Inject
     @Generated
-    public MaterialNumberSetView(UserSession userSession, MaterialNumberSetBoundaryService materialNumberSetService, SavedQueryService queryManager) {
+    public MaterialNumberSetView(UserSession userSession, MaterialNumberSetBoundaryService materialNumberSetService, NavigatorView navigatorView,
+            SavedQueryService queryManager) {
         this.userSession = userSession;
         this.materialNumberSetService = materialNumberSetService;
+        this.navigatorView = navigatorView;
         this.queryManager = queryManager;
     }
 
@@ -103,6 +109,25 @@ public class MaterialNumberSetView extends SuperView implements Serializable {
         // Check if user is allowed to open this page!
         if (!userSession.checkAuthorization(true, ROLE_ADMINISTRATOR, ROLE_READONLY, ROLE_SUPERUSER)) {
             return;
+        }
+
+        TreeNode<String> root = navigatorView.getRoot();
+        for (TreeNode<String> tn : root.getChildren()) {
+            @SuppressWarnings({ "unchecked", "rawtypes" })
+            DefaultTreeNode<TreeNavigatorItem> node = (DefaultTreeNode) tn;
+            TreeNavigatorItem data = node.getData();
+            if (data.getName().equals("Service")) {
+                node.setExpanded(true);
+
+                // for (TreeNode<TreeNavigatorItem> tn2 : node.getChildren()) {
+                // @SuppressWarnings({ "unchecked", "rawtypes" })
+                // DefaultTreeNode<TreeNavigatorItem> node2 = (DefaultTreeNode) tn2;
+                // TreeNavigatorItem data2 = node2.getData();
+                // if (data2.getName().equals("Material number sets")) {
+                // node2.setSelected(true);
+                // }
+                // }
+            }
         }
 
 
