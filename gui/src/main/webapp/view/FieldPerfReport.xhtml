@@ -101,7 +101,14 @@
 
 				<!-- Zeile 2 mit 2 Spalten: 4 Elemente (Label, Menu, Label, Menu) 
 					Das zweite Label erhält jeweils zusätzlich die styleClass "block-separator", um den Abstand zu vergrößern -->
-				<h:outputLabel styleClass="label-field-optional" for="fi_matnrset" value="#{i18n.col_fieldperfreportview_matnrset}" />
+				<h:outputLabel styleClass="label-field-optional" for="fi_matnrset" value="#{i18n.col_fieldperfreportview_matnrset}" 
+					rendered="#{not userSession.checkAuthorizationString('ADMINISTRATOR;READONLY;SUPERUSER')}" />
+				<p:commandButton id="cmdMatNrSet" value="#{i18n.col_fieldperfreportview_matnrset}"
+					action="/view/MaterialNumberSetView.jsf?faces-redirect=true&amp;back=true"
+					rendered="#{userSession.checkAuthorizationString('ADMINISTRATOR;READONLY;SUPERUSER')}" 
+					immediate="true" ajax="false">
+					<f:setPropertyActionListener target="#{userSession.lastPage}" value="#{fieldPerfReport.currentPageURL}"/>
+				</p:commandButton>
 				<p:selectOneMenu id="fi_matnrset" converter="#{materialNumberSetDTOConverter}" 
 					scrollHeight="350" value="#{fieldPerfReport.reportSearchObj.selectedMatNrSet}">
 					<p:ajax process="@this" />
@@ -110,7 +117,14 @@
 						var="matNrSetItem" itemLabel="#{matNrSetItem.label}" itemValue="#{matNrSetItem}" />
 				</p:selectOneMenu>
 
-				<h:outputLabel styleClass="label-field-optional block-separator" for="fi_sernrset" value="#{i18n.col_fieldperfreportview_sernrset}" />
+				<h:outputLabel styleClass="label-field-optional block-separator" for="fi_sernrset" value="#{i18n.col_fieldperfreportview_sernrset}" 
+					rendered="#{not userSession.checkAuthorizationString('ADMINISTRATOR;READONLY;SUPERUSER')}" />
+				<p:commandButton id="cmdSerNrSet" value="#{i18n.col_fieldperfreportview_sernrset}"
+					action="/view/SerialNumberSetView.jsf?faces-redirect=true&amp;back=true"
+					rendered="#{userSession.checkAuthorizationString('ADMINISTRATOR;READONLY;SUPERUSER')}" 
+					immediate="true" ajax="false">
+					<f:setPropertyActionListener target="#{userSession.lastPage}" value="#{fieldPerfReport.currentPageURL}"/>
+				</p:commandButton>
 				<p:selectOneMenu id="fi_sernrset" converter="#{serialNumberSetDTOConverter}" 
 					scrollHeight="350" value="#{fieldPerfReport.reportSearchObj.selectedSerNrSet}">
 					<p:ajax process="@this" />

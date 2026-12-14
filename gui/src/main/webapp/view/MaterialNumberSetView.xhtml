@@ -7,6 +7,7 @@
 
 <f:metadata>
 	<f:viewAction action="#{materialNumberSetView.initView()}"/>
+	<f:viewParam name="back" value="#{materialNumberSetView.back}"/>
 </f:metadata>
 
 <ui:define name="title">#{materialNumberSetView.formTitle}</ui:define>
@@ -224,6 +225,8 @@
 	<h:outputText styleClass="label-field-mandatory" value="#{i18n.result_total_number_records} #{materialNumberSetView.materialNumberSetsList.size()}"/>
 	<h:outputText styleClass="label-field-mandatory" rendered="#{materialNumberSetView.searchObject.count}" value="&#160;#{i18n.search_input_count_of}&#160;"/>
 	<h:outputText styleClass="label-field-mandatory" rendered="#{materialNumberSetView.searchObject.count}" value="#{materialNumberSetView.countResult}"/>
+	<h:outputText styleClass="label-field-mandatory" value="&#160;&#160;&#160;" />
+	<p:commandButton id="cmdBack" icon="pi pi-caret-left" rendered="#{materialNumberSetView.back}" value="#{i18n.command_back}" action="#{userSession.getLastPage}" immediate="true" ajax="false" />
 
 
 

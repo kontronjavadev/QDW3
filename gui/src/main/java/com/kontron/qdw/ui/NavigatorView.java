@@ -270,7 +270,7 @@ public class NavigatorView implements Serializable {
         if (userSession.checkAuthorization(false, ROLE_ADMINISTRATOR, ROLE_READONLY, ROLE_SUPERUSER)) {
             // Form group: Service
             final var itemGroup0005 = new DefaultTreeNode<>(FOLDER_TYPE, new TreeNavigatorItem(bundle.getString(FG_TOP_SERVICE)), root);
-            itemGroup0005.setExpanded(true);
+            itemGroup0005.setExpanded(false);
 
             if (userSession.checkAuthorization(false, ROLE_ADMINISTRATOR)) {
                 // Form group: Master data

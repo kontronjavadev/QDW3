@@ -63,6 +63,7 @@ public class SerialNumberSetView extends SuperView implements Serializable {
     private String savedQueryName;
     @Generated
     private String selectedSavedQuery;
+    private boolean back;
 
     /**
      * Default constructor
@@ -531,6 +532,14 @@ public class SerialNumberSetView extends SuperView implements Serializable {
 
         prepareAfterLoad();
         fetchSerialNumberSets();
+    }
+
+    public boolean isBack() {
+        return back;
+    }
+
+    public void setBack(boolean back) {
+        this.back = back;
     }
 
 }

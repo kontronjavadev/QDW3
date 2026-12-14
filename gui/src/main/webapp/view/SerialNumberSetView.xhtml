@@ -7,6 +7,7 @@
 
 <f:metadata>
 	<f:viewAction action="#{serialNumberSetView.initView()}"/>
+	<f:viewParam name="back" value="#{serialNumberSetView.back}"/>
 </f:metadata>
 
 <ui:define name="title">#{serialNumberSetView.formTitle}</ui:define>
@@ -269,6 +270,8 @@
 	<h:outputText styleClass="label-field-mandatory" value="#{i18n.result_total_number_records} #{serialNumberSetView.serialNumberSetsList.size()}"/>
 	<h:outputText styleClass="label-field-mandatory" rendered="#{serialNumberSetView.searchObject.count}" value="&#160;#{i18n.search_input_count_of}&#160;"/>
 	<h:outputText styleClass="label-field-mandatory" rendered="#{serialNumberSetView.searchObject.count}" value="#{serialNumberSetView.countResult}"/>
+	<h:outputText styleClass="label-field-mandatory" value="&#160;&#160;&#160;" />
+	<p:commandButton id="cmdBack" icon="pi pi-caret-left" rendered="#{serialNumberSetView.back}" value="#{i18n.command_back}" action="#{userSession.getLastPage}" immediate="true" ajax="false" />
 
 
 
