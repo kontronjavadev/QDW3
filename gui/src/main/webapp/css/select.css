@@ -208,6 +208,7 @@ body .ui-picklist.fluid-picklist .ui-picklist-list .ui-picklist-item {
 	align-items: flex-start;
 	gap: 0.5rem;
 	box-sizing: border-box;
+	overflow-y: auto; /* schrumpft die Höhe unter min-height, liefert so das Fenster selbst eine Scrollbar. */
 }
 
 .picklist-panel-body {
@@ -227,10 +228,11 @@ body .ui-picklist.fluid-picklist .ui-picklist-list .ui-picklist-item {
 	/* hier abweichende Breite definieren. 200px ist gem. components.css aus PF vorgegeben. */
 	--picklist-col-width: 200px;
 	flex: 1 1 auto;
-	min-height: 0;
+	min-height: 11rem; /* bei 16px Root-Font auf 11.5rem anpassen */
 	display: flex;
 	align-items: stretch;
 }
+
 
 .picklist-flex-height.ui-helper-clearfix::before,
 .picklist-flex-height.ui-helper-clearfix::after {
