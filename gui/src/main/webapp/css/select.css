@@ -136,9 +136,18 @@ body .ui-picklist .ui-picklist-list .ui-picklist-item.ui-state-hover {
 	color: var(--text);
 }
 
+body .ui-picklist .ui-picklist-buttons .ui-button {
+  margin-top: .5rem;
+  margin-bottom: .5rem;
+  margin-right: 0rem;
+}
+
+
+
+
 
 /* <p:pickList styleClass="span-3-cols fluid-picklist" ...> ... </p:pickList>
-um source und target incht auf 200px zu begrenzen, sondern den Platz eines felx-Containers zu nutzen*/
+um source und target nicht auf 200px zu begrenzen, sondern den Platz eines felx-Containers zu nutzen*/
 /* Die Wurzel der PickList als Flex-Container */
 body .ui-picklist.fluid-picklist {
 	display: flex !important;
@@ -175,6 +184,80 @@ body .ui-picklist.fluid-picklist .ui-picklist-list .ui-picklist-item {
 	white-space: nowrap !important;
 	overflow: hidden !important;
 	text-overflow: ellipsis !important;
+}
+
+
+
+
+
+/* PickList mit flexibler Höhe und definierter Spaltenbreite */
+.picklist-panel {
+	flex: 1 1 auto;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+	box-sizing: border-box;
+	overflow: hidden;
+}
+
+.picklist-panel > .ui-panel-content {
+	flex: 1 1 auto;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0.5rem;
+	box-sizing: border-box;
+}
+
+.picklist-panel-body {
+	flex: 1 1 auto;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0.5rem;
+}
+
+.picklist-panel-body > table {
+	flex: 0 0 auto;
+}
+
+.picklist-flex-height.ui-picklist {
+	/* hier abweichende Breite definieren. 200px ist gem. components.css aus PF vorgegeben. */
+	--picklist-col-width: 200px;
+	flex: 1 1 auto;
+	min-height: 0;
+	display: flex;
+	align-items: stretch;
+}
+
+.picklist-flex-height.ui-helper-clearfix::before,
+.picklist-flex-height.ui-helper-clearfix::after {
+	display: none;
+}
+
+.picklist-flex-height.ui-picklist .ui-picklist-list-wrapper {
+	display: flex;
+	flex-direction: column;
+	width: var(--picklist-col-width);
+	min-height: 0;
+}
+
+.picklist-flex-height.ui-picklist .ui-picklist-list {
+	width: 100%;
+	height: auto;
+	flex: 1 1 auto;
+	min-height: 0;
+	overflow: auto;
+	box-sizing: border-box;
+}
+
+.picklist-flex-height.ui-picklist .ui-picklist-buttons {
+	height: auto;
+	display: flex;
+	align-items: center;
+	justify-content: center;
 }
 
 
