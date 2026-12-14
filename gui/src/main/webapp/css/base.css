@@ -59,7 +59,7 @@
 	--textonactivemarked: #333;
 	--disabled: #3F5C72;
 	--label: #ddd;
-	--headerlabel: #e67022;
+	--headerlabel: #ffa66b;
 	--link: #e7a071;
 	--hoverlink: #e19462;
 
@@ -340,7 +340,7 @@ body .ui-menu .ui-menu-list .ui-menuitem.ui-menuitem-active > .ui-menuitem-link 
 /** Panel */
 body .ui-panel .ui-panel-content {
 	padding: .4rem .4rem;
-	background: var(--panel);
+	background: var(--paneldimmed);
 	color: var(--text);
 }
 
