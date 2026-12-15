@@ -14,7 +14,7 @@ import org.slf4j.LoggerFactory;
 import com.kontron.qdw.boundary.service.X2MessageBoundaryService;
 import com.kontron.qdw.boundary.util.Constants;
 import com.kontron.qdw.domain.material.Material;
-import com.kontron.qdw.domain.serial.SerialObject;
+import com.kontron.qdw.domain.material.SerialNumberSet;
 import com.kontron.qdw.dto.base.*;
 import com.kontron.qdw.dto.mv.*;
 import com.kontron.qdw.dto.mv.report.*;
@@ -764,10 +764,8 @@ public class FieldPerfReportService {
         if (input.getSelectedSerNrSet() != null) {
             // Seriennummer bereits gecached?
             if (input.getCachedSerialNrs() == null) {
-                List<SerialObject> serNrSetItems = serNrSetRepo.getSerialObjects(input.getSelectedSerNrSet().getCode());
-                input.setCachedSerialNrs(serNrSetItems.stream()
-                        .map(SerialObject::getSerialNumber)
-                        .collect(Collectors.toSet()));
+                SerialNumberSet serNrSet = serNrSetRepo.findById(input.getSelectedSerNrSet().getCode());
+                input.setCachedSerialNrs(new HashSet<>(serNrSet.getSerialNumbers()));
             }
             Set<String> serialNumbers = input.getCachedSerialNrs();
 

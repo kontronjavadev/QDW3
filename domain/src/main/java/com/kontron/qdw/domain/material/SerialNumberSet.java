@@ -10,7 +10,6 @@ import net.sourceforge.jbizmo.commons.annotation.Generated;
 
 @Entity
 @Table(name = "serial_number_set_tab")
-@NamedQuery(name = SerialNumberSet.NQ_GET_SERIALNUMBERS, query = "select b from SerialNumberSet a join a.serialNumbers b where a.code = :code")
 @NamedQuery(name = SerialNumberSet.NQ_DELETE_ALL, query = "delete from SerialNumberSet a")
 @NamedQuery(name = SerialNumberSet.NQ_DELETE, query = "delete from SerialNumberSet a where a.code = :code")
 @NamedQuery(name = SerialNumberSet.NQ_GET_ALL, query = "select a from SerialNumberSet a")
@@ -24,9 +23,6 @@ public class SerialNumberSet extends AbstractFuntionalEntity {
     public static final String NQ_COUNT = "SerialNumberSet.count";
     @Generated
     public static final String NQ_DELETE = "SerialNumberSet.delete";
-    @Generated
-    public static final String NQ_GET_SERIALOBJECTS = "SerialNumberSet.getSerialObjects";
-    public static final String NQ_GET_SERIALNUMBERS = "SerialNumberSet.getSerialNumbers";
     @Generated
     public static final String NQ_GET_ALL = "SerialNumberSet.getAll";
     @Generated

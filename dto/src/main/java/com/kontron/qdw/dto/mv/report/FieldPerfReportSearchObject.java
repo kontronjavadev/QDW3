@@ -79,8 +79,8 @@ public class FieldPerfReportSearchObject implements Serializable {
     private LocalDate returnDate = null;
 
     // Erweiterug caching
-    private Set<Long> cachedMaterialIds = new HashSet<>();
-    private Set<String> cachedSerialNrs = new HashSet<>();
+    private Set<Long> cachedMaterialIds = null;
+    private Set<String> cachedSerialNrs = null;
 
 
 
@@ -439,8 +439,8 @@ public class FieldPerfReportSearchObject implements Serializable {
 
 
     public void clearSearchCache() {
-        cachedMaterialIds = new HashSet<>();
-        cachedSerialNrs = new HashSet<>();
+        cachedMaterialIds = null;
+        cachedSerialNrs = null;
     }
 
     public Set<Long> getCachedMaterialIds() {
