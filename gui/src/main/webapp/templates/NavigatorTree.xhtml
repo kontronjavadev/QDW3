@@ -5,11 +5,13 @@
 	xmlns:p="http://primefaces.org/ui">
 
 	<p:scrollPanel styleClass="navigator-scrollpanel" mode="native" style="width:280px; max-width:280px; min-width:280px; height: calc(100vh - 107px);" >
-		<p:panel id="treenotification" styleClass="ui-backgroundpanel" style="padding-top:0.5rem; padding-bottom:0.25rem; border-bottom:1px dashed" rendered="#{notificationServiceBean.hasNotifications()}" >
+
+		<p:panel id="treenotification" rendered="#{notificationServiceBean.hasNotifications()}" 
+			styleClass="ui-backgroundpanel tree-notification-panel" style="padding-top:0.5rem; padding-bottom:0.25rem; border-bottom:1px dashed" >
 			<p:badge severity="danger" visible="#{notificationServiceBean.hasNewNotifications()}" >
-				<i class="pi pi-info-circle" style="padding-left: 1rem;" />
+				<i class="pi pi-info-circle" style="padding-left: 1rem;padding-right: 0.5rem;" />
 			</p:badge>
-			<h:outputLink styleClass="ui-treenode-content-link" style="padding-left: 0.5rem;" value="#{request.contextPath}/view/NotificationUserRelView.jsf" >
+			<h:outputLink styleClass="ui-treenode-content-link" value="#{request.contextPath}/view/NotificationUserRelView.jsf" >
 				<h:outputText value="#{i18n.form_notificationuserrelview_title}" />
 			</h:outputLink>
 		</p:panel>

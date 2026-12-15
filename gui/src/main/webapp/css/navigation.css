@@ -137,6 +137,17 @@ body .ui-tree .ui-tree-container .ui-treenode .ui-treenode-content.ui-tree-selec
 }
 */
 
+/* Un die Erweiterung für die Notifications-Zeile */
+.tree-notification-panel {
+	position: relative;
+}
+
+.tree-notification-panel .ui-treenode-content-link::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+}
 
 
 

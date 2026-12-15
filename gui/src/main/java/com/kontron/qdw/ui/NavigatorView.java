@@ -380,7 +380,7 @@ public class NavigatorView implements Serializable {
     }
 
     public void selectNode(String className) {
-        selectNodeRecursive(root, "/qdw/view/" + className + ".jsf");
+        selectNodeRecursive(root, className + ".jsf");
     }
 
     private boolean selectNodeRecursive(DefaultTreeNode<?> parentNode, String link) {
@@ -391,7 +391,7 @@ public class NavigatorView implements Serializable {
             DefaultTreeNode<TreeNavigatorItem> childNode = (DefaultTreeNode<TreeNavigatorItem>) child;
 
             // node#data#link ist null bei Ordnern
-            boolean isNodeSelected = link.equals(childNode.getData().getLink());
+            boolean isNodeSelected = childNode.getData().getLink() != null && childNode.getData().getLink().endsWith(link);
             isParentExpanded |= isNodeSelected;
             child.setSelected(isNodeSelected);
             if (child.getChildCount() > 0) {
