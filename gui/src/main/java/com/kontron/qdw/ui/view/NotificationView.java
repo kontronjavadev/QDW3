@@ -80,7 +80,9 @@ public class NotificationView extends SuperView implements Serializable {
     @Inject
     @Generated
     public NotificationView(UserSession userSession, NotificationBoundaryService notificationService, UserBoundaryService userService,
-            SavedQueryService queryManager) {
+            SavedQueryService queryManager, NavigatorView navigatorView) {
+        navigatorView.selectNode(this.getClass().getSimpleName());
+
         this.userSession = userSession;
         this.notificationService = notificationService;
         this.userService = userService;

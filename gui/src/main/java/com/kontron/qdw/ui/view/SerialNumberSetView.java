@@ -86,10 +86,11 @@ public class SerialNumberSetView extends SuperView implements Serializable {
     @Generated
     public SerialNumberSetView(UserSession userSession, SerialNumberSetBoundaryService serialNumberSetService, SavedQueryService queryManager,
             NavigatorView navigatorView) {
+        navigatorView.selectNode(this.getClass().getSimpleName());
+
         this.userSession = userSession;
         this.serialNumberSetService = serialNumberSetService;
         this.queryManager = queryManager;
-        navigatorView.selectNode(this.getClass().getSimpleName());
     }
 
 

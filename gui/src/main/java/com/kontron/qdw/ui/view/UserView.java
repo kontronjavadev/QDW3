@@ -74,7 +74,9 @@ public class UserView extends SuperView implements Serializable {
      */
     @Inject
     @Generated
-    public UserView(UserSession userSession, UserBoundaryService userService, SavedQueryService queryManager) {
+    public UserView(UserSession userSession, UserBoundaryService userService, SavedQueryService queryManager, NavigatorView navigatorView) {
+        navigatorView.selectNode(this.getClass().getSimpleName());
+
         this.userSession = userSession;
         this.userService = userService;
         this.queryManager = queryManager;

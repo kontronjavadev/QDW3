@@ -84,7 +84,9 @@ public class CustomerView extends SuperView implements Serializable {
     @Inject
     @Generated
     public CustomerView(UserSession userSession, CustomerBoundaryService customerService, CountryBoundaryService countryService,
-            SavedQueryService queryManager) {
+            SavedQueryService queryManager, NavigatorView navigatorView) {
+        navigatorView.selectNode(this.getClass().getSimpleName());
+
         this.userSession = userSession;
         this.customerService = customerService;
         this.countryService = countryService;

@@ -58,7 +58,9 @@ public class CountryView extends CopyClipboard implements Serializable {
      */
     @Inject
     @Generated
-    public CountryView(UserSession userSession, CountryBoundaryService countryService) {
+    public CountryView(UserSession userSession, CountryBoundaryService countryService, NavigatorView navigatorView) {
+        navigatorView.selectNode(this.getClass().getSimpleName());
+
         this.userSession = userSession;
         this.countryService = countryService;
     }
@@ -137,8 +139,9 @@ public class CountryView extends CopyClipboard implements Serializable {
             return "";
         }
 
-        if (userSession.checkAuthorization(false, ROLE_ADMINISTRATOR))
+        if (userSession.checkAuthorization(false, ROLE_ADMINISTRATOR)) {
             url = EditCountryDialog.PAGE_INIT_URL + java.net.URLEncoder.encode(newId, java.nio.charset.StandardCharsets.UTF_8);
+        }
 
         userSession.setLastPage(getCurrentPageURL());
         return url;
@@ -152,8 +155,9 @@ public class CountryView extends CopyClipboard implements Serializable {
     public String openCreateNewCountryDialog() {
         var url = "";
 
-        if (userSession.checkAuthorization(false, ROLE_ADMINISTRATOR))
+        if (userSession.checkAuthorization(false, ROLE_ADMINISTRATOR)) {
             url = CreateNewCountryDialog.PAGE_INIT_URL;
+        }
 
         return url;
     }
@@ -166,8 +170,9 @@ public class CountryView extends CopyClipboard implements Serializable {
     public String openEditCountryDialog() {
         var url = "";
 
-        if (userSession.checkAuthorization(false, ROLE_ADMINISTRATOR))
+        if (userSession.checkAuthorization(false, ROLE_ADMINISTRATOR)) {
             url = EditCountryDialog.PAGE_INIT_URL + java.net.URLEncoder.encode(selectedObject.getCode(), java.nio.charset.StandardCharsets.UTF_8);
+        }
 
         return url;
     }
@@ -273,8 +278,9 @@ public class CountryView extends CopyClipboard implements Serializable {
         bundle = ResourceBundle.getBundle(DEFAULT_BUNDLE_NAME, userSession.getLocale());
 
         // Check if user is allowed to open this page!
-        if (!userSession.checkAuthorization(true, ROLE_ADMINISTRATOR))
+        if (!userSession.checkAuthorization(true, ROLE_ADMINISTRATOR)) {
             return;
+        }
 
 
         formTitle = bundle.getString(FORM_COUNTRYVIEW_TITLE);

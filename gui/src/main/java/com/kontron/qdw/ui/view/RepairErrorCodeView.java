@@ -58,7 +58,9 @@ public class RepairErrorCodeView extends CopyClipboard implements Serializable {
      */
     @Inject
     @Generated
-    public RepairErrorCodeView(UserSession userSession, RepairErrorCodeBoundaryService repairErrorCodeService) {
+    public RepairErrorCodeView(UserSession userSession, RepairErrorCodeBoundaryService repairErrorCodeService, NavigatorView navigatorView) {
+        navigatorView.selectNode(this.getClass().getSimpleName());
+
         this.userSession = userSession;
         this.repairErrorCodeService = repairErrorCodeService;
     }

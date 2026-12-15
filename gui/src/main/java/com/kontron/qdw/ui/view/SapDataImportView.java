@@ -14,6 +14,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.kontron.qdw.boundary.service.sapimport.SapDataImportServiceBean;
+import com.kontron.qdw.ui.NavigatorView;
 import com.kontron.qdw.ui.UserSession;
 import com.kontron.qdw.ui.view.util.CopyClipboard;
 
@@ -40,6 +41,7 @@ public class SapDataImportView extends CopyClipboard implements Serializable {
     protected transient DateTimeFormatter dateFormat;
 
     private final transient SapDataImportServiceBean importServiceBean;
+    private final NavigatorView navigatorView;
 
 
 
@@ -47,13 +49,15 @@ public class SapDataImportView extends CopyClipboard implements Serializable {
     public SapDataImportView() {
         userSession = null;
         importServiceBean = null;
+        navigatorView = null;
     }
 
     @Inject
     @Generated
-    public SapDataImportView(UserSession userSession, SapDataImportServiceBean importServiceBean) {
+    public SapDataImportView(UserSession userSession, SapDataImportServiceBean importServiceBean, NavigatorView navigatorView) {
         this.userSession = userSession;
         this.importServiceBean = importServiceBean;
+        this.navigatorView = navigatorView;
     }
 
     public void initView() {
@@ -65,6 +69,8 @@ public class SapDataImportView extends CopyClipboard implements Serializable {
         if (!userSession.checkAuthorization(true, ROLE_ADMINISTRATOR, ROLE_MAINTAINER)) {
             return;
         }
+
+        navigatorView.selectNode(this.getClass().getSimpleName());
 
 
         formTitle = bundle.getString(FORM_SAPDATAIMPORT_TITLE);

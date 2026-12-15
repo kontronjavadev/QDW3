@@ -16,6 +16,7 @@ import org.slf4j.LoggerFactory;
 
 import com.kontron.qdw.boundary.base.NotificationBoundaryService;
 import com.kontron.qdw.dto.base.NotificationUserRelDTO;
+import com.kontron.qdw.ui.NavigatorView;
 import com.kontron.qdw.ui.UserSession;
 
 import jakarta.faces.application.FacesMessage;
@@ -46,7 +47,9 @@ public class NotificationUserRelView implements Serializable {
     }
 
     @Inject
-    public NotificationUserRelView(UserSession userSession, NotificationBoundaryService notificationService) {
+    public NotificationUserRelView(UserSession userSession, NotificationBoundaryService notificationService, NavigatorView navigatorView) {
+        navigatorView.selectNode(this.getClass().getSimpleName());
+
         this.userSession = userSession;
         this.notificationService = notificationService;
     }

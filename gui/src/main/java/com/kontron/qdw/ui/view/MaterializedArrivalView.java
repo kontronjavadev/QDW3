@@ -23,6 +23,7 @@ import com.kontron.qdw.boundary.material.MaterialTypeBoundaryService;
 import com.kontron.qdw.boundary.mv.MaterializedArrivalBoundaryService;
 import com.kontron.qdw.dto.mv.MaterializedArrivalSearchDTO;
 import com.kontron.qdw.service.SavedQueryService;
+import com.kontron.qdw.ui.NavigatorView;
 import com.kontron.qdw.ui.UserSession;
 import com.kontron.qdw.ui.dialog.ViewArrivalDialog;
 import com.kontron.qdw.ui.view.util.OnCompleteHelper;
@@ -101,7 +102,10 @@ public class MaterializedArrivalView extends SuperView implements Serializable {
     @Generated
     public MaterializedArrivalView(UserSession userSession, MaterializedArrivalBoundaryService materializedArrivalService,
             MaterialBoundaryService materialService, SupplierBoundaryService supplierService, CountryBoundaryService countryService,
-            MaterialTypeBoundaryService matTypeService, MovementTypeBoundaryService mvtTypeService, SavedQueryService queryManager) {
+            MaterialTypeBoundaryService matTypeService, MovementTypeBoundaryService mvtTypeService, SavedQueryService queryManager,
+            NavigatorView navigatorView) {
+        navigatorView.selectNode(this.getClass().getSimpleName());
+
         this.userSession = userSession;
         this.materializedArrivalService = materializedArrivalService;
         this.queryManager = queryManager;

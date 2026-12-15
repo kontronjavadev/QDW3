@@ -86,10 +86,11 @@ public class MaterialNumberSetView extends SuperView implements Serializable {
     @Generated
     public MaterialNumberSetView(UserSession userSession, MaterialNumberSetBoundaryService materialNumberSetService, SavedQueryService queryManager,
             NavigatorView navigatorView) {
+        navigatorView.selectNode(this.getClass().getSimpleName());
+
         this.userSession = userSession;
         this.materialNumberSetService = materialNumberSetService;
         this.queryManager = queryManager;
-        navigatorView.selectNode(this.getClass().getSimpleName());
     }
 
 

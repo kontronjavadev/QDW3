@@ -81,7 +81,9 @@ public class MaterialRevisionView extends SuperView implements Serializable {
     @Inject
     @Generated
     public MaterialRevisionView(UserSession userSession, MaterialRevisionBoundaryService materialRevisionService,
-            MaterialBoundaryService materialService, SavedQueryService queryManager) {
+            MaterialBoundaryService materialService, SavedQueryService queryManager, NavigatorView navigatorView) {
+        navigatorView.selectNode(this.getClass().getSimpleName());
+
         this.userSession = userSession;
         this.materialRevisionService = materialRevisionService;
         this.materialService = materialService;

@@ -58,7 +58,9 @@ public class RepairLocationView extends CopyClipboard implements Serializable {
      */
     @Inject
     @Generated
-    public RepairLocationView(UserSession userSession, RepairLocationBoundaryService repairLocationService) {
+    public RepairLocationView(UserSession userSession, RepairLocationBoundaryService repairLocationService, NavigatorView navigatorView) {
+        navigatorView.selectNode(this.getClass().getSimpleName());
+
         this.userSession = userSession;
         this.repairLocationService = repairLocationService;
     }

@@ -90,7 +90,9 @@ public class SerialObjectView extends SuperView implements Serializable {
     @Inject
     @Generated
     public SerialObjectView(UserSession userSession, SerialObjectBoundaryService serialObjectService, MaterialBoundaryService materialService,
-            MaterialTypeBoundaryService matTypeService, SavedQueryService queryManager) {
+            MaterialTypeBoundaryService matTypeService, SavedQueryService queryManager, NavigatorView navigatorView) {
+        navigatorView.selectNode(this.getClass().getSimpleName());
+
         this.userSession = userSession;
         this.serialObjectService = serialObjectService;
         this.materialService = materialService;

@@ -45,6 +45,7 @@ import com.kontron.qdw.dto.mv.report.*;
 import com.kontron.qdw.dto.service.RMATypeListDTO;
 import com.kontron.qdw.dto.service.RepairErrorCodeListDTO;
 import com.kontron.qdw.service.SavedQueryService;
+import com.kontron.qdw.ui.NavigatorView;
 import com.kontron.qdw.ui.UserSession;
 import com.kontron.qdw.ui.panel.*;
 import com.kontron.qdw.ui.view.util.SuperView;
@@ -97,6 +98,7 @@ public class FieldPerfReport extends SuperView implements Serializable {
     private final transient RepairErrorCodeBoundaryService repErrorService;
 
     private final transient FieldPerfReportService reportService;
+    private final NavigatorView navigatorView;
 
     private final transient FieldPerfDetailsPanel detailsPanel;
     private final transient FieldPerfCausesPanel causesPanel;
@@ -154,6 +156,7 @@ public class FieldPerfReport extends SuperView implements Serializable {
         detailsPanel = null;
         causesPanel = null;
         partsPanel = null;
+        navigatorView = null;
     }
 
     @Inject
@@ -163,7 +166,8 @@ public class FieldPerfReport extends SuperView implements Serializable {
             MaterialTypeBoundaryService matTypeService, MaterialClassBoundaryService matClassService, PlantBoundaryService plantService,
             MaterializedServiceMessageBoundaryService servMsgService, RepairErrorCodeBoundaryService repErrorService,
             FieldPerfReportService reportService,
-            FieldPerfDetailsPanel detailsPanel, FieldPerfCausesPanel causesPanel, FieldPerfPartsPanel partsPanel) {
+            FieldPerfDetailsPanel detailsPanel, FieldPerfCausesPanel causesPanel, FieldPerfPartsPanel partsPanel,
+            NavigatorView navigatorView) {
         this.userSession = userSession;
         this.queryManager = queryManager;
 
@@ -184,6 +188,7 @@ public class FieldPerfReport extends SuperView implements Serializable {
         this.detailsPanel = detailsPanel;
         this.causesPanel = causesPanel;
         this.partsPanel = partsPanel;
+        this.navigatorView = navigatorView;
     }
 
     public void initView() {
@@ -195,6 +200,8 @@ public class FieldPerfReport extends SuperView implements Serializable {
         if (!userSession.checkAuthorization(true, ROLE_ADMINISTRATOR, ROLE_SUPERUSER, ROLE_READONLY)) {
             return;
         }
+
+        navigatorView.selectNode(this.getClass().getSimpleName());
 
 
         formTitle = bundle.getString(FORM_FIELDPERFREPORT_TITLE);

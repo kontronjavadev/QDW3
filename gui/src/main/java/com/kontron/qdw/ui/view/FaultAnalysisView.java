@@ -59,7 +59,9 @@ public class FaultAnalysisView extends CopyClipboard implements Serializable {
      */
     @Inject
     @Generated
-    public FaultAnalysisView(UserSession userSession, FaultAnalysisBoundaryService faultAnalysisService) {
+    public FaultAnalysisView(UserSession userSession, FaultAnalysisBoundaryService faultAnalysisService, NavigatorView navigatorView) {
+        navigatorView.selectNode(this.getClass().getSimpleName());
+
         this.userSession = userSession;
         this.faultAnalysisService = faultAnalysisService;
     }

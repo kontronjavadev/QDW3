@@ -96,7 +96,9 @@ public class X2MessageView extends SuperView implements Serializable {
     public X2MessageView(UserSession userSession, X2MessageBoundaryService x2MessageService, MaterialBoundaryService materialService,
             RepairStateBoundaryService repairStateService, RepairTaskBoundaryService repairTaskService,
             FaultAnalysisBoundaryService faultAnalysisService, RepairErrorCodeBoundaryService repairErrorCodeService,
-            SavedQueryService queryManager) {
+            SavedQueryService queryManager, NavigatorView navigatorView) {
+        navigatorView.selectNode(this.getClass().getSimpleName());
+
         this.userSession = userSession;
         this.x2MessageService = x2MessageService;
         this.materialService = materialService;

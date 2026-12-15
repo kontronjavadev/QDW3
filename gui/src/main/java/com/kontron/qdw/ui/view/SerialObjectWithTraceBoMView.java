@@ -21,6 +21,7 @@ import com.kontron.qdw.boundary.material.MaterialTypeBoundaryService;
 import com.kontron.qdw.boundary.mv.MaterializedArrivalShipmentBoundaryService;
 import com.kontron.qdw.dto.mv.MaterializedArrivalShipmentSerObjTBoMSearchDTO;
 import com.kontron.qdw.service.SavedQueryService;
+import com.kontron.qdw.ui.NavigatorView;
 import com.kontron.qdw.ui.UserSession;
 import com.kontron.qdw.ui.dialog.CompareTraceBoMDialog;
 import com.kontron.qdw.ui.dialog.AssemblyCheckDialog;
@@ -111,7 +112,9 @@ public class SerialObjectWithTraceBoMView extends SuperView implements Serializa
     @Generated
     public SerialObjectWithTraceBoMView(UserSession userSession, MaterializedArrivalShipmentBoundaryService materializedArrivalShipmentService,
             SupplierBoundaryService supplierService, MaterialBoundaryService materialService, MaterialTypeBoundaryService matTypeService,
-            SavedQueryService queryManager) {
+            SavedQueryService queryManager, NavigatorView navigatorView) {
+        navigatorView.selectNode(this.getClass().getSimpleName());
+
         this.userSession = userSession;
         this.materializedArrivalShipmentService = materializedArrivalShipmentService;
         this.supplierService = supplierService;

@@ -58,7 +58,9 @@ public class RMATypeView extends CopyClipboard implements Serializable {
      */
     @Inject
     @Generated
-    public RMATypeView(UserSession userSession, RMATypeBoundaryService rMATypeService) {
+    public RMATypeView(UserSession userSession, RMATypeBoundaryService rMATypeService, NavigatorView navigatorView) {
+        navigatorView.selectNode(this.getClass().getSimpleName());
+
         this.userSession = userSession;
         this.rMATypeService = rMATypeService;
     }

@@ -58,7 +58,9 @@ public class BusinessUnitView extends CopyClipboard implements Serializable {
      */
     @Inject
     @Generated
-    public BusinessUnitView(UserSession userSession, BusinessUnitBoundaryService businessUnitService) {
+    public BusinessUnitView(UserSession userSession, BusinessUnitBoundaryService businessUnitService, NavigatorView navigatorView) {
+        navigatorView.selectNode(this.getClass().getSimpleName());
+
         this.userSession = userSession;
         this.businessUnitService = businessUnitService;
     }
@@ -137,8 +139,9 @@ public class BusinessUnitView extends CopyClipboard implements Serializable {
             return "";
         }
 
-        if (userSession.checkAuthorization(false, ROLE_ADMINISTRATOR))
+        if (userSession.checkAuthorization(false, ROLE_ADMINISTRATOR)) {
             url = EditBusinessUnitDialog.PAGE_INIT_URL + java.net.URLEncoder.encode(newId, java.nio.charset.StandardCharsets.UTF_8);
+        }
 
         userSession.setLastPage(getCurrentPageURL());
         return url;
@@ -152,9 +155,10 @@ public class BusinessUnitView extends CopyClipboard implements Serializable {
     public String openEditBusinessUnitDialog() {
         var url = "";
 
-        if (userSession.checkAuthorization(false, ROLE_ADMINISTRATOR))
+        if (userSession.checkAuthorization(false, ROLE_ADMINISTRATOR)) {
             url = EditBusinessUnitDialog.PAGE_INIT_URL
                     + java.net.URLEncoder.encode(selectedObject.getCode(), java.nio.charset.StandardCharsets.UTF_8);
+        }
 
         return url;
     }
@@ -167,8 +171,9 @@ public class BusinessUnitView extends CopyClipboard implements Serializable {
     public String openCreateNewBusinessUnitDialog() {
         var url = "";
 
-        if (userSession.checkAuthorization(false, ROLE_ADMINISTRATOR))
+        if (userSession.checkAuthorization(false, ROLE_ADMINISTRATOR)) {
             url = CreateNewBusinessUnitDialog.PAGE_INIT_URL;
+        }
 
         return url;
     }
@@ -269,8 +274,9 @@ public class BusinessUnitView extends CopyClipboard implements Serializable {
         bundle = ResourceBundle.getBundle(DEFAULT_BUNDLE_NAME, userSession.getLocale());
 
         // Check if user is allowed to open this page!
-        if (!userSession.checkAuthorization(true, ROLE_ADMINISTRATOR))
+        if (!userSession.checkAuthorization(true, ROLE_ADMINISTRATOR)) {
             return;
+        }
 
 
         formTitle = bundle.getString(FORM_BUSINESSUNITVIEW_TITLE);

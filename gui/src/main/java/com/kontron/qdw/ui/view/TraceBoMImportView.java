@@ -19,6 +19,7 @@ import org.slf4j.LoggerFactory;
 
 import com.kontron.qdw.boundary.service.tracebomimport.TraceBoMImportServiceBean;
 import com.kontron.qdw.boundary.util.Constants;
+import com.kontron.qdw.ui.NavigatorView;
 import com.kontron.qdw.ui.UserSession;
 import com.kontron.qdw.ui.view.util.CopyClipboard;
 
@@ -45,6 +46,7 @@ public class TraceBoMImportView extends CopyClipboard implements Serializable {
     protected transient DateTimeFormatter dateFormat;
 
     private final transient TraceBoMImportServiceBean importServiceBean;
+    private final NavigatorView navigatorView;
 
     private List<String> folders = new ArrayList<>();
     private List<String> selectedFolders = new ArrayList<>();
@@ -54,13 +56,15 @@ public class TraceBoMImportView extends CopyClipboard implements Serializable {
     public TraceBoMImportView() {
         userSession = null;
         importServiceBean = null;
+        navigatorView = null;
     }
 
     @Inject
     @Generated
-    public TraceBoMImportView(UserSession userSession, TraceBoMImportServiceBean importServiceBean) {
+    public TraceBoMImportView(UserSession userSession, TraceBoMImportServiceBean importServiceBean, NavigatorView navigatorView) {
         this.userSession = userSession;
         this.importServiceBean = importServiceBean;
+        this.navigatorView = navigatorView;
     }
 
     public void initView() {
@@ -72,6 +76,8 @@ public class TraceBoMImportView extends CopyClipboard implements Serializable {
         if (!userSession.checkAuthorization(true, ROLE_ADMINISTRATOR, ROLE_MAINTAINER)) {
             return;
         }
+
+        navigatorView.selectNode(this.getClass().getSimpleName());
 
 
         formTitle = bundle.getString(FORM_TRACEBOMIMPORT_TITLE);

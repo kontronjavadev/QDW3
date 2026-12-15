@@ -16,6 +16,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.kontron.qdw.boundary.service.rebuild.RebuildServiceBean;
+import com.kontron.qdw.ui.NavigatorView;
 import com.kontron.qdw.ui.UserSession;
 import com.kontron.qdw.ui.view.util.CopyClipboard;
 
@@ -42,6 +43,7 @@ public class RebuildView extends CopyClipboard implements Serializable {
     protected transient DateTimeFormatter dateFormat;
 
     private final transient RebuildServiceBean rebuildServiceBean;
+    private final NavigatorView navigatorView;
 
 
 
@@ -49,13 +51,15 @@ public class RebuildView extends CopyClipboard implements Serializable {
     public RebuildView() {
         userSession = null;
         rebuildServiceBean = null;
+        navigatorView = null;
     }
 
     @Inject
     @Generated
-    public RebuildView(UserSession userSession, RebuildServiceBean importServiceBean) {
+    public RebuildView(UserSession userSession, RebuildServiceBean importServiceBean, NavigatorView navigatorView) {
         this.userSession = userSession;
         this.rebuildServiceBean = importServiceBean;
+        this.navigatorView = navigatorView;
     }
 
     public void initView() {
@@ -67,6 +71,8 @@ public class RebuildView extends CopyClipboard implements Serializable {
         if (!userSession.checkAuthorization(true, ROLE_ADMINISTRATOR, ROLE_MAINTAINER)) {
             return;
         }
+
+        navigatorView.selectNode(this.getClass().getSimpleName());
 
 
         formTitle = bundle.getString(FORM_REBUILD_TITLE);

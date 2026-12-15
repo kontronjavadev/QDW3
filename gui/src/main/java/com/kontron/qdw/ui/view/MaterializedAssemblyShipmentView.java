@@ -103,7 +103,9 @@ public class MaterializedAssemblyShipmentView extends SuperView implements Seria
     public MaterializedAssemblyShipmentView(UserSession userSession, MaterializedAssemblyShipmentBoundaryService materializedAssemblyShipmentService,
             MaterialBoundaryService materialService, SupplierBoundaryService supplierService, CountryBoundaryService countryService,
             MaterialTypeBoundaryService matTypeService, MovementTypeBoundaryService mvtTypeService, CustomerBoundaryService customerService,
-            SavedQueryService queryManager) {
+            SavedQueryService queryManager, NavigatorView navigatorView) {
+        navigatorView.selectNode(this.getClass().getSimpleName());
+
         this.userSession = userSession;
         this.materializedAssemblyShipmentService = materializedAssemblyShipmentService;
         this.queryManager = queryManager;

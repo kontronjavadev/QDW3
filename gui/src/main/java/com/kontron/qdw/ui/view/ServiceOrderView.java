@@ -87,7 +87,9 @@ public class ServiceOrderView extends SuperView implements Serializable {
     @Inject
     @Generated
     public ServiceOrderView(UserSession userSession, ServiceOrderBoundaryService serviceOrderService, CustomerBoundaryService customerService,
-            SupplierBoundaryService supplierService, SavedQueryService queryManager) {
+            SupplierBoundaryService supplierService, SavedQueryService queryManager, NavigatorView navigatorView) {
+        navigatorView.selectNode(this.getClass().getSimpleName());
+
         this.userSession = userSession;
         this.serviceOrderService = serviceOrderService;
         this.customerService = customerService;

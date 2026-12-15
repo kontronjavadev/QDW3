@@ -16,6 +16,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.kontron.qdw.boundary.service.repairimport.RepairImportServiceBean;
+import com.kontron.qdw.ui.NavigatorView;
 import com.kontron.qdw.ui.UserSession;
 import com.kontron.qdw.ui.view.util.CopyClipboard;
 
@@ -42,6 +43,7 @@ public class RepairImportView extends CopyClipboard implements Serializable {
     protected transient DateTimeFormatter dateFormat;
 
     private final transient RepairImportServiceBean importServiceBean;
+    private final NavigatorView navigatorView;
 
 
 
@@ -49,13 +51,15 @@ public class RepairImportView extends CopyClipboard implements Serializable {
     public RepairImportView() {
         userSession = null;
         importServiceBean = null;
+        navigatorView = null;
     }
 
     @Inject
     @Generated
-    public RepairImportView(UserSession userSession, RepairImportServiceBean importServiceBean) {
+    public RepairImportView(UserSession userSession, RepairImportServiceBean importServiceBean, NavigatorView navigatorView) {
         this.userSession = userSession;
         this.importServiceBean = importServiceBean;
+        this.navigatorView = navigatorView;
     }
 
     public void initView() {
@@ -67,6 +71,8 @@ public class RepairImportView extends CopyClipboard implements Serializable {
         if (!userSession.checkAuthorization(true, ROLE_ADMINISTRATOR, ROLE_MAINTAINER)) {
             return;
         }
+
+        navigatorView.selectNode(this.getClass().getSimpleName());
 
 
         formTitle = bundle.getString(FORM_REPAIRIMPORT_TITLE);

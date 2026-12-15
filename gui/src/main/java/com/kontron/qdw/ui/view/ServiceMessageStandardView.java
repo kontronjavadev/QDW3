@@ -118,7 +118,9 @@ public class ServiceMessageStandardView extends SuperView implements Serializabl
             RepairStateBoundaryService repairStateService, RepairErrorCodeBoundaryService repairErrorCodeService,
             RepairServiceBoundaryService repairServiceService, SupplierBoundaryService supplierService,
             FaultAnalysisBoundaryService faultAnalysisService, MaterialTypeBoundaryService matTypeService, RMATypeBoundaryService rMATypeService,
-            RepairTaskBoundaryService repairTaskService, SavedQueryService queryManager) {
+            RepairTaskBoundaryService repairTaskService, SavedQueryService queryManager, NavigatorView navigatorView) {
+        navigatorView.selectNode(this.getClass().getSimpleName());
+
         this.userSession = userSession;
         this.serviceMessageService = serviceMessageService;
         this.customerService = customerService;

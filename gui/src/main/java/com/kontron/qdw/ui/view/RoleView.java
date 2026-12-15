@@ -57,7 +57,9 @@ public class RoleView extends CopyClipboard implements Serializable {
      */
     @Inject
     @Generated
-    public RoleView(UserSession userSession, RoleBoundaryService roleService) {
+    public RoleView(UserSession userSession, RoleBoundaryService roleService, NavigatorView navigatorView) {
+        navigatorView.selectNode(this.getClass().getSimpleName());
+
         this.userSession = userSession;
         this.roleService = roleService;
     }
@@ -145,8 +147,9 @@ public class RoleView extends CopyClipboard implements Serializable {
     public String openCreateNewRoleDialog() {
         var url = "";
 
-        if (userSession.checkAuthorization(false, ROLE_ADMINISTRATOR))
+        if (userSession.checkAuthorization(false, ROLE_ADMINISTRATOR)) {
             url = CreateNewRoleDialog.PAGE_INIT_URL;
+        }
 
         return url;
     }
@@ -159,8 +162,9 @@ public class RoleView extends CopyClipboard implements Serializable {
     public String openViewRoleDialog() {
         var url = "";
 
-        if (userSession.checkAuthorization(false, ROLE_ADMINISTRATOR, ROLE_USER_ADMINISTRATOR))
+        if (userSession.checkAuthorization(false, ROLE_ADMINISTRATOR, ROLE_USER_ADMINISTRATOR)) {
             url = ViewRoleDialog.PAGE_INIT_URL + selectedObject.getId();
+        }
 
         return url;
     }
@@ -236,8 +240,9 @@ public class RoleView extends CopyClipboard implements Serializable {
         bundle = ResourceBundle.getBundle(DEFAULT_BUNDLE_NAME, userSession.getLocale());
 
         // Check if user is allowed to open this page!
-        if (!userSession.checkAuthorization(true, ROLE_ADMINISTRATOR, ROLE_USER_ADMINISTRATOR))
+        if (!userSession.checkAuthorization(true, ROLE_ADMINISTRATOR, ROLE_USER_ADMINISTRATOR)) {
             return;
+        }
 
 
         formTitle = bundle.getString(FORM_ROLEVIEW_TITLE);

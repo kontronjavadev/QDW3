@@ -58,7 +58,9 @@ public class MovementTypeView extends CopyClipboard implements Serializable {
      */
     @Inject
     @Generated
-    public MovementTypeView(UserSession userSession, MovementTypeBoundaryService movementTypeService) {
+    public MovementTypeView(UserSession userSession, MovementTypeBoundaryService movementTypeService, NavigatorView navigatorView) {
+        navigatorView.selectNode(this.getClass().getSimpleName());
+
         this.userSession = userSession;
         this.movementTypeService = movementTypeService;
     }
@@ -137,8 +139,9 @@ public class MovementTypeView extends CopyClipboard implements Serializable {
             return "";
         }
 
-        if (userSession.checkAuthorization(false, ROLE_ADMINISTRATOR))
+        if (userSession.checkAuthorization(false, ROLE_ADMINISTRATOR)) {
             url = EditMovementTypeDialog.PAGE_INIT_URL + java.net.URLEncoder.encode(newId, java.nio.charset.StandardCharsets.UTF_8);
+        }
 
         userSession.setLastPage(getCurrentPageURL());
         return url;
@@ -152,8 +155,9 @@ public class MovementTypeView extends CopyClipboard implements Serializable {
     public String openCreateNewMovementTypeDialog() {
         var url = "";
 
-        if (userSession.checkAuthorization(false, ROLE_ADMINISTRATOR))
+        if (userSession.checkAuthorization(false, ROLE_ADMINISTRATOR)) {
             url = CreateNewMovementTypeDialog.PAGE_INIT_URL;
+        }
 
         return url;
     }
@@ -166,9 +170,10 @@ public class MovementTypeView extends CopyClipboard implements Serializable {
     public String openEditMovementTypeDialog() {
         var url = "";
 
-        if (userSession.checkAuthorization(false, ROLE_ADMINISTRATOR))
+        if (userSession.checkAuthorization(false, ROLE_ADMINISTRATOR)) {
             url = EditMovementTypeDialog.PAGE_INIT_URL
                     + java.net.URLEncoder.encode(selectedObject.getCode(), java.nio.charset.StandardCharsets.UTF_8);
+        }
 
         return url;
     }
@@ -269,8 +274,9 @@ public class MovementTypeView extends CopyClipboard implements Serializable {
         bundle = ResourceBundle.getBundle(DEFAULT_BUNDLE_NAME, userSession.getLocale());
 
         // Check if user is allowed to open this page!
-        if (!userSession.checkAuthorization(true, ROLE_ADMINISTRATOR))
+        if (!userSession.checkAuthorization(true, ROLE_ADMINISTRATOR)) {
             return;
+        }
 
 
         formTitle = bundle.getString(FORM_MOVEMENTTYPEVIEW_TITLE);

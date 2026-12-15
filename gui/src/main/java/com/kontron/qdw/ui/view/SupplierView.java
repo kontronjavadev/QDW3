@@ -81,7 +81,9 @@ public class SupplierView extends SuperView implements Serializable {
     @Inject
     @Generated
     public SupplierView(UserSession userSession, SupplierBoundaryService supplierService, CountryBoundaryService countryService,
-            SavedQueryService queryManager) {
+            SavedQueryService queryManager, NavigatorView navigatorView) {
+        navigatorView.selectNode(this.getClass().getSimpleName());
+
         this.userSession = userSession;
         this.supplierService = supplierService;
         this.countryService = countryService;

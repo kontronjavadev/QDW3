@@ -22,6 +22,7 @@ import com.kontron.qdw.boundary.material.MaterialTypeBoundaryService;
 import com.kontron.qdw.boundary.serial.ShipmentBoundaryService;
 import com.kontron.qdw.dto.serial.ShipmentSearchDTO;
 import com.kontron.qdw.service.SavedQueryService;
+import com.kontron.qdw.ui.NavigatorView;
 import com.kontron.qdw.ui.UserSession;
 import com.kontron.qdw.ui.dialog.ViewShipmentDialog;
 import com.kontron.qdw.ui.view.util.OnCompleteHelper;
@@ -111,7 +112,9 @@ public class ShipmentView extends SuperView implements Serializable {
     @Generated
     public ShipmentView(UserSession userSession, ShipmentBoundaryService shipmentService, CustomerBoundaryService customerService,
             MaterialBoundaryService materialService, MaterialTypeBoundaryService matTypeService, MovementTypeBoundaryService mvtTypeService,
-            SavedQueryService queryManager) {
+            SavedQueryService queryManager, NavigatorView navigatorView) {
+        navigatorView.selectNode(this.getClass().getSimpleName());
+
         this.userSession = userSession;
         this.shipmentService = shipmentService;
         this.customerService = customerService;

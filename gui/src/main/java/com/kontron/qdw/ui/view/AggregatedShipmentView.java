@@ -86,7 +86,10 @@ public class AggregatedShipmentView extends SuperView implements Serializable {
     @Inject
     @Generated
     public AggregatedShipmentView(UserSession userSession, AggregatedShipmentBoundaryService aggregatedShipmentService,
-            CountryBoundaryService countryService, MaterialBoundaryService materialService, SavedQueryService queryManager) {
+            CountryBoundaryService countryService, MaterialBoundaryService materialService, SavedQueryService queryManager,
+            NavigatorView navigatorView) {
+        navigatorView.selectNode(this.getClass().getSimpleName());
+
         this.userSession = userSession;
         this.aggregatedShipmentService = aggregatedShipmentService;
         this.countryService = countryService;

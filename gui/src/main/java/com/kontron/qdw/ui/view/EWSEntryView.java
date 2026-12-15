@@ -82,7 +82,9 @@ public class EWSEntryView extends SuperView implements Serializable {
     @Inject
     @Generated
     public EWSEntryView(UserSession userSession, EWSEntryBoundaryService eWSEntryService, MaterialBoundaryService materialService,
-            SavedQueryService queryManager) {
+            SavedQueryService queryManager, NavigatorView navigatorView) {
+        navigatorView.selectNode(this.getClass().getSimpleName());
+
         this.userSession = userSession;
         this.eWSEntryService = eWSEntryService;
         this.materialService = materialService;

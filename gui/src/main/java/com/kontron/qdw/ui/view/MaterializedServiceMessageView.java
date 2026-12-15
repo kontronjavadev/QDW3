@@ -29,6 +29,7 @@ import com.kontron.qdw.boundary.service.RepairTaskBoundaryService;
 import com.kontron.qdw.domain.mv.ServiceOrderType;
 import com.kontron.qdw.dto.mv.MaterializedServiceMessageSearchDTO;
 import com.kontron.qdw.service.SavedQueryService;
+import com.kontron.qdw.ui.NavigatorView;
 import com.kontron.qdw.ui.UserSession;
 import com.kontron.qdw.ui.dialog.ViewServiceMessageDialog;
 import com.kontron.qdw.ui.view.util.OnCompleteHelper;
@@ -118,7 +119,10 @@ public class MaterializedServiceMessageView extends SuperView implements Seriali
             SavedQueryService queryManager, FaultAnalysisBoundaryService faultAnalysisService, RMATypeBoundaryService rMATypeService,
             RepairErrorCodeBoundaryService repairErrorCodeService, RepairTaskBoundaryService repairTaskService,
             RepairStateBoundaryService repairStateService, CountryBoundaryService countryService, CustomerBoundaryService customerBoundaryService,
-            SupplierBoundaryService supplierService, MaterialBoundaryService materialService, MaterialTypeBoundaryService matTypeService) {
+            SupplierBoundaryService supplierService, MaterialBoundaryService materialService, MaterialTypeBoundaryService matTypeService,
+            NavigatorView navigatorView) {
+        navigatorView.selectNode(this.getClass().getSimpleName());
+
         this.userSession = userSession;
         this.materializedServiceMessageService = materializedServiceMessageService;
         this.queryManager = queryManager;

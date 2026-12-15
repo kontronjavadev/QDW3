@@ -86,7 +86,10 @@ public class AggregatedArrivalView extends SuperView implements Serializable {
     @Inject
     @Generated
     public AggregatedArrivalView(UserSession userSession, AggregatedArrivalBoundaryService aggregatedArrivalService,
-            CountryBoundaryService countryService, MaterialBoundaryService materialService, SavedQueryService queryManager) {
+            CountryBoundaryService countryService, MaterialBoundaryService materialService, SavedQueryService queryManager,
+            NavigatorView navigatorView) {
+        navigatorView.selectNode(this.getClass().getSimpleName());
+
         this.userSession = userSession;
         this.aggregatedArrivalService = aggregatedArrivalService;
         this.countryService = countryService;

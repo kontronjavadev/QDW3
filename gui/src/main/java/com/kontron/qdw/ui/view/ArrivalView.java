@@ -89,7 +89,9 @@ public class ArrivalView extends SuperView implements Serializable {
     @Inject
     @Generated
     public ArrivalView(UserSession userSession, ArrivalBoundaryService arrivalService, SupplierBoundaryService supplierService,
-            MaterialBoundaryService materialService, SavedQueryService queryManager) {
+            MaterialBoundaryService materialService, SavedQueryService queryManager, NavigatorView navigatorView) {
+        navigatorView.selectNode(this.getClass().getSimpleName());
+
         this.userSession = userSession;
         this.arrivalService = arrivalService;
         this.supplierService = supplierService;

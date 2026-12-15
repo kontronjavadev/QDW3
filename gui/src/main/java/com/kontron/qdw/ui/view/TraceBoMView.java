@@ -88,7 +88,9 @@ public class TraceBoMView extends SuperView implements Serializable {
     @Inject
     @Generated
     public TraceBoMView(UserSession userSession, TraceBoMBoundaryService traceBoMService, MaterialBoundaryService materialService,
-            SupplierBoundaryService supplierService, SavedQueryService queryManager) {
+            SupplierBoundaryService supplierService, SavedQueryService queryManager, NavigatorView navigatorView) {
+        navigatorView.selectNode(this.getClass().getSimpleName());
+
         this.userSession = userSession;
         this.traceBoMService = traceBoMService;
         this.materialService = materialService;
