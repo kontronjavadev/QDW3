@@ -23,7 +23,7 @@ public class NavigatorView implements Serializable {
     @Generated
     private static final long serialVersionUID = 1L;
     @Generated
-    private transient TreeNode<String> root;
+    private transient DefaultTreeNode<String> root;
     @Generated
     private final UserSession userSession;
     @Generated
@@ -375,8 +375,34 @@ public class NavigatorView implements Serializable {
      * @return the root element of the tree
      */
     @Generated
-    public TreeNode<String> getRoot() {
+    public DefaultTreeNode<String> getRoot() {
         return root;
+    }
+
+    public void selectNode(String className) {
+        selectNodeRecursive(root, "/qdw/view/" + className + ".jsf");
+    }
+
+    private boolean selectNodeRecursive(DefaultTreeNode<?> parentNode, String link) {
+        // Auswahl im tree neu setzen (Primefaces verwaltet das selbst und bezieht sich nicht auf den selectedNode, also müssen wir es im tree setzen)
+        boolean isParentExpanded = false;
+        for (TreeNode<?> child : parentNode.getChildren()) {
+            @SuppressWarnings("unchecked")
+            DefaultTreeNode<TreeNavigatorItem> childNode = (DefaultTreeNode<TreeNavigatorItem>) child;
+
+            // node#data#link ist null bei Ordnern
+            boolean isNodeSelected = link.equals(childNode.getData().getLink());
+            isParentExpanded |= isNodeSelected;
+            child.setSelected(isNodeSelected);
+            if (child.getChildCount() > 0) {
+                isParentExpanded |= selectNodeRecursive(childNode, link);
+            }
+        }
+
+        if (isParentExpanded) {
+            parentNode.setExpanded(true);
+        }
+        return isParentExpanded;
     }
 
 }

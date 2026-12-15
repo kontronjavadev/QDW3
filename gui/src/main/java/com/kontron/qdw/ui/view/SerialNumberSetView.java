@@ -8,7 +8,7 @@ import java.lang.invoke.MethodHandles;
 import java.text.DecimalFormatSymbols;
 import java.util.*;
 
-import org.primefaces.model.*;
+import org.primefaces.model.DualListModel;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -31,7 +31,6 @@ import net.sourceforge.jbizmo.commons.search.dto.SearchDTO;
 import net.sourceforge.jbizmo.commons.search.dto.SearchFieldDataTypeEnum;
 import net.sourceforge.jbizmo.commons.webclient.primefaces.search.JSFSearchFieldDTO;
 import net.sourceforge.jbizmo.commons.webclient.primefaces.search.SearchInputFieldValidationException;
-import net.sourceforge.jbizmo.commons.webclient.primefaces.tree.TreeNavigatorItem;
 import net.sourceforge.jbizmo.commons.webclient.primefaces.util.MessageUtil;
 
 @Named("serialNumberSetView")
@@ -66,7 +65,6 @@ public class SerialNumberSetView extends SuperView implements Serializable {
     @Generated
     private String selectedSavedQuery;
     private boolean back;
-    private final NavigatorView navigatorView;
 
     /**
      * Default constructor
@@ -75,7 +73,6 @@ public class SerialNumberSetView extends SuperView implements Serializable {
     public SerialNumberSetView() {
         userSession = null;
         serialNumberSetService = null;
-        navigatorView = null;
         queryManager = null;
     }
 
@@ -87,12 +84,12 @@ public class SerialNumberSetView extends SuperView implements Serializable {
      */
     @Inject
     @Generated
-    public SerialNumberSetView(UserSession userSession, SerialNumberSetBoundaryService serialNumberSetService, NavigatorView navigatorView,
-            SavedQueryService queryManager) {
+    public SerialNumberSetView(UserSession userSession, SerialNumberSetBoundaryService serialNumberSetService, SavedQueryService queryManager,
+            NavigatorView navigatorView) {
         this.userSession = userSession;
         this.serialNumberSetService = serialNumberSetService;
-        this.navigatorView = navigatorView;
         this.queryManager = queryManager;
+        navigatorView.selectNode(this.getClass().getSimpleName());
     }
 
 
@@ -109,25 +106,6 @@ public class SerialNumberSetView extends SuperView implements Serializable {
         // Check if user is allowed to open this page!
         if (!userSession.checkAuthorization(true, ROLE_ADMINISTRATOR, ROLE_READONLY, ROLE_SUPERUSER)) {
             return;
-        }
-
-        TreeNode<String> root = navigatorView.getRoot();
-        for (TreeNode<String> tn : root.getChildren()) {
-            @SuppressWarnings({ "unchecked", "rawtypes" })
-            DefaultTreeNode<TreeNavigatorItem> node = (DefaultTreeNode) tn;
-            TreeNavigatorItem data = node.getData();
-            if (data.getName().equals("Service")) {
-                node.setExpanded(true);
-
-                // for (TreeNode<TreeNavigatorItem> tn2 : node.getChildren()) {
-                // @SuppressWarnings({ "unchecked", "rawtypes" })
-                // DefaultTreeNode<TreeNavigatorItem> node2 = (DefaultTreeNode) tn2;
-                // TreeNavigatorItem data2 = node2.getData();
-                // if (data2.getName().equals("Serial number sets")) {
-                // node2.setSelected(true);
-                // }
-                // }
-            }
         }
 
 
