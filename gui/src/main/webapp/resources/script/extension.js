@@ -251,6 +251,24 @@ document.addEventListener("DOMContentLoaded", function() {
 
 
 // Globale Hilfsfunktion für PrimeFaces Token-Tooltips bei Mehrfach-Autocomplete
+function applyInitialTooltips(initialTooltips, fieldId) {
+	// Falls kein JSON übergeben wurde (leeres Objekt), direkt abbrechen
+	if (!initialTooltips || Object.keys(initialTooltips).length === 0) {
+		return;
+	}
+	
+	// Sucht alle Tokens für das exakt übergebene Feld
+	document.querySelectorAll('[id$="' + fieldId + '"] .ui-autocomplete-token-label').forEach(function(span) {
+		const code = span.textContent.trim();
+
+	if (initialTooltips[code]) {
+		const token = span.parentElement;
+		token.classList.add('pf-tooltip-target');
+		token.setAttribute('data-title', initialTooltips[code]);
+	}
+	});
+}
+
 function addTooltipToToken(fieldId, tokenCode, tooltipText) {
     setTimeout(function() {
         document.querySelectorAll('[id$="' + fieldId + '"] .ui-autocomplete-token-label').forEach(function(span) {

@@ -276,6 +276,8 @@ public class FieldPerfReport extends SuperView implements Serializable {
             // weist den Browser an, sofort auf den Haupt-Tab (Index 0) zu wechseln
             PrimeFaces.current().executeScript("PF('tabview2Widget').select(0);");
             tabIndex = 0;
+
+            refreshTooltips();
         }
         catch (final Exception e) {
             logger.error("Error while executing report!", e);
@@ -801,6 +803,11 @@ public class FieldPerfReport extends SuperView implements Serializable {
         return json.toString();
     }
 
+    private void refreshTooltips() {
+        PrimeFaces.current().executeScript("applyInitialTooltips(" + getPreloadedCustomerTooltipsJson() + ", 'fi_cust');");
+        PrimeFaces.current().executeScript("applyInitialTooltips(" + getPreloadedSupplierTooltipsJson() + ", 'fi_supp');");
+    }
+
 
 
     /**
@@ -946,6 +953,8 @@ public class FieldPerfReport extends SuperView implements Serializable {
         logger.debug("Use saved query");
 
         reportSearchObj = queryManager.getSavedQueryTyped(userSession.getPrincipal().getId(), VIEW_ID, selectedSavedQuery);
+
+        refreshTooltips();
 
         loadedSavedQuery = selectedSavedQuery;
         selectedSavedQuery = null;
