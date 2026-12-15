@@ -85,11 +85,6 @@ public class CreateNewMaterialNumberSetDialog implements Serializable {
 
 
 
-    /** getAsObject() des Converters ruft diese Methode auf, um nicht für jeden Eintrag eine DB-Abfrage machen zu müssen. */
-    public MaterialListDTO getMatDtoFromCache(String submittedValue) {
-        return materialCache.get(submittedValue);
-    }
-
     /**
      * Perform filter operation
      */
@@ -113,6 +108,11 @@ public class CreateNewMaterialNumberSetDialog implements Serializable {
             logger.error("Error while fetching data for list field 'listMaterials'!", e);
             materialsList = new DualListModel<>(Collections.emptyList(), selectedMaterials);
         }
+    }
+
+    /** getAsObject() des Converters ruft diese Methode auf, um nicht für jeden Eintrag eine DB-Abfrage machen zu müssen. */
+    public MaterialListDTO getMatDtoFromCache(String submittedValue) {
+        return materialCache.get(submittedValue);
     }
 
 

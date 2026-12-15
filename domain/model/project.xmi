@@ -14336,7 +14336,7 @@
     <fields name="txtVersion" rowIndex="4" visible="false" label="Version" readonly="true" width="120" dTOAttribute="/675/@attributes.4"/>
   </net.sourceforge.jbizmo.model.client:FormPanel>
   <net.sourceforge.jbizmo.model.client:FormPanel name="panSerialObjects" rowIndex="2" label="Serial objects" form="/672">
-    <fields name="listSerialObjects" label="Serial objects" fieldType="SEARCHABLE_LIST" width="120" dTOAttribute="/675/@attributes.5"/>
+    <fields name="listSerialObjects" label="Serial numbers" fieldType="SEARCHABLE_LIST" width="120" dTOAttribute="/675/@attributes.5"/>
   </net.sourceforge.jbizmo.model.client:FormPanel>
   <net.sourceforge.jbizmo.model.dto:DTOBean name="SerialNumberSetCreateDTO" comment="Data transfer object for serial number set objects" namespace="/110" standardConversion="true">
     <domainObject href="package-material.xmi#//@domainObjects.7"/>
@@ -14374,7 +14374,7 @@
     <fields name="txtVersion" rowIndex="3" label="Version" readonly="true" width="120" dTOAttribute="/680/@attributes.5"/>
   </net.sourceforge.jbizmo.model.client:FormPanel>
   <net.sourceforge.jbizmo.model.client:FormPanel name="panSerialObjects" rowIndex="2" label="Serial objects" form="/676">
-    <fields name="listSerialObjects" label="Serial objects" fieldType="SEARCHABLE_LIST" width="120" dTOAttribute="/680/@attributes.6"/>
+    <fields name="listSerialObjects" label="Serial numbers" fieldType="SEARCHABLE_LIST" width="120" dTOAttribute="/680/@attributes.6"/>
   </net.sourceforge.jbizmo.model.client:FormPanel>
   <net.sourceforge.jbizmo.model.dto:DTOBean name="SerialNumberSetUpdateDTO" comment="Data transfer object for serial number set objects" namespace="/110" standardConversion="true">
     <domainObject href="package-material.xmi#//@domainObjects.7"/>

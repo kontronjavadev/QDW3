@@ -87,9 +87,56 @@ public class EditMaterialNumberSetDialog implements Serializable {
 
 
 
-    /** getAsObject() des Converters ruft diese Methode auf, um nicht für jeden Eintrag eine DB-Abfrage machen zu müssen. */
-    public MaterialListDTO getMatDtoFromCache(String submittedValue) {
-        return materialCache.get(submittedValue);
+    /**
+     * Initialize dialog
+     */
+    @Customized
+    public void initView() {
+        logger.debug("Initialize dialog");
+
+        bundle = ResourceBundle.getBundle(DEFAULT_BUNDLE_NAME, userSession.getLocale());
+
+        // Check if user is allowed to open this page!
+        if (!userSession.checkAuthorization(true, ROLE_ADMINISTRATOR, ROLE_READONLY, ROLE_SUPERUSER)) {
+            return;
+        }
+
+
+        try {
+            logger.debug("Fetch data for object with id '{}'", selectedObjectId);
+
+            materialNumberSet = materialNumberSetService.getMaterialNumberSetForUpdate(selectedObjectId);
+
+            final var materialsSourceList = new ArrayList<MaterialListDTO>();
+            final ArrayList<MaterialListDTO> materialsTargetList = new ArrayList<>(materialNumberSet.getMaterials());
+            materialsTargetList.sort(Comparator.comparing(MaterialListDTO::getMaterialNumber));
+
+            materialsList = new DualListModel<>(materialsSourceList, materialsTargetList);
+            materialCache.clear();
+            materialCache.putAll(materialsTargetList.stream()
+                    .collect(Collectors.toMap(MaterialListDTO::getMaterialNumber, Function.identity())));
+
+
+            formTitle = bundle.getString(FORM_EDITMATERIALNUMBERSETDIALOG_TITLE) + " '" + selectedObjectId + "'";
+
+            logger.debug("Dialog initialization finished");
+        }
+        catch (final Exception e) {
+            logger.error("Dialog initialization failed!", e);
+
+            final FacesContext facesContext = FacesContext.getCurrentInstance();
+
+            try {
+                final String errorMessage = bundle.getString(DIALOG_INIT_FAIL);
+
+                facesContext.getExternalContext().responseSendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, errorMessage);
+            }
+            catch (final Exception ex) {
+                logger.error("Failed to send error code!", ex);
+            }
+
+            facesContext.responseComplete();
+        }
     }
 
     /**
@@ -115,6 +162,11 @@ public class EditMaterialNumberSetDialog implements Serializable {
             logger.error("Error while fetching data for list field 'listMaterials'!", e);
             materialsList = new DualListModel<>(Collections.emptyList(), selectedMaterials);
         }
+    }
+
+    /** getAsObject() des Converters ruft diese Methode auf, um nicht für jeden Eintrag eine DB-Abfrage machen zu müssen. */
+    public MaterialListDTO getMatDtoFromCache(String submittedValue) {
+        return materialCache.get(submittedValue);
     }
 
 
@@ -197,58 +249,6 @@ public class EditMaterialNumberSetDialog implements Serializable {
     @Generated
     public void setMaterialsFilterCriterion(String materialsFilterCriterion) {
         this.materialsFilterCriterion = materialsFilterCriterion;
-    }
-
-    /**
-     * Initialize dialog
-     */
-    @Generated
-    public void initView() {
-        logger.debug("Initialize dialog");
-
-        bundle = ResourceBundle.getBundle(DEFAULT_BUNDLE_NAME, userSession.getLocale());
-
-        // Check if user is allowed to open this page!
-        if (!userSession.checkAuthorization(true, ROLE_ADMINISTRATOR, ROLE_READONLY, ROLE_SUPERUSER)) {
-            return;
-        }
-
-
-        try {
-            logger.debug("Fetch data for object with id '{}'", selectedObjectId);
-
-            materialNumberSet = materialNumberSetService.getMaterialNumberSetForUpdate(selectedObjectId);
-
-            final var materialsSourceList = new ArrayList<MaterialListDTO>();
-            final ArrayList<MaterialListDTO> materialsTargetList = new ArrayList<>(materialNumberSet.getMaterials());
-            materialsTargetList.sort(Comparator.comparing(MaterialListDTO::getMaterialNumber));
-
-            materialsList = new DualListModel<>(materialsSourceList, materialsTargetList);
-            materialCache.clear();
-            materialCache.putAll(materialsTargetList.stream()
-                    .collect(Collectors.toMap(MaterialListDTO::getMaterialNumber, Function.identity())));
-
-
-            formTitle = bundle.getString(FORM_EDITMATERIALNUMBERSETDIALOG_TITLE) + " '" + selectedObjectId + "'";
-
-            logger.debug("Dialog initialization finished");
-        }
-        catch (final Exception e) {
-            logger.error("Dialog initialization failed!", e);
-
-            final FacesContext facesContext = FacesContext.getCurrentInstance();
-
-            try {
-                final String errorMessage = bundle.getString(DIALOG_INIT_FAIL);
-
-                facesContext.getExternalContext().responseSendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, errorMessage);
-            }
-            catch (final Exception ex) {
-                logger.error("Failed to send error code!", ex);
-            }
-
-            facesContext.responseComplete();
-        }
     }
 
     /**

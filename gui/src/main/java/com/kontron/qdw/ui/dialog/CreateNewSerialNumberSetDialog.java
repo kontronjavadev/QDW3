@@ -22,6 +22,7 @@ import jakarta.faces.view.ViewScoped;
 import jakarta.inject.Inject;
 import jakarta.inject.Named;
 import jakarta.servlet.http.HttpServletResponse;
+import net.sourceforge.jbizmo.commons.annotation.Customized;
 import net.sourceforge.jbizmo.commons.annotation.Generated;
 import net.sourceforge.jbizmo.commons.webclient.primefaces.util.MessageUtil;
 
@@ -75,6 +76,33 @@ public class CreateNewSerialNumberSetDialog implements Serializable {
         this.userSession = userSession;
         this.serialObjectService = serialObjectService;
     }
+
+
+
+    /**
+     * Perform filter operation
+     */
+    @Customized
+    public void filterSerialObjects() {
+        serialObjectsList = new DualListModel<>(Collections.emptyList(), serialObjectsList.getTarget());
+
+        if (serialObjectsFilterCriterion == null || serialObjectsFilterCriterion.isEmpty()) {
+            return;
+        }
+
+        try {
+            final List<String> serialObjectsSourceList = serialObjectService.findSerialObjects(serialObjectsFilterCriterion);
+            serialObjectsSourceList.removeAll(serialObjectsList.getTarget());
+            serialObjectsSourceList.sort(Comparator.naturalOrder());
+
+            serialObjectsList = new DualListModel<>(serialObjectsSourceList, serialObjectsList.getTarget());
+        }
+        catch (final Exception e) {
+            logger.error("Error while fetching data for list field 'listSerialObjects'!", e);
+        }
+    }
+
+
 
     /**
      * @return the model object
@@ -138,28 +166,6 @@ public class CreateNewSerialNumberSetDialog implements Serializable {
     @Generated
     public void setSerialObjectsFilterCriterion(String serialObjectsFilterCriterion) {
         this.serialObjectsFilterCriterion = serialObjectsFilterCriterion;
-    }
-
-    /**
-     * Perform filter operation
-     */
-    @Generated
-    public void filterSerialObjects() {
-        serialObjectsList = new DualListModel<>(Collections.emptyList(), serialObjectsList.getTarget());
-
-        if (serialObjectsFilterCriterion == null || serialObjectsFilterCriterion.isEmpty()) {
-            return;
-        }
-
-        try {
-            final List<String> serialObjectsSourceList = serialObjectService.findSerialObjects(serialObjectsFilterCriterion);
-            serialObjectsSourceList.removeAll(serialObjectsList.getTarget());
-
-            serialObjectsList = new DualListModel<>(serialObjectsSourceList, serialObjectsList.getTarget());
-        }
-        catch (final Exception e) {
-            logger.error("Error while fetching data for list field 'listSerialObjects'!", e);
-        }
     }
 
     /**
