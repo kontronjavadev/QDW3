@@ -147,7 +147,7 @@ body .ui-picklist .ui-picklist-buttons .ui-button {
 
 
 /* <p:pickList styleClass="span-3-cols fluid-picklist" ...> ... </p:pickList>
-um source und target nicht auf 200px zu begrenzen, sondern den Platz eines felx-Containers zu nutzen*/
+um source und target nicht auf 200px zu begrenzen, sondern den Platz eines felx-Containers zu nutzen */
 /* Die Wurzel der PickList als Flex-Container */
 body .ui-picklist.fluid-picklist {
 	display: flex !important;
