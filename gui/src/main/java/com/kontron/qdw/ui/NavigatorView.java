@@ -380,7 +380,7 @@ public class NavigatorView implements Serializable {
     }
 
     public void selectNode(String className) {
-        selectNodeRecursive(root, className + ".jsf");
+        selectNodeRecursive(root, "/" + className + ".jsf");
     }
 
     private boolean selectNodeRecursive(DefaultTreeNode<?> parentNode, String link) {
