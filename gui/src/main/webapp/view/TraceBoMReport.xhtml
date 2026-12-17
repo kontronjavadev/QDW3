@@ -1,0 +1,523 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="jakarta.faces.facelets"
+	xmlns:h="jakarta.faces.html"
+	xmlns:f="jakarta.faces.core"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:fn="jakarta.tags.functions"
+	template="/templates/ui.xhtml">
+
+<f:metadata>
+	<f:viewAction action="#{traceBoMReport.initView()}"/>
+</f:metadata>
+
+<!-- 
+fieldPerfReport
+
+traceBoMReport
+ -->
+
+<ui:define name="title">#{traceBoMReport.formTitle}</ui:define>
+
+<ui:define name="content">
+	<h:panelGrid columns="3">
+		<div class="pi pi-list" style="font-size: 2em"/>
+		<h:outputText id="lblFormTitle" value="&#160;#{traceBoMReport.formTitle}" styleClass="label-form-title"/>
+		<p:ajaxStatus style="width:16px;height:16px;">
+			<f:facet name="start">
+				<h:graphicImage value="/images/ajaxloading.gif"/>
+			</f:facet>
+
+			<f:facet name="complete">
+				<h:outputText value=""/>
+			</f:facet>
+		</p:ajaxStatus>
+	</h:panelGrid>
+
+	<p:growl id="growl" showDetail="true" skipDetailIfEqualsSummary="true" keepAlive="true" life="10000" />
+
+
+
+
+
+	<p:menubar>
+		<p:submenu icon="pi pi-file" label="#{i18n.mnu_file}" id="panData_mniFile">
+			<p:menuitem value="#{i18n.tracebomreportview_action_querymgmt}" 
+				ajax="true" 
+				icon="pi pi-database" 
+				id="panData_mniQeryManag" 
+				action="#{traceBoMReport.prepareQueryDialog}"
+				update="dlgQueryMgmt"
+				resetValues="true"
+				oncomplete="PF('dlgQueryMgmt').show()"/>
+			<p:menuitem value="#{i18n.search_input_dlg_save_query}" icon="pi pi-save" onclick="PF('dlgSaveQuery').show()"/>
+		</p:submenu>
+		<p:submenu icon="pi pi-print" label="#{i18n.mnu_export}">
+			<p:menuitem value="#{i18n.action_export_xls}" ajax="false" icon="pi pi-file-excel">
+				<p:dataExporter type="xlsxstream" target=":form:tabview2:panData" fileName="TraceBoMReport"/>
+			</p:menuitem>
+		</p:submenu>
+
+		<p:menuitem value="#{i18n.command_clear}" ajax="true" icon="pi pi-eraser" id="panData_mniClear" action="#{traceBoMReport.clearSearchObject}" update="tabview1" />
+		<p:menuitem value="#{i18n.action_execute}" ajax="true" icon="pi pi-caret-right" id="panData_mniExec" action="#{traceBoMReport.executeReport}" update="@form" />
+	</p:menubar>
+
+
+
+
+
+	<!-- Das RemoteCommand für die Bulk-Validierung aus JavaScript -->
+	<p:remoteCommand name="processPastedMaterials"
+		action="#{traceBoMReport.handlePastedMaterials}"
+		process="@this"
+		partialSubmit="true"
+		update="tabview1:fi_matnr, tabview1:fi_pmatnr, growl" />
+
+<!-- 
+ -->
+	<p:tabView id="tabview1" dynamic="true" effect="fade" effectDuration="fast" style="flex: 0 0 auto;">
+
+		<p:tab id="tabPanMaterial" title="#{i18n.tracebomreportview_pan_material}">
+			<div class="ui-fluid custom-form-grid">
+				<!-- Zeile 1: Label + Autocomplete (styleClass="span-3-cols") -->
+				<h:outputLabel styleClass="label-field-optional" for="fi_matnr" value="#{i18n.col_fieldperfreportview_matnr}" />
+				<p:autoComplete id="fi_matnr" styleClass="span-3-cols" multiple="true" forceSelection="true" 
+					minQueryLength="2" maxResults="20" 
+					value="#{traceBoMReport.reportSearchObj.matNrs}" completeMethod="#{traceBoMReport.onCompleteMaterialNumber}">
+					<p:ajax event="change" process="@this" />
+					<p:ajax event="itemSelect" process="@this" />
+					<p:ajax event="itemUnselect" process="@this" />
+				</p:autoComplete>
+
+
+
+				<!-- Zeile 2 mit 2 Spalten: 4 Elemente (Label, Menu, Label, Menu) 
+					Das zweite Label erhält jeweils zusätzlich die styleClass "block-separator", um den Abstand zu vergrößern -->
+				<h:outputLabel styleClass="label-field-optional" for="fi_matnrset" value="#{i18n.col_fieldperfreportview_matnrset}" />
+				<p:selectOneMenu id="fi_matnrset" converter="#{materialNumberSetDTOConverter}" 
+					scrollHeight="350" value="#{traceBoMReport.reportSearchObj.selectedMatNrSet}">
+					<p:ajax process="@this" />
+					<f:selectItem itemLabel="" itemValue="#{null}" noSelectionOption="true" />
+					<f:selectItems value="#{traceBoMReport.reportSearchObj.matNrSets}" 
+						var="matNrSetItem" itemLabel="#{matNrSetItem.label}" itemValue="#{matNrSetItem}" />
+				</p:selectOneMenu>
+
+				<h:outputLabel styleClass="label-field-optional block-separator" for="fi_sernrset" value="#{i18n.col_fieldperfreportview_sernrset}" />
+				<p:selectOneMenu id="fi_sernrset" converter="#{serialNumberSetDTOConverter}" 
+					scrollHeight="350" value="#{traceBoMReport.reportSearchObj.selectedSerNrSet}">
+					<p:ajax process="@this" />
+					<f:selectItem itemLabel="" itemValue="#{null}" noSelectionOption="true" />
+					<f:selectItems value="#{traceBoMReport.reportSearchObj.serNrSets}" 
+						var="serNrSetItem" itemLabel="#{serNrSetItem.code}" itemValue="#{serNrSetItem}" />
+				</p:selectOneMenu>
+
+
+
+				<!-- Zeile mit 2 Spalten: 4 Elemente (Label, Autocomplete, Label, Autocomplete) -->
+				<h:outputLabel styleClass="label-field-optional" for="fi_cust" value="#{i18n.col_fieldperfreportview_cust}" />
+				<p:autoComplete id="fi_cust" multiple="true" forceSelection="true" 
+					minQueryLength="2" maxResults="50" scrollHeight="350"
+					value="#{traceBoMReport.reportSearchObj.customers}" completeMethod="#{traceBoMReport.onCompleteCustomer}"
+					var="cust" itemLabel="#{cust.code}" itemValue="#{cust}" 
+					converter="#{customerDTOConverter}" >
+
+					<!-- Spaltendefinition für das Dropdown -->
+					<p:column headerText="#{i18n.fieldperfreportview_custsupmenu_code}">
+						<h:outputText value="#{traceBoMReport.highlightMatchCust(cust.code)}" escape="false" />
+					</p:column>
+
+					<p:column headerText="#{i18n.fieldperfreportview_custsupmenu_name}">
+						<h:outputText value="#{traceBoMReport.highlightMatchCust(cust.name)}" escape="false" />
+					</p:column>
+
+					<p:column headerText="#{i18n.fieldperfreportview_custsupmenu_address}">
+						<h:outputText value="#{cust.street}, " />
+						<h:outputText value="#{cust.zipCode} " />
+						<h:outputText value="#{traceBoMReport.highlightMatchCust(cust.city)} " escape="false" />
+						<h:outputText value="(#{traceBoMReport.highlightMatchCust(cust.country.name)})" escape="false" />
+					</p:column>
+
+					<p:ajax event="change" process="@this" />
+					<p:ajax event="itemSelect" listener="#{traceBoMReport.onCustomerSelect}" process="@this" />
+					<p:ajax event="itemUnselect" process="@this" />
+				</p:autoComplete>
+
+				<h:outputLabel styleClass="label-field-optional block-separator" for="fi_supp" value="#{i18n.col_fieldperfreportview_supp}" />
+				<p:autoComplete id="fi_supp" multiple="true" forceSelection="true" 
+					minQueryLength="2" maxResults="50" scrollHeight="350"
+					value="#{traceBoMReport.reportSearchObj.supplier}" completeMethod="#{traceBoMReport.onCompleteSupplier}"
+					var="supp" itemLabel="#{supp.code}" itemValue="#{supp}" 
+					converter="#{supplierDTOConverter}" >
+
+					<!-- Spaltendefinition für das Dropdown -->
+					<p:column headerText="#{i18n.fieldperfreportview_custsupmenu_code}">
+						<h:outputText value="#{traceBoMReport.highlightMatchSupp(supp.code)}" escape="false" />
+					</p:column>
+
+					<p:column headerText="#{i18n.fieldperfreportview_custsupmenu_name}">
+						<h:outputText value="#{traceBoMReport.highlightMatchSupp(supp.name)}" escape="false" />
+					</p:column>
+
+					<p:column headerText="#{i18n.fieldperfreportview_custsupmenu_address}">
+						<h:outputText value="#{supp.street}, " />
+						<h:outputText value="#{supp.zipCode} " />
+						<h:outputText value="#{traceBoMReport.highlightMatchSupp(supp.city)} " escape="false" />
+						<h:outputText value="(#{traceBoMReport.highlightMatchSupp(supp.country.name)})" escape="false" />
+					</p:column>
+
+					<p:ajax event="change" process="@this" />
+					<p:ajax event="itemSelect" listener="#{traceBoMReport.onSupplierSelect}" process="@this" />
+					<p:ajax event="itemUnselect" process="@this" />
+				</p:autoComplete>
+
+
+
+				<!-- Zeile mit 2 Spalten: 4 Elemente (Label, CheckboxMenu, Label, CheckboxMenu) -->
+				<h:outputLabel styleClass="label-field-optional" for="fi_mattype" value="#{i18n.col_fieldperfreportview_mattype}" />
+				<p:selectCheckboxMenu id="fi_mattype" 
+					updateLabel="true" scrollHeight="350"
+					value="#{traceBoMReport.reportSearchObj.selectedMatTypes}">
+					<p:ajax process="@this" />
+					<f:selectItems value="#{traceBoMReport.reportSearchObj.matTypes}" />
+				</p:selectCheckboxMenu>
+
+				<h:outputLabel styleClass="label-field-optional block-separator" for="fi_matclass" value="#{i18n.col_fieldperfreportview_matclass}" />
+				<p:selectCheckboxMenu id="fi_matclass" 
+					updateLabel="true" scrollHeight="350"
+					value="#{traceBoMReport.reportSearchObj.selectedMatClasses}">
+					<p:ajax process="@this" />
+					<f:selectItems value="#{traceBoMReport.reportSearchObj.matClasses}" />
+				</p:selectCheckboxMenu>
+
+
+
+				<!-- Zeile mit 2 Spalten: 4 Elemente (Label, CheckboxMenu, Label, CheckboxMenu) -->
+				<h:outputLabel styleClass="label-field-optional" for="fi_analintv" value="#{i18n.col_fieldperfreportview_analintv}" />
+				<p:selectOneMenu id="fi_analintv" 
+					scrollHeight="350" value="#{traceBoMReport.reportSearchObj.selectedAnalInterval}">
+					<p:ajax process="@this" />
+					<f:selectItems value="#{traceBoMReport.reportSearchObj.analIntervals}" 
+						var="m" itemLabel="#{m} #{i18n.fieldperfreportview_monthmenu_months}" itemValue="#{m}" />
+				</p:selectOneMenu>
+
+				<h:outputLabel styleClass="label-field-optional block-separator" for="fi_retintv" value="#{i18n.col_fieldperfreportview_retintv}" />
+				<p:selectOneMenu id="fi_retintv" 
+					scrollHeight="350" value="#{traceBoMReport.reportSearchObj.selectedReturnInterval}">
+					<p:ajax process="@this" />
+					<f:selectItems value="#{traceBoMReport.reportSearchObj.returnIntervals}" 
+						var="m" itemLabel="#{m} #{i18n.fieldperfreportview_monthmenu_months}" itemValue="#{m}" />
+				</p:selectOneMenu>
+
+
+
+				<!-- Zeile mit 2 Spalten: 4 Elemente (Label, CheckboxMenu, Label, DatePicker) -->
+				<h:outputLabel styleClass="label-field-optional" for="fi_rmatype" value="#{i18n.col_fieldperfreportview_rmatype}" />
+				<p:selectCheckboxMenu id="fi_rmatype" 
+					updateLabel="true" scrollHeight="350"
+					value="#{traceBoMReport.reportSearchObj.selectedRmaTypes}">
+					<p:ajax process="@this" />
+					<f:selectItems value="#{traceBoMReport.reportSearchObj.rmaTypes}" />
+				</p:selectCheckboxMenu>
+
+				<h:outputLabel styleClass="label-field-optional block-separator" for="fi_start" value="#{i18n.col_fieldperfreportview_startdate}" />
+				<p:datePicker id="fi_start" styleClass="fluid-date" view="month" 
+					value="#{traceBoMReport.reportSearchObj.startDate}" 
+					pattern="MM/yyyy" mask="true" showButtonBar="true" showIcon="true" yearNavigator="true" monthNavigator="true" >
+					<p:ajax process="@this" />
+				</p:datePicker>
+			</div>
+		</p:tab>
+
+
+		<p:tab id="tabPanAditional" title="#{i18n.tracebomreportview_pan_additional}">
+			<div class="ui-fluid custom-form-grid">
+				<!-- Zeile mit 2 Spalten: 4 Elemente (Label, CheckboxMenu, Label, CheckboxMenu) -->
+				<h:outputLabel styleClass="label-field-optional" for="fi_plants" value="#{i18n.col_fieldperfreportview_plant}" />
+				<p:selectCheckboxMenu id="fi_plants" converter="#{plantSearchDTOConverter}" panelStyleClass="fluid-dropdown-panel" 
+					updateLabel="true" scrollHeight="350" 
+					value="#{traceBoMReport.reportSearchObj.selectedPlants}" var="plant" >
+					<p:ajax process="@this" />
+
+					<!-- 1. DATEN-DEFINITION: Hier müssen itemLabel und itemValue hin! -->
+					<f:selectItems value="#{traceBoMReport.reportSearchObj.plants}" 
+						var="itm" itemLabel="#{itm.code}" itemValue="#{itm}" />
+
+					<!-- 2. UI-DEFINITION: Nutzt das var="plant" aus der Hauptkomponente -->
+					<p:column headerText="#{i18n.fieldperfreportview_plantmenu_code}" style="width: 20%;">
+						<h:outputText value="#{plant.code}" />
+					</p:column>
+					<p:column headerText="#{i18n.fieldperfreportview_plantmenu_shorttext}" style="width: 70%;">
+						<h:outputText value="#{plant.shortText}" />
+					</p:column>
+ 					<!-- Simuliertes Icon statt echter Checkbox, damit der Zeilen-Klick nicht blockiert wird -->
+					<p:column headerText="#{i18n.fieldperfreportview_plantmenu_active}" style="width: 10%; text-align: center;">
+						<h:outputText styleClass="pi #{plant.active ? 'pi-check' : ''}" 
+							style="display: inline-flex; align-items: center; justify-content: center; width: 1rem; height: 1rem; border: 1px solid var(--text); border-radius: 2px; font-size: 0.7rem; opacity: 0.5; 
+							#{plant.active ? 'background: var(--active); border-color: var(--activeborder); color: var(--textonactive);' : 'background: var(--inputfield); border-color: #a6a6a6; color: var(--text);'} " />
+					</p:column>
+				</p:selectCheckboxMenu>
+
+				<h:outputLabel styleClass="label-field-optional block-separator" for="fi_origin" value="#{i18n.col_fieldperfreportview_origin}" />
+				<p:selectCheckboxMenu id="fi_origin" panelStyleClass="fluid-dropdown-panel" 
+					updateLabel="true" scrollHeight="350" 
+					value="#{traceBoMReport.reportSearchObj.selectedOrigins}" var="origin" >
+					<p:ajax process="@this" />
+
+					<!-- 1. Datenmodell & Label im geschlossenen Zustand -->
+					<!-- Wenn der Wert leer ist, wird "<not set>" als Text für das Eingabefeld verwendet -->
+					<f:selectItems value="#{traceBoMReport.reportSearchObj.origins}"
+						var="itm" itemLabel="#{empty itm ? '&lt;' += i18n.fieldperfreportview_menuentry_empty += '&gt;' : itm}" itemValue="#{itm}" />
+
+					<!-- 2. Darstellung in der aufklappbaren Liste -->
+					<p:column>
+						<!-- A: Normale Strings -->
+						<h:outputText value="#{origin}" rendered="#{not empty origin}" />
+						
+						<!-- B: Der leere String (Placeholder-Look) -->
+						<h:outputText value="&lt;#{i18n.fieldperfreportview_menuentry_empty}&gt;" rendered="#{empty origin}" style="opacity: 0.5; font-style: italic;" />
+					</p:column>
+				</p:selectCheckboxMenu>
+
+
+
+				<!-- Zeile mit 2 Spalten: 4 Elemente (Label, Checkbox, Label, Dropdown) -->
+				<h:outputLabel styleClass="label-field-optional" for="fi_epi" value="#{i18n.col_fieldperfreportview_epi}" />
+				<p:selectBooleanCheckbox id="fi_epi" value="#{traceBoMReport.reportSearchObj.epidemic}" >
+					<p:ajax process="@this" />
+				</p:selectBooleanCheckbox>
+
+				<h:outputLabel styleClass="label-field-optional block-separator" for="fi_disttype" value="#{i18n.col_fieldperfreportview_disttype}" />
+				<p:selectOneMenu id="fi_disttype" 
+					scrollHeight="350" value="#{traceBoMReport.reportSearchObj.selectedDistType}">
+					<p:ajax process="@this" />
+					<f:selectItems value="#{traceBoMReport.reportSearchObj.distTypes}" />
+				</p:selectOneMenu>
+
+
+
+				<!-- Label + InputText (styleClass="span-3-cols") -->
+				<h:outputLabel styleClass="label-field-optional" for="fi_revno" value="#{i18n.col_fieldperfreportview_revno}" />
+				<p:inputText id="fi_revno" styleClass="span-3-cols" value="#{traceBoMReport.reportSearchObj.revNo}" >
+					<p:ajax process="@this" />
+				</p:inputText>
+
+
+
+				<!-- Label + Autocomplete (styleClass="span-3-cols") -->
+				<h:outputLabel styleClass="label-field-optional" for="fi_pmatnr" value="#{i18n.col_fieldperfreportview_pmatnr}" />
+				<p:autoComplete id="fi_pmatnr" styleClass="span-3-cols" multiple="true" forceSelection="true" 
+					minQueryLength="2" maxResults="20" 
+					value="#{traceBoMReport.reportSearchObj.pMatNrs}" completeMethod="#{traceBoMReport.onCompleteMaterialNumber}">
+					<p:ajax event="change" process="@this" />
+					<p:ajax event="itemSelect" process="@this" />
+					<p:ajax event="itemUnselect" process="@this" />
+				</p:autoComplete>
+
+
+
+				<!-- Zeile mit 2 Spalten: 4 Elemente (Label, Dropdown, Label, InputText) -->
+				<h:outputLabel styleClass="label-field-optional" for="fi_qperdiod" value="#{i18n.col_fieldperfreportview_qperdiod}" />
+				<p:selectOneMenu id="fi_qperdiod" 
+					scrollHeight="350" value="#{traceBoMReport.reportSearchObj.selectedQualityPeriod}">
+					<p:ajax process="@this" />
+					<f:selectItems value="#{traceBoMReport.reportSearchObj.qualityPeriods}" 
+						var="m" itemLabel="#{m} #{i18n.fieldperfreportview_monthmenu_months}" itemValue="#{m}" />
+				</p:selectOneMenu>
+
+				<h:outputLabel styleClass="label-field-optional block-separator" for="fi_mathier" value="#{i18n.col_fieldperfreportview_mathier}" />
+				<p:inputText id="fi_mathier" value="#{traceBoMReport.reportSearchObj.matHier}" >
+					<p:ajax process="@this" />
+				</p:inputText>
+
+
+
+				<!-- Zeile mit 2 Spalten: 4 Elemente (Label, InputText, Label, Dropdown) -->
+				<h:outputLabel styleClass="label-field-optional" for="fi_errid" value="#{i18n.col_fieldperfreportview_errid}" />
+				<p:inputText id="fi_errid" value="#{traceBoMReport.reportSearchObj.errorId}" >
+					<p:ajax process="@this" />
+				</p:inputText>
+
+				<h:outputLabel styleClass="label-field-optional block-separator" for="fi_rmacnttype" value="#{i18n.col_fieldperfreportview_rmacnttype}" />
+				<p:selectOneMenu id="fi_rmacnttype" 
+					scrollHeight="350" value="#{traceBoMReport.reportSearchObj.selectedRmaCntType}">
+					<p:ajax process="@this" />
+					<f:selectItems value="#{traceBoMReport.reportSearchObj.rmaCntTypes}" />
+				</p:selectOneMenu>
+			</div>
+		</p:tab>
+
+	</p:tabView>
+
+
+
+	<p:tabView id="tabview2" widgetVar="tabview2Widget" 
+		dynamic="true" effect="fade" effectDuration="fast" styleClass="no-margin-last-tab" >
+
+		<p:tab id="tabPanData" title="#{i18n.tracebomreportview_tabpan_data}" >
+<!-- 
+			<p:dataTable id="panData" var="reportRow" rowIndexVar="rowIdx" 
+				selectionTextDisabled="true" allowUnsorting="false" resizeMode="expand" 
+				selection="#{traceBoMReport.selectedReport}" selectionMode="single" multiViewState="true" 
+				loadingMessage="#{i18n.action_fetch_data}" rendered="#{not empty traceBoMReport.reportData}" 
+				value="#{traceBoMReport.reportData}" scrollable="true" frozenColumns="1" styleClass="viewScrollable fieldPerfReportScrollable" 
+				rowKey="#{reportRow[0].label}" >
+
+				<p:column styleClass="clickable-td" exportValue="#{reportRow[0].label}" 
+					style="width: #{traceBoMReport.getColumnWidth(0)}px;min-width: #{traceBoMReport.getColumnWidth(0)}px;" >
+					<f:facet name="header" >
+						<h:outputText value="#{traceBoMReport.reportHeader[0].label}" style="#{traceBoMReport.reportHeader[0].textStyle}" />
+					</f:facet>
+
+					<a href="#"
+						data-r="#{rowIdx}" data-c="0"
+						onclick="onCellLeftClick(event, #{rowIdx}, 0); return false;"
+						ondblclick="onCellDoubleClick(event, #{rowIdx}, 0); return false;"
+						oncontextmenu="onCellContextMenu(event, #{rowIdx}, 0);"
+						class="ui-commandlink ui-widget cell-click-link" >
+
+						<h:outputText value="#{reportRow[0].label}" style="#{reportRow[0].textStyle}" />
+					</a>
+				</p:column>
+
+				<p:columns value="#{traceBoMReport.columnIndices}" var="colIdx" 
+					styleClass="clickable-td" exportValue="#{reportRow[colIdx].label}" 
+					style="width: #{traceBoMReport.getColumnWidth(colIdx)}px;min-width: #{traceBoMReport.getColumnWidth(colIdx)}px;" >
+					<f:facet name="header" >
+						<h:outputText value="#{traceBoMReport.reportHeader[colIdx].label}" style="#{traceBoMReport.reportHeader[colIdx].textStyle}" />
+					</f:facet>
+
+					<a href="#"
+						data-r="#{rowIdx}" data-c="#{colIdx}"
+						onclick="onCellLeftClick(event, #{rowIdx}, #{colIdx}); return false;"
+						ondblclick="onCellDoubleClick(event, #{rowIdx}, #{colIdx}); return false;"
+						oncontextmenu="onCellContextMenu(event, #{rowIdx}, #{colIdx});"
+						class="ui-commandlink ui-widget cell-click-link" >
+
+						<h:outputText value="#{reportRow[colIdx].label}" style="#{reportRow[colIdx].textStyle}" />
+					</a>
+				</p:columns>
+			</p:dataTable>
+ -->
+
+			<h:outputText rendered="#{empty traceBoMReport.reportData}" value="#{i18n.operation_fetch_no_data}" />
+		</p:tab>
+
+
+	</p:tabView>
+
+<!-- Ziel für das Kontextmenü, das ohne "for=..." überall auf der Seite gelten würde.
+Es soll aber nur für die Tabelle "panData" gelten, wo es aber über die Funktion "onCellContextMenu"
+und dem Kommando "rcSelectCellAndDraw" kontrolliert eingeschaltet wird, sobald der Request an die Bean durch ist. -->
+<h:panelGroup id="dummyMenuTarget" style="display:none;" />
+
+
+
+
+
+
+
+<!--Kontextmenü mit Möglichkeit, eine Zelle oder eine Zeile zu kopieren -->
+
+	<h:inputHidden id="datacellText" value="#{traceBoMReport.cellText}" />
+	<h:inputHidden id="datarowCsv" value="#{traceBoMReport.rowCsv}" />
+
+<!-- 
+Werte für die Kopier-Erweiterung nicht hier mit "beforeShow()" auslesen und puffern,
+sondern in der Funktion "onCellContextMenu()", bevor der DOM-Baum vernichtet wird und die Werte nicht mehr da sind.
+ -->
+
+	<p:contextMenu id="panData_ctxMenu" widgetVar="panData_ctxMenuWidget" for="dummyMenuTarget" >
+
+
+		<p:separator/>
+
+		<p:menuitem value="#{i18n.ctxmenu_copy_cell}" actionListener="#{traceBoMReport.copyCellToClipboard}" icon="pi pi-copy" process="@this datacellText" partialSubmit="true" update="@none"/>
+		<p:menuitem value="#{i18n.ctxmenu_copy_row}" actionListener="#{traceBoMReport.copyRowToClipboard}" icon="pi pi-copy" process="@this datarowCsv" partialSubmit="true" update="@none"/>
+	</p:contextMenu>
+
+
+
+
+
+	<!-- Dialog, um Querys zu managen: Werte übernehmen, Query umbenennen, Query löschen -->
+	<p:dialog height="auto" width="1000" header="#{i18n.tracebomreportview_action_querymgmt_title}" widgetVar="dlgQueryMgmt" id="dlgQueryMgmt" closeOnEscape="true" modal="true">
+		<p:tabView id="tabViewSearchInput" dynamic="false">
+			<p:tab title="#{i18n.search_input_saved_query_title}">
+				<h:panelGrid columns="1">
+					<h:outputLabel styleClass="label-field-mandatory" value="#{i18n.search_input_lbl_saved_query}"/>
+					<p:selectOneListbox id="savedQueryList" value="#{traceBoMReport.selectedSavedQuery}" style="#{sizeServiceBean.searchQueriesHeight()}; width:946px" styleClass="flex-listbox" >
+						<f:selectItems value="#{traceBoMReport.savedQueries}"/>
+						<p:ajax update="actionButtons" />
+					</p:selectOneListbox>
+					<h:panelGrid id="actionButtons" columns="3">
+						<p:commandButton icon="pi pi-caret-right" value="#{i18n.search_input_load_saved_query}" disabled="#{empty traceBoMReport.selectedSavedQuery}"
+							action="#{traceBoMReport.loadSavedQuery}" ajax="true" resetValues="true" update=":form:tabview1" onclick="PF('dlgQueryMgmt').hide()" />
+						<p:commandButton icon="pi pi-pencil" value="#{i18n.search_input_rename_saved_query}" disabled="#{empty traceBoMReport.selectedSavedQuery}"
+							action="#{traceBoMReport.openRenameDialog}" ajax="true" resetValues="true" update="savedQueryList actionButtons" />
+						<p:commandButton icon="pi pi-eraser" value="#{i18n.search_input_delete_saved_query}" disabled="#{empty traceBoMReport.selectedSavedQuery}"
+							action="#{traceBoMReport.deleteSavedQuery}" ajax="true" resetValues="true" update="savedQueryList actionButtons" />
+					</h:panelGrid>
+				</h:panelGrid>
+			</p:tab>
+		</p:tabView>
+	</p:dialog>
+
+
+
+	<!-- Dialog, um Name der Query für Speicherung zu erfassen -->
+	<p:dialog header="#{i18n.search_input_dlg_save_query}" widgetVar="dlgSaveQuery" id="dlgSaveQuery" closeOnEscape="true" modal="true" height="100">
+		<h:panelGrid columns="3">
+			<h:outputLabel value="#{i18n.search_input_lbl_save_query}" styleClass="label-field-mandatory"/>
+			<p:inputText id="txtQueryName" value="#{traceBoMReport.savedQueryName}" />
+
+			<p:commandButton id="saveQuery" value="#{i18n.command_save}" 
+				action="#{traceBoMReport.saveNewQuery}" 
+				ajax="true" process="dlgSaveQuery" partialSubmit="true" update="growl" oncomplete="PF('dlgSaveQuery').hide()" />
+			<p:defaultCommand target="saveQuery" scope="dlgSaveQuery" />
+		</h:panelGrid>
+	</p:dialog>
+
+
+
+	<!-- Dialog, um neuen Name der Query für Umbenennung zu erfassen -->
+	<p:dialog widgetVar="dlgQeryRename" id="dlgQeryRename" modal="true" showEffect="fade" hideEffect="fade" focus="txtNewQueryName" closeOnEscape="true">
+		<f:facet name="header">
+			<i class="pi pi-pencil" />
+			<h:outputText value="&#160;#{i18n.query_rename_title}" />
+		</f:facet>
+
+		<h:panelGrid columns="3">
+			<h:outputLabel value="#{i18n.query_rename_newname} *:" for="txtNewQueryName" styleClass="label-field-mandatory" />
+			<p:inputText id="txtNewQueryName" value="#{traceBoMReport.newQueryName}" />
+			<p:tooltip for="txtNewQueryName" value="" />
+		</h:panelGrid>
+		<p/>
+
+		<f:facet name="footer">
+			<p:commandButton id="cmdRename" icon="pi pi-save" value="#{i18n.command_rename}" ajax="true" 
+				actionListener="#{traceBoMReport.renameQuery()}"
+				update="tabViewSearchInput,growl" oncomplete="PF('dlgQeryRename').hide()" />
+
+			<p:commandButton id="cmdCancel" icon="pi pi-times" value="#{i18n.command_cancel}" onclick="PF('dlgQeryRename').hide()" />
+			<p:defaultCommand target="cmdRename" scope="dlgQeryRename" />
+		</f:facet>
+	</p:dialog>
+
+
+
+
+
+<script>
+//<![CDATA[
+document.addEventListener("DOMContentLoaded", function() {
+	// 1. Funktion für Customers aufrufen. 
+	// JSF packt das JSON-Objekt beim Rendern direkt als ersten Parameter hinein.
+	applyInitialTooltips(#{traceBoMReport.preloadedCustomerTooltipsJson}, 'fi_cust');
+
+	// 2. Funktion für Suppliers aufrufen
+	applyInitialTooltips(#{traceBoMReport.preloadedSupplierTooltipsJson}, 'fi_supp');
+});
+//]]>
+</script>
+
+</ui:define>
+</ui:composition>

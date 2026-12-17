@@ -10,7 +10,10 @@
 			styleClass="ui-backgroundpanel tree-notification-panel #{view.viewId eq '/view/NotificationUserRelView.xhtml' ? 'tree-notification-active' : ''}" >
 
 			<p:badge severity="danger" visible="#{notificationServiceBean.hasNewNotifications()}" >
-				<i class="pi pi-info-circle" />
+				<i class="pi pi-megaphone" />
+<!-- 
+pi-megaphone / pi-info-circle
+ -->
 			</p:badge>
 			<h:outputLink styleClass="ui-treenode-content-link" value="#{request.contextPath}/view/NotificationUserRelView.jsf">
 				<h:outputText value="#{i18n.form_notificationuserrelview_title}" />

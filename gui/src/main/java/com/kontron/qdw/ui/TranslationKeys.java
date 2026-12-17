@@ -748,6 +748,7 @@ public interface TranslationKeys {
     String FORM_EWSENTRYVIEW_TITLE = "form_ewsentryview_title";
     String FORM_FAULTANALYSISVIEW_TITLE = "form_faultanalysisview_title";
     String FORM_FIELDPERFREPORT_TITLE = "form_fieldperfreport_title";
+    String FORM_TRACEBOMREPORT_TITLE = "form_tracebomreport_title";
     String FORM_LOCATIONVIEW_TITLE = "form_locationview_title";
     String FORM_MATERIALCLASSVIEW_TITLE = "form_materialclassview_title";
     String FORM_MATERIALIZEDARRIVALSHIPMENTVIEW_TITLE = "form_materializedarrivalshipmentview_title";

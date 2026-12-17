@@ -105,17 +105,17 @@ public class NavigatorView implements Serializable {
             if (userSession.checkAuthorization(false, ROLE_ADMINISTRATOR, ROLE_MAINTAINER))
                 new DefaultTreeNode<>(VIEW_TYPE, new TreeNavigatorItem(bundle.getString(FORM_REPAIRIMPORT_TITLE),
                         req.getContextPath() + "/view/RepairImportView.jsf"), itemGroup0001);
-            
+
             // Trace BoM Import
             if (userSession.checkAuthorization(false, ROLE_ADMINISTRATOR, ROLE_MAINTAINER))
                 new DefaultTreeNode<>(VIEW_TYPE, new TreeNavigatorItem(bundle.getString(FORM_TRACEBOMIMPORT_TITLE),
                         req.getContextPath() + "/view/TraceBoMImportView.jsf"), itemGroup0001);
-            
+
             // Rebuild materialized and aggregated tables
             if (userSession.checkAuthorization(false, ROLE_ADMINISTRATOR, ROLE_MAINTAINER))
                 new DefaultTreeNode<>(VIEW_TYPE, new TreeNavigatorItem(bundle.getString(FORM_REBUILD_TITLE),
                         req.getContextPath() + "/view/RebuildView.jsf"), itemGroup0001);
-            
+
             // Notification
             if (userSession.checkAuthorization(false, ROLE_ADMINISTRATOR, ROLE_MAINTAINER))
                 new DefaultTreeNode<>(VIEW_TYPE, new TreeNavigatorItem(bundle.getString(FORM_NOTIFICATIONVIEW_TITLE),
@@ -356,7 +356,7 @@ public class NavigatorView implements Serializable {
             itemGroup0007.setExpanded(false);
 
             if (userSession.checkAuthorization(false, ROLE_ADMINISTRATOR, ROLE_SUPERUSER))
-                new DefaultTreeNode<>(VIEW_TYPE,new TreeNavigatorItem(bundle.getString(FORM_EWSENTRYVIEW_TITLE), 
+                new DefaultTreeNode<>(VIEW_TYPE, new TreeNavigatorItem(bundle.getString(FORM_EWSENTRYVIEW_TITLE),
                         req.getContextPath() + "/view/EWSEntryView.jsf"), itemGroup0007);
         }
 
@@ -366,8 +366,12 @@ public class NavigatorView implements Serializable {
             itemGroup0008.setExpanded(false);
 
             if (userSession.checkAuthorization(false, ROLE_ADMINISTRATOR, ROLE_READONLY, ROLE_SUPERUSER))
-                new DefaultTreeNode<>(CHART_TYPE,new TreeNavigatorItem(bundle.getString(FORM_FIELDPERFREPORT_TITLE), 
+                new DefaultTreeNode<>(CHART_TYPE, new TreeNavigatorItem(bundle.getString(FORM_FIELDPERFREPORT_TITLE),
                         req.getContextPath() + "/view/FieldPerfReport.jsf"), itemGroup0008);
+
+            if (userSession.checkAuthorization(false, ROLE_ADMINISTRATOR, ROLE_READONLY, ROLE_SUPERUSER))
+                new DefaultTreeNode<>(CHART_TYPE, new TreeNavigatorItem(bundle.getString(FORM_TRACEBOMREPORT_TITLE),
+                        req.getContextPath() + "/view/TraceBoMReport.jsf"), itemGroup0008);
         }
     }
 
