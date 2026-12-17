@@ -405,4 +405,22 @@ public class NavigatorView implements Serializable {
         return isParentExpanded;
     }
 
+    public void deselectAllNodes() {
+        deselectAllNodesRecursive(root);
+    }
+
+    private void deselectAllNodesRecursive(DefaultTreeNode<?> parentNode) {
+        // Auswahl im tree löschen
+        for (TreeNode<?> child : parentNode.getChildren()) {
+            @SuppressWarnings("unchecked")
+            DefaultTreeNode<TreeNavigatorItem> childNode = (DefaultTreeNode<TreeNavigatorItem>) child;
+
+            // node#data#link ist null bei Ordnern
+            child.setSelected(false);
+            if (child.getChildCount() > 0) {
+                deselectAllNodesRecursive(childNode);
+            }
+        }
+    }
+    
 }
