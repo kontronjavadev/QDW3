@@ -53,11 +53,11 @@ traceBoMReport
 		</p:submenu>
 		<p:submenu icon="pi pi-print" label="#{i18n.mnu_export}">
 			<p:menuitem value="#{i18n.action_export_xls}" ajax="false" icon="pi pi-file-excel">
-				<p:dataExporter type="xlsxstream" target=":form:tabview2:panData" fileName="TraceBoMReport"/>
+				<p:dataExporter type="xlsxstream" target=":form:accordeon1:tabview2:panData" fileName="TraceBoMReport"/>
 			</p:menuitem>
 		</p:submenu>
 
-		<p:menuitem value="#{i18n.command_clear}" ajax="true" icon="pi pi-eraser" id="panData_mniClear" action="#{traceBoMReport.clearSearchObject}" update="wizard1" />
+		<p:menuitem value="#{i18n.command_clear}" ajax="true" icon="pi pi-eraser" id="panData_mniClear" action="#{traceBoMReport.clearSearchObject}" update="accordeon1:tabview1" />
 		<p:menuitem value="#{i18n.action_execute}" ajax="true" icon="pi pi-caret-right" id="panData_mniExec" action="#{traceBoMReport.executeReport}" update="@form" />
 	</p:menubar>
 
@@ -71,13 +71,14 @@ traceBoMReport
 		action="#{traceBoMReport.handlePastedMaterials}"
 		process="@this"
 		partialSubmit="true"
-		update="wizard1:fi_matnr, wizard1:fi_pmatnr, growl" />
+		update="accordeon1:tabview1:fi_matnr, accordeon1:tabview1:fi_pmatnr, growl" />
  -->
 
-<!-- 
+<p:accordionPanel id="accordeon1" >
+
+<p:tab title="Search" id="accTabSearch" >
 	<p:tabView id="tabview1" dynamic="true" effect="fade" effectDuration="fast" style="flex: 0 0 auto;">
- -->
-	<p:wizard flowListener="#{traceBoMReport.onFlowProcess}" id="wizard1" >
+	
 
 		<p:tab id="tabPanMaterial" title="#{i18n.tracebomreportview_pan_material}">
 			<div class="ui-fluid custom-form-grid">
@@ -349,13 +350,11 @@ traceBoMReport
 		</p:tab>
 
 
-	</p:wizard>
-<!-- 
 	</p:tabView>
- -->
+</p:tab>
 
 
-
+<p:tab title="Result" id="accTabResult" >
 	<p:tabView id="tabview2" widgetVar="tabview2Widget" 
 		dynamic="true" effect="fade" effectDuration="fast" styleClass="no-margin-last-tab" >
 
@@ -410,11 +409,19 @@ traceBoMReport
 
 
 	</p:tabView>
+</p:tab>
+
+</p:accordionPanel>
+
+
+
 
 <!-- Ziel für das Kontextmenü, das ohne "for=..." überall auf der Seite gelten würde.
 Es soll aber nur für die Tabelle "panData" gelten, wo es aber über die Funktion "onCellContextMenu"
 und dem Kommando "rcSelectCellAndDraw" kontrolliert eingeschaltet wird, sobald der Request an die Bean durch ist. -->
+<!-- 
 <h:panelGroup id="dummyMenuTarget" style="display:none;" />
+ -->
 
 
 
@@ -431,7 +438,8 @@ und dem Kommando "rcSelectCellAndDraw" kontrolliert eingeschaltet wird, sobald d
 Werte für die Kopier-Erweiterung nicht hier mit "beforeShow()" auslesen und puffern,
 sondern in der Funktion "onCellContextMenu()", bevor der DOM-Baum vernichtet wird und die Werte nicht mehr da sind.
  -->
-
+<!-- 
+NICHT für dummyMenuTarget, sondern vermutlich für accordeon1:tabview2 oder so
 	<p:contextMenu id="panData_ctxMenu" widgetVar="panData_ctxMenuWidget" for="dummyMenuTarget" >
 
 
@@ -440,6 +448,7 @@ sondern in der Funktion "onCellContextMenu()", bevor der DOM-Baum vernichtet wir
 		<p:menuitem value="#{i18n.ctxmenu_copy_cell}" actionListener="#{traceBoMReport.copyCellToClipboard}" icon="pi pi-copy" process="@this datacellText" partialSubmit="true" update="@none"/>
 		<p:menuitem value="#{i18n.ctxmenu_copy_row}" actionListener="#{traceBoMReport.copyRowToClipboard}" icon="pi pi-copy" process="@this datarowCsv" partialSubmit="true" update="@none"/>
 	</p:contextMenu>
+ -->
 
 
 
@@ -457,7 +466,7 @@ sondern in der Funktion "onCellContextMenu()", bevor der DOM-Baum vernichtet wir
 					</p:selectOneListbox>
 					<h:panelGrid id="actionButtons" columns="3">
 						<p:commandButton icon="pi pi-caret-right" value="#{i18n.search_input_load_saved_query}" disabled="#{empty traceBoMReport.selectedSavedQuery}"
-							action="#{traceBoMReport.loadSavedQuery}" ajax="true" resetValues="true" update=":form:wizard1" onclick="PF('dlgQueryMgmt').hide()" />
+							action="#{traceBoMReport.loadSavedQuery}" ajax="true" resetValues="true" update=":form:accordeon1:tabview1" onclick="PF('dlgQueryMgmt').hide()" />
 						<p:commandButton icon="pi pi-pencil" value="#{i18n.search_input_rename_saved_query}" disabled="#{empty traceBoMReport.selectedSavedQuery}"
 							action="#{traceBoMReport.openRenameDialog}" ajax="true" resetValues="true" update="savedQueryList actionButtons" />
 						<p:commandButton icon="pi pi-eraser" value="#{i18n.search_input_delete_saved_query}" disabled="#{empty traceBoMReport.selectedSavedQuery}"
