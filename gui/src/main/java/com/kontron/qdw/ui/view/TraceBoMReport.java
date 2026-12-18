@@ -14,6 +14,7 @@ import java.util.stream.IntStream;
 
 import org.apache.commons.text.StringEscapeUtils;
 import org.primefaces.PrimeFaces;
+import org.primefaces.event.FlowEvent;
 import org.primefaces.event.SelectEvent;
 import org.primefaces.model.DualListModel;
 import org.slf4j.Logger;
@@ -89,11 +90,6 @@ public class TraceBoMReport extends SuperView implements Serializable {
     private final transient TraceBoMReportService reportService;
     private final NavigatorView navigatorView;
 
-    // private final transient FieldPerfDetailsPanel detailsPanel;
-    // private final transient FieldPerfCausesPanel causesPanel;
-    // private final transient FieldPerfPartsPanel partsPanel;
-
-
     private final UserSession userSession;
     private transient ResourceBundle bundle;
     private String formTitle = "";
@@ -145,9 +141,6 @@ public class TraceBoMReport extends SuperView implements Serializable {
 
         reportService = null;
 
-        // detailsPanel = null;
-        // causesPanel = null;
-        // partsPanel = null;
         navigatorView = null;
     }
 
@@ -158,7 +151,6 @@ public class TraceBoMReport extends SuperView implements Serializable {
             MaterialTypeBoundaryService matTypeService, MaterialClassBoundaryService matClassService, PlantBoundaryService plantService,
             MaterializedServiceMessageBoundaryService servMsgService, RepairErrorCodeBoundaryService repErrorService,
             TraceBoMReportService reportService,
-            // FieldPerfDetailsPanel detailsPanel, FieldPerfCausesPanel causesPanel, FieldPerfPartsPanel partsPanel,
             NavigatorView navigatorView) {
         this.userSession = userSession;
         this.queryManager = queryManager;
@@ -177,9 +169,6 @@ public class TraceBoMReport extends SuperView implements Serializable {
 
         this.reportService = reportService;
 
-        // this.detailsPanel = detailsPanel;
-        // this.causesPanel = causesPanel;
-        // this.partsPanel = partsPanel;
         this.navigatorView = navigatorView;
     }
 
@@ -211,19 +200,19 @@ public class TraceBoMReport extends SuperView implements Serializable {
             }
         }
 
-        // detailsPanel.setCurrentPageURL(TraceBoMReport.PAGE_URL);
-        // detailsPanel.initView(this::getReportSearchObj, this::getReportHeader, this::getReportData,
-        // (r, c) -> isDetailPossible(r, c), this::setTabIndex);
-        //
-        // causesPanel.initView(this::getReportSearchObj, this::getReportHeader, this::getReportData,
-        // (r, c) -> isDetailPossible(r, c), this::setTabIndex);
-        //
-        // partsPanel.setCurrentPageURL(TraceBoMReport.PAGE_URL);
-        // partsPanel.initView(this::getReportSearchObj, this::getReportHeader, this::getReportData,
-        // (r, c) -> isDetailPossible(r, c), this::setTabIndex);
-
         logger.debug("View initialization finished");
     }
+
+    public String onFlowProcess(FlowEvent event) {
+        // if (skip) {
+        // skip = false; // reset in case user goes back
+        // return "confirm";
+        // }
+        // else {
+        // }
+        return event.getNewStep();
+    }
+
 
 
     @Override
@@ -277,11 +266,6 @@ public class TraceBoMReport extends SuperView implements Serializable {
             reportData = Collections.emptyList();
             // reportHeader = new FieldPerfReportResultDTO[0];
         }
-        // finally {
-        // detailsPanel.reset();
-        // causesPanel.reset();
-        // partsPanel.reset();
-        // }
     }
 
 
@@ -342,20 +326,6 @@ public class TraceBoMReport extends SuperView implements Serializable {
     // return false;
     // }
     // return true;
-    // }
-
-
-
-    // public void showDetails() {
-    // detailsPanel.showDetails(selectedRowIndex, selectedColIndex);
-    // }
-    //
-    // public void showCauses() {
-    // causesPanel.showCauses(selectedRowIndex, selectedColIndex);
-    // }
-    //
-    // public void showParts() {
-    // partsPanel.showParts(selectedRowIndex, selectedColIndex);
     // }
 
 

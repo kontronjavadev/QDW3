@@ -232,9 +232,15 @@ body.lov {
 	padding: 0.2rem 0.6rem !important;
 }
 
-.ui-button-text-icon-left .ui-button-text {
-	padding: 0.2rem 0.6rem 0.2rem 1.8rem !important;
+body .ui-button.ui-button-text-icon-left .ui-button-text {
+	padding: 0.2rem 0.6rem 0.2rem 1.8rem;
 }
+
+body .ui-button.ui-button-text-icon-right .ui-button-text {
+/*	padding: .3rem 2rem .3rem .8rem; */
+	padding: .2rem 1.8rem .2rem .6rem;
+}
+
 
 /* Schaltfläche Normalzustand Farbe */
 body .ui-button,

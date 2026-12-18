@@ -184,3 +184,42 @@ body .ui-backgroundpanel.tree-notification-panel .ui-overlay-badge {
 html .ui-state-disabled {
 	pointer-events: all;
 }
+
+
+
+
+
+/* Wizard */
+body .ui-wizard {
+	margin-bottom: 0.5rem;
+}
+
+body .ui-wizard-content {
+	padding: 0.3rem;
+}
+
+body .ui-wizard-step-title {
+	font-size: 16px;
+	font-weight: 700;
+}
+
+
+/* 1. Alle Steps standardmäßig als "besucht" stylen */
+body .ui-wizard .ui-wizard-step-titles .ui-wizard-step-title {
+	background: var(--disabled);
+	color: var(--text);
+	padding: .2rem .4rem;
+}
+
+/* 2. Den aktuell aktiven Step hervorheben (z. B. Blau) */
+body .ui-wizard .ui-wizard-step-titles .ui-wizard-step-title.ui-state-highlight {
+	background: var(--active);
+	color: var(--textonactive);
+}
+
+/* 3. Alle Steps NACH dem aktiven Step wieder zurücksetzen ("unbesucht") */
+body .ui-wizard .ui-wizard-step-titles .ui-wizard-step-title.ui-state-highlight ~ .ui-wizard-step-title {
+	background: var(--panel);
+	color: var(--text);
+}
+

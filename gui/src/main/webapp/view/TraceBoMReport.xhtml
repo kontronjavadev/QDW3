@@ -57,7 +57,7 @@ traceBoMReport
 			</p:menuitem>
 		</p:submenu>
 
-		<p:menuitem value="#{i18n.command_clear}" ajax="true" icon="pi pi-eraser" id="panData_mniClear" action="#{traceBoMReport.clearSearchObject}" update="tabview1" />
+		<p:menuitem value="#{i18n.command_clear}" ajax="true" icon="pi pi-eraser" id="panData_mniClear" action="#{traceBoMReport.clearSearchObject}" update="wizard1" />
 		<p:menuitem value="#{i18n.action_execute}" ajax="true" icon="pi pi-caret-right" id="panData_mniExec" action="#{traceBoMReport.executeReport}" update="@form" />
 	</p:menubar>
 
@@ -66,15 +66,18 @@ traceBoMReport
 
 
 	<!-- Das RemoteCommand für die Bulk-Validierung aus JavaScript -->
+<!-- 
 	<p:remoteCommand name="processPastedMaterials"
 		action="#{traceBoMReport.handlePastedMaterials}"
 		process="@this"
 		partialSubmit="true"
-		update="tabview1:fi_matnr, tabview1:fi_pmatnr, growl" />
+		update="wizard1:fi_matnr, wizard1:fi_pmatnr, growl" />
+ -->
 
 <!-- 
- -->
 	<p:tabView id="tabview1" dynamic="true" effect="fade" effectDuration="fast" style="flex: 0 0 auto;">
+ -->
+	<p:wizard flowListener="#{traceBoMReport.onFlowProcess}" id="wizard1" >
 
 		<p:tab id="tabPanMaterial" title="#{i18n.tracebomreportview_pan_material}">
 			<div class="ui-fluid custom-form-grid">
@@ -345,7 +348,11 @@ traceBoMReport
 			</div>
 		</p:tab>
 
+
+	</p:wizard>
+<!-- 
 	</p:tabView>
+ -->
 
 
 
@@ -450,7 +457,7 @@ sondern in der Funktion "onCellContextMenu()", bevor der DOM-Baum vernichtet wir
 					</p:selectOneListbox>
 					<h:panelGrid id="actionButtons" columns="3">
 						<p:commandButton icon="pi pi-caret-right" value="#{i18n.search_input_load_saved_query}" disabled="#{empty traceBoMReport.selectedSavedQuery}"
-							action="#{traceBoMReport.loadSavedQuery}" ajax="true" resetValues="true" update=":form:tabview1" onclick="PF('dlgQueryMgmt').hide()" />
+							action="#{traceBoMReport.loadSavedQuery}" ajax="true" resetValues="true" update=":form:wizard1" onclick="PF('dlgQueryMgmt').hide()" />
 						<p:commandButton icon="pi pi-pencil" value="#{i18n.search_input_rename_saved_query}" disabled="#{empty traceBoMReport.selectedSavedQuery}"
 							action="#{traceBoMReport.openRenameDialog}" ajax="true" resetValues="true" update="savedQueryList actionButtons" />
 						<p:commandButton icon="pi pi-eraser" value="#{i18n.search_input_delete_saved_query}" disabled="#{empty traceBoMReport.selectedSavedQuery}"
